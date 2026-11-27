@@ -25,7 +25,7 @@ export function EditorialFooter() {
           <span className="label">Elsewhere</span>
           <div className="flex flex-col gap-1">
             <a href="https://linkedin.com/in/joelakinlosotu" target="_blank" rel="noopener noreferrer">[ LinkedIn ]</a>
-            <a href="https://instagram.com/@joelakinlosotu" target="_blank" rel="noopener noreferrer">[ Instagram ]</a>
+            <a href="https://instagram.com/joelakinlosotu" target="_blank" rel="noopener noreferrer">[ Instagram ]</a>
             <a href="https://github.com/Tjaiwo" target="_blank" rel="noopener noreferrer">[ GitHub ]</a>
           </div>
         </div>

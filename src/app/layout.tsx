@@ -30,14 +30,14 @@ const fraunces = Fraunces({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://joelakinlosotu.xyz"),
+  metadataBase: new URL("https://www.joelakinlosotu.xyz"),
   icons: {
     icon: "/icon.svg",
     apple: "/apple-icon.svg",
   },
   title: "Joel Akinlosotu — Web Developer",
   description:
-    "WordPress and Next.js developer based in Lagos. Nine live projects across aviation, industrial, media, e-commerce, and architecture.",
+    "WordPress and Next.js developer based in Lagos. Eleven live projects across aviation, industrial, media, e-commerce, and architecture.",
   keywords: [
     "Joel Akinlosotu",
     "WordPress Developer",
@@ -53,13 +53,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Joel Akinlosotu — Web Developer",
     description:
-      "WordPress and Next.js developer based in Lagos. Nine live projects shipped.",
-    images: [{ url: "https://joelakinlosotu.xyz/screenshots/elingroup.webp", width: 1200, height: 630, alt: "Joel Akinlosotu - Web Developer" }],
+      "WordPress and Next.js developer based in Lagos. Eleven live projects shipped.",
+    images: [{ url: "https://www.joelakinlosotu.xyz/screenshots/elingroup.webp", width: 1200, height: 630, alt: "Joel Akinlosotu - Web Developer" }],
     type: "website",
   },
 
   alternates: {
-    canonical: "https://joelakinlosotu.xyz",
+    canonical: "https://www.joelakinlosotu.xyz",
   },
   robots: {
     index: true,
@@ -104,13 +104,13 @@ export default function RootLayout({
             name: "Joel Akinlosotu",
             jobTitle: "Web Developer",
             description: "WordPress and Next.js developer with 10 years of shipping. 50+ projects across aviation, industrial, media, e-commerce, and architecture.",
-            url: "https://joelakinlosotu.xyz",
+            url: "https://www.joelakinlosotu.xyz",
             email: "joelakinlosotu@gmail.com",
             knowsAbout: ["WordPress", "Next.js", "WooCommerce", "Elementor", "SEO", "Web Performance", "Custom Post Types", "Schema Markup", "PHP", "TypeScript", "Tailwind CSS"],
             sameAs: [
               "https://linkedin.com/in/joelakinlosotu",
               "https://github.com/Tjaiwo",
-              "https://instagram.com/@joelakinlosotu"
+              "https://instagram.com/joelakinlosotu"
             ],
             worksFor: { "@type": "Organization", name: "Freelance" },
             address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "Nigeria" }
@@ -124,12 +124,12 @@ export default function RootLayout({
             "@context": "https://schema.org",
             "@type": "WebSite",
             name: "Joel Akinlosotu",
-            url: "https://joelakinlosotu.xyz",
+            url: "https://www.joelakinlosotu.xyz",
             description: "WordPress and Next.js developer with 10 years of shipping. 50+ projects across aviation, industrial, media, e-commerce, and architecture.",
             author: { "@type": "Person", name: "Joel Akinlosotu" },
             potentialAction: {
               "@type": "SearchAction",
-              target: "https://joelakinlosotu.xyz?q={search_term_string}",
+              target: "https://www.joelakinlosotu.xyz?q={search_term_string}",
               "query-input": "required name=search_term_string"
             }
           })

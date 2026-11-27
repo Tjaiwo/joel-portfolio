@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }) 
   return {
     title: `${cs.title} - Case Study - Joel Akinlosotu`,
     description: cs.tagline,
-    alternates: { canonical: `https://joelakinlosotu.xyz/projects/${slug}` },
+    alternates: { canonical: `https://www.joelakinlosotu.xyz/projects/${slug}` },
     openGraph: {
       title: `${cs.title} - Case Study`,
       description: cs.tagline,
@@ -48,18 +48,18 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
     url: cs.liveUrl,
     image: cs.heroImage,
     dateCreated: cs.meta.date,
-    creator: { "@type": "Person", name: "Joel Akinlosotu", url: "https://joelakinlosotu.xyz" },
+    creator: { "@type": "Person", name: "Joel Akinlosotu", url: "https://www.joelakinlosotu.xyz" },
     about: cs.intro.join(" "),
     keywords: cs.meta.services.join(", "),
-    isPartOf: { "@type": "CreativeWorkSeries", name: "Joel Akinlosotu - Case Studies", url: "https://joelakinlosotu.xyz" },
+    isPartOf: { "@type": "CreativeWorkSeries", name: "Joel Akinlosotu - Case Studies", url: "https://www.joelakinlosotu.xyz" },
   };
 
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Work", item: "https://joelakinlosotu.xyz" },
-      { "@type": "ListItem", position: 2, name: cs.title, item: `https://joelakinlosotu.xyz/projects/${slug}` }
+      { "@type": "ListItem", position: 1, name: "Work", item: "https://www.joelakinlosotu.xyz" },
+      { "@type": "ListItem", position: 2, name: cs.title, item: `https://www.joelakinlosotu.xyz/projects/${slug}` }
     ]
   };
 

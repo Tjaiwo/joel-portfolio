@@ -38,7 +38,7 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
       },
     ],
-    sitemap: "https://joelakinlosotu.xyz/sitemap.xml",
-    host: "https://joelakinlosotu.xyz",
+    sitemap: "https://www.joelakinlosotu.xyz/sitemap.xml",
+    host: "https://www.joelakinlosotu.xyz",
   };
 }

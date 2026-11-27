@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { CASE_STUDIES } from "@/data/case-studies";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://joelakinlosotu.xyz";
+  const baseUrl = "https://www.joelakinlosotu.xyz";
   const lastModified = new Date();
 
   // Static pages

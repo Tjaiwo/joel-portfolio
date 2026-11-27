@@ -15,7 +15,7 @@ const CONTACT_INFO = [
 
 const SOCIAL_LINKS = [
   { label: "LinkedIn", href: "https://linkedin.com/in/joelakinlosotu" },
-  { label: "Instagram", href: "https://instagram.com/@joelakinlosotu" },
+  { label: "Instagram", href: "https://instagram.com/joelakinlosotu" },
   { label: "GitHub", href: "https://github.com/Tjaiwo" },
 ];
 
@@ -317,7 +317,7 @@ export default function ContactPage() {
             "@type": "ProfessionalService",
             name: "Joel Akinlosotu - Web Development",
             description: "WordPress and Next.js developer. 50+ projects shipped across aviation, industrial, media, e-commerce, and architecture.",
-            url: "https://joelakinlosotu.xyz/contact",
+            url: "https://www.joelakinlosotu.xyz/contact",
             email: "joelakinlosotu@gmail.com",
             priceRange: "From $500",
             areaServed: "Worldwide",
@@ -325,7 +325,7 @@ export default function ContactPage() {
             sameAs: [
               "https://linkedin.com/in/joelakinlosotu",
               "https://github.com/Tjaiwo",
-              "https://instagram.com/@joelakinlosotu"
+              "https://instagram.com/joelakinlosotu"
             ]
           })
         }}

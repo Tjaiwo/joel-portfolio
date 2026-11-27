@@ -211,7 +211,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       industry: "Industrial Conglomerate",
       services: ["Web Design", "WordPress Development", "Information Architecture", "SEO", "Design System"],
       date: "August 2026",
-      duration: "4 weeks",
+      duration: "5 weeks",
     },
     liveUrl: "https://elin-group.com/",
     heroImage: "/screenshots/case-studies/elin-group/desktop-businesses.webp",
