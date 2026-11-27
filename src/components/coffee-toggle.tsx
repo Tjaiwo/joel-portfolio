@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { m, AnimatePresence } from "framer-motion";
 
-export function CoffeeToggle() {
+export function CoffeeToggle({ className = "" }: { className?: string }) {
   const [isDark, setIsDark] = useState(false);
   const [mounted, setMounted] = useState(false);
 
@@ -30,14 +30,17 @@ export function CoffeeToggle() {
       document.documentElement.style.setProperty("--foreground", "#E8E2D0");
       document.documentElement.style.setProperty("--card", "#1a1a18");
       document.documentElement.style.setProperty("--card-foreground", "#E8E2D0");
+      document.documentElement.style.setProperty("--primary", "#8FA856");
+      document.documentElement.style.setProperty("--primary-foreground", "#0f0f0e");
       document.documentElement.style.setProperty("--muted", "#1a1a18");
-      document.documentElement.style.setProperty("--muted-foreground", "#8a8575");
+      document.documentElement.style.setProperty("--muted-foreground", "#A4AB97");
       document.documentElement.style.setProperty("--secondary", "#1a1a18");
       document.documentElement.style.setProperty("--secondary-foreground", "#E8E2D0");
       document.documentElement.style.setProperty("--accent", "#1a1a18");
       document.documentElement.style.setProperty("--accent-foreground", "#E8E2D0");
       document.documentElement.style.setProperty("--border", "#E8E2D0");
       document.documentElement.style.setProperty("--input", "#E8E2D0");
+      document.documentElement.style.setProperty("--ring", "#8FA856");
       document.documentElement.style.setProperty("--popover", "#0f0f0e");
       document.documentElement.style.setProperty("--popover-foreground", "#E8E2D0");
     } else {
@@ -46,14 +49,17 @@ export function CoffeeToggle() {
       document.documentElement.style.setProperty("--foreground", "#3D4135");
       document.documentElement.style.setProperty("--card", "#EDE8DC");
       document.documentElement.style.setProperty("--card-foreground", "#3D4135");
+      document.documentElement.style.setProperty("--primary", "#55632E");
+      document.documentElement.style.setProperty("--primary-foreground", "#F5F1E8");
       document.documentElement.style.setProperty("--muted", "#E8E2D0");
-      document.documentElement.style.setProperty("--muted-foreground", "#7A7565");
+      document.documentElement.style.setProperty("--muted-foreground", "#595548");
       document.documentElement.style.setProperty("--secondary", "#E8E2D0");
       document.documentElement.style.setProperty("--secondary-foreground", "#3D4135");
       document.documentElement.style.setProperty("--accent", "#E8E2D0");
       document.documentElement.style.setProperty("--accent-foreground", "#3D4135");
       document.documentElement.style.setProperty("--border", "#3D4135");
       document.documentElement.style.setProperty("--input", "#3D4135");
+      document.documentElement.style.setProperty("--ring", "#55632E");
       document.documentElement.style.setProperty("--popover", "#F5F1E8");
       document.documentElement.style.setProperty("--popover-foreground", "#3D4135");
     }
@@ -72,7 +78,7 @@ export function CoffeeToggle() {
   return (
     <button
       onClick={toggle}
-      className="relative inline-flex h-11 w-11 min-w-[44px] min-h-[44px] items-center justify-center rounded-full border border-dotted border-border transition-all hover:bg-secondary"
+      className={`relative inline-flex h-11 w-11 min-w-[44px] min-h-[44px] items-center justify-center rounded-full border border-dotted border-border text-foreground transition-all hover:bg-secondary ${className}`}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Coffee's done" : "Coffee's brewing"}
     >
@@ -86,7 +92,6 @@ export function CoffeeToggle() {
         strokeWidth="1.5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        className="text-foreground"
       >
         {/* Cup body */}
         <path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8z" />
@@ -95,7 +100,7 @@ export function CoffeeToggle() {
         {/* Coffee liquid (animated fill) */}
         <m.path
           d="M5 9h10v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V9z"
-          fill="#6B7A3D"
+          fill="var(--primary)"
           stroke="none"
           animate={{
             opacity: isDark ? 0.2 : 1,
@@ -113,7 +118,7 @@ export function CoffeeToggle() {
             >
               <m.path
                 d="M8 3c0 1 .5 1.5.5 2.5S8 6.5 8 7.5"
-                stroke="#6B7A3D"
+                stroke="var(--primary)"
                 strokeWidth="1.2"
                 animate={{
                   y: [0, -2, 0],
@@ -127,7 +132,7 @@ export function CoffeeToggle() {
               />
               <m.path
                 d="M11 3c0 1 .5 1.5.5 2.5S11 6.5 11 7.5"
-                stroke="#6B7A3D"
+                stroke="var(--primary)"
                 strokeWidth="1.2"
                 animate={{
                   y: [0, -2, 0],
@@ -142,7 +147,7 @@ export function CoffeeToggle() {
               />
               <m.path
                 d="M14 3c0 1 .5 1.5.5 2.5S14 6.5 14 7.5"
-                stroke="#6B7A3D"
+                stroke="var(--primary)"
                 strokeWidth="1.2"
                 animate={{
                   y: [0, -2, 0],

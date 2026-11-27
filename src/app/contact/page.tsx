@@ -265,7 +265,7 @@ export default function ContactPage() {
                 <span className="text-lg text-primary pr-3 font-mono">{currency.code}</span>
                 <input type="number" name="budget" required min={currency.min} value={form.budget} onChange={handleChange} className="bg-transparent border-0 flex-1 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] text-lg" placeholder="Enter your budget" disabled={status === "submitting"} />
               </div>
-              <p className="text-xs font-mono text-muted-foreground mt-2 opacity-70">
+              <p className="text-xs font-mono text-muted-foreground mt-2">
                 Minimum budget: {formatMinBudget()} ({currency.name}).
               </p>
               {fieldErrors.budget && <p className="text-xs text-destructive mt-2">{fieldErrors.budget}</p>}

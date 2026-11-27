@@ -20,7 +20,7 @@ export function NextProject({ next }: { next: CaseStudy | undefined }) {
         <div className="mx-auto max-w-7xl px-6 py-20 sm:px-8 sm:py-28 lg:px-12 lg:py-32">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <div className="min-w-0">
-              <p className="text-xs uppercase tracking-[0.1em] text-background/50 mb-3">
+              <p className="text-xs uppercase tracking-[0.1em] text-background/80 mb-3">
                 Next
               </p>
               <h2
@@ -29,7 +29,7 @@ export function NextProject({ next }: { next: CaseStudy | undefined }) {
               >
                 {next.title}
               </h2>
-              <p className="mt-3 max-w-xl text-sm text-background/60 sm:text-base">
+              <p className="mt-3 max-w-xl text-sm text-background/85 sm:text-base">
                 {next.tagline}
               </p>
             </div>

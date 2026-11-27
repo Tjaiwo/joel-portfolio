@@ -121,11 +121,11 @@ export function TopNav() {
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
               <Link href="/" onClick={() => setOpen(false)} className="text-base" style={{ fontFamily: "var(--font-mono)" }}>
                 <span className="text-white">&lt;</span>
-                <span style={{ color: "#6B7A3D" }}>JA</span>
+                <span style={{ color: "#8FA856" }}>JA</span>
                 <span className="text-white">/&gt;</span>
               </Link>
               <div className="flex items-center gap-2">
-                <CoffeeToggle />
+                <CoffeeToggle className="border-[#E8E2D0]/60 text-[#E8E2D0]" />
                 <button
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
@@ -141,7 +141,7 @@ export function TopNav() {
                 const isActive = pathname === item.href;
                 return (
                   <m.div key={item.href} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3, delay: 0.1 + i * 0.05 }}>
-                    <Link href={item.href} onClick={() => setOpen(false)} className={`block py-4 text-2xl font-medium uppercase tracking-[0.04em] transition-colors ${isActive ? "text-[#6B7A3D]" : "text-white/80 hover:text-white"}`} style={{ fontFamily: "var(--font-mono)" }}>
+                    <Link href={item.href} onClick={() => setOpen(false)} className={`block py-4 text-2xl font-medium uppercase tracking-[0.04em] transition-colors ${isActive ? "text-[#8FA856]" : "text-white/85 hover:text-white"}`} style={{ fontFamily: "var(--font-mono)" }}>
                       {item.label}
                     </Link>
                   </m.div>
@@ -150,7 +150,7 @@ export function TopNav() {
             </nav>
 
             <div className="px-5 py-6 border-t border-white/10">
-              <p className="text-[10px] uppercase tracking-[0.1em] text-white/40" style={{ fontFamily: "var(--font-mono)" }}>
+              <p className="text-[10px] uppercase tracking-[0.1em] text-white/75" style={{ fontFamily: "var(--font-mono)" }}>
                 * Coded by hand, backed by coffee
               </p>
             </div>

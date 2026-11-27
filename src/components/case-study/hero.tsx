@@ -109,11 +109,11 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
           transition={{ duration: 0.7, delay: 0.65 }}
           className="grid grid-cols-2 gap-6 border-t border-white/20 pt-6 backdrop-blur-sm sm:grid-cols-5 p-6 -mb-2.5"
         >
-          <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/50">Industry</dt><dd className="mt-1.5 text-sm font-medium text-white">{cs.meta.industry}</dd></div>
-          <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/50">Date</dt><dd className="mt-1.5 text-sm font-medium text-white">{cs.meta.date}</dd></div>
-          <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/50">Duration</dt><dd className="mt-1.5 text-sm font-medium text-white">{cs.meta.duration}</dd></div>
-          <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/50">Read time</dt><dd className="mt-1.5 text-sm font-medium text-white">~{readingTime} min</dd></div>
-          <div className="col-span-2 sm:col-span-1"><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/50">Services</dt><dd className="mt-1.5 flex flex-wrap gap-1.5">{cs.meta.services.slice(0, 3).map((s) => (<span key={s} className="rounded-md border border-white/20 px-2 py-0.5 text-xs text-white/70">{s}</span>))}</dd></div>
+          <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Industry</dt><dd className="mt-1.5 text-sm font-medium text-white">{cs.meta.industry}</dd></div>
+          <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Date</dt><dd className="mt-1.5 text-sm font-medium text-white">{cs.meta.date}</dd></div>
+          <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Duration</dt><dd className="mt-1.5 text-sm font-medium text-white">{cs.meta.duration}</dd></div>
+          <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Read time</dt><dd className="mt-1.5 text-sm font-medium text-white">~{readingTime} min</dd></div>
+          <div className="col-span-2 sm:col-span-1"><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Services</dt><dd className="mt-1.5 flex flex-wrap gap-1.5">{cs.meta.services.slice(0, 3).map((s) => (<span key={s} className="rounded-md border border-white/25 px-2 py-0.5 text-xs text-white/85">{s}</span>))}</dd></div>
         </m.dl>
       </m.div>
     </header>

@@ -55,7 +55,7 @@ export default function AboutPage() {
       <section className="lp-content mb-20 max-w-[1200px]">
         <h1 className="lp-heading" style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", lineHeight: "1.2", letterSpacing: "0", marginTop: "2rem" }}>
           I am more than a freelance web developer. I operate as a full-service 
-          <span className="inline-flex items-center justify-center mx-3 px-5 py-1 rounded-full bg-[#6B7A3D] text-[#F5F1E8] text-[clamp(1.2rem,3vw,2.2rem)] align-middle -translate-y-1 shadow-sm font-medium">
+          <span className="inline-flex items-center justify-center mx-3 px-5 py-1 rounded-full bg-primary text-primary-foreground text-[clamp(1.2rem,3vw,2.2rem)] align-middle -translate-y-1 shadow-sm font-medium">
             digital studio
           </span>
           building fast, reliable websites for growing brands.

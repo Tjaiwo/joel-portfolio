@@ -48,7 +48,7 @@ export function Testimonials() {
         ))}
       </div>
 
-      <p className="text-xs text-muted-foreground mt-6 italic opacity-50">
+      <p className="text-xs text-muted-foreground mt-6 italic">
         * Real client feedback from collaborations across Designed Spaces, EvanMicky Photography, and Meedyianexus.
       </p>
     </section>

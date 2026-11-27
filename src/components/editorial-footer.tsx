@@ -34,7 +34,7 @@ export function EditorialFooter() {
         <div className="lp-footer-section">
           <span className="label">© {new Date().getFullYear()}</span>
           <div>Joel Akinlosotu</div>
-          <div style={{ opacity: 0.5, marginTop: "4px" }}>Built with care in Lagos</div>
+          <div style={{ marginTop: "4px" }}>Built with care in Lagos</div>
         </div>
       </div>
     </footer>

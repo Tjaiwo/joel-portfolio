@@ -5,15 +5,31 @@
   --foreground: #3D4135;
   --card: #EDE8DC;
   --card-foreground: #3D4135;
-  --primary: #6B7A3D;
+  --primary: #55632E;
   --primary-foreground: #F5F1E8;
   --secondary: #E8E2D0;
   --secondary-foreground: #3D4135;
   --muted: #E8E2D0;
-  --muted-foreground: #7A7565;
+  --muted-foreground: #595548;
   --border: #3D4135;
   --input: #3D4135;
-  --ring: #6B7A3D;
+  --ring: #55632E;
+}
+
+.dark {
+  --background: #0f0f0e;
+  --foreground: #E8E2D0;
+  --card: #1a1a18;
+  --card-foreground: #E8E2D0;
+  --primary: #8FA856;
+  --primary-foreground: #0f0f0e;
+  --secondary: #1a1a18;
+  --secondary-foreground: #E8E2D0;
+  --muted: #1a1a18;
+  --muted-foreground: #A4AB97;
+  --border: #E8E2D0;
+  --input: #E8E2D0;
+  --ring: #8FA856;
 }
 
 @layer base {
@@ -183,7 +199,7 @@
 .lp-footer-section { font-size: 12px; color: var(--muted-foreground); line-height: 1.8; }
 .lp-footer-section .label {
   text-transform: uppercase; letter-spacing: 0.05em; font-size: 12px;
-  opacity: 0.5; margin-bottom: 6px; display: block;
+  opacity: 0.85; margin-bottom: 6px; display: block;
 }
 
 .dark .lp-footer-section .label {
@@ -235,7 +251,7 @@
   padding-top: 1rem;
 }
 .lp-testimonial-name { color: var(--primary); font-weight: 500; display: block; margin-bottom: 2px; }
-.lp-testimonial-role { font-size: 11px; opacity: 0.7; }
+.lp-testimonial-role { font-size: 11px; }
 
 body::before {
   content: "";
