@@ -1,9 +1,7 @@
-"use client";
-
 import Image from "next/image";
-import { m } from "framer-motion";
 import { EditorialHero } from "@/components/editorial-hero";
 import { Testimonials } from "@/components/testimonials";
+import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { ArrowUpRight, ExternalLink, ArrowRight } from "lucide-react";
 
 const PROJECTS = [
@@ -73,15 +71,12 @@ function ProjectCard({ project, index }: { project: typeof PROJECTS[number]; ind
   }
 
   return (
-    <m.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.4, delay: 0.04 * Math.min(index, 6) }}
+    <RevealOnScroll
+      delayMs={40 * Math.min(index, 6)}
       className="lp-card group"
     >
       {cardContent}
-    </m.div>
+    </RevealOnScroll>
   );
 }
 

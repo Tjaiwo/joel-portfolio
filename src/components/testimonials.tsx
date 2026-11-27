@@ -1,6 +1,4 @@
-"use client";
-
-import { m } from "framer-motion";
+import { RevealOnScroll } from "@/components/reveal-on-scroll";
 
 const TESTIMONIALS = [
   {
@@ -31,20 +29,17 @@ export function Testimonials() {
 
       <div className="grid md:grid-cols-3 gap-4">
         {TESTIMONIALS.map((t, i) => (
-          <m.div
-            key={i}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.4, delay: 0.1 * i }}
+          <RevealOnScroll
+            key={t.name}
+            delayMs={100 * i}
             className="lp-testimonial"
           >
-            <p className="lp-testimonial-quote">"{t.quote}"</p>
+            <p className="lp-testimonial-quote">&ldquo;{t.quote}&rdquo;</p>
             <div className="lp-testimonial-attribution">
               <span className="lp-testimonial-name">{t.name}</span>
               <span className="lp-testimonial-role">{t.role}</span>
             </div>
-          </m.div>
+          </RevealOnScroll>
         ))}
       </div>
 
