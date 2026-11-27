@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import type { CaseStudy } from "@/data/case-studies";
 
@@ -9,7 +9,7 @@ export function NextProject({ next }: { next: CaseStudy | undefined }) {
 
   return (
     <section className="border-t border-dashed border-primary bg-foreground text-background">
-      <motion.a
+      <m.a
         href={`/projects/${next.slug}`}
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
@@ -33,7 +33,7 @@ export function NextProject({ next }: { next: CaseStudy | undefined }) {
                 {next.tagline}
               </p>
             </div>
-            <motion.div
+            <m.div
               initial={{ opacity: 0, scale: 0.8 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
@@ -41,10 +41,10 @@ export function NextProject({ next }: { next: CaseStudy | undefined }) {
               className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full border border-background/30 transition-all group-hover:bg-background group-hover:text-foreground group-hover:border-background"
             >
               <ArrowRight className="h-5 w-5" />
-            </motion.div>
+            </m.div>
           </div>
         </div>
-      </motion.a>
+      </m.a>
     </section>
   );
 }

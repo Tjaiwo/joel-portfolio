@@ -2,7 +2,7 @@
 
 import { useState, useCallback } from "react";
 import {
-  motion,
+  m,
   AnimatePresence,
   useScroll,
   useSpring,
@@ -32,7 +32,7 @@ export function BackToTop() {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.button
+        <m.button
           initial={{ opacity: 0, scale: 0.4, rotate: -180 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           exit={{ opacity: 0, scale: 0.4, rotate: 180 }}
@@ -54,7 +54,7 @@ export function BackToTop() {
             {/* SVG progress ring */}
             <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 52 52">
               <circle cx="26" cy="26" r={radius} fill="none" stroke="rgba(255,255,255,0.05)" strokeWidth="2" />
-              <motion.circle
+              <m.circle
                 cx="26" cy="26" r={radius}
                 fill="none"
                 stroke="#6B7A3D"
@@ -66,16 +66,16 @@ export function BackToTop() {
             </svg>
 
             {/* Percentage text */}
-            <motion.span
+            <m.span
               animate={{ opacity: hovered ? 0 : 1, scale: hovered ? 0.6 : 1 }}
               transition={{ duration: 0.15 }}
               className="text-[10px] font-mono font-bold text-[#6B7A3D] tabular-nums select-none"
             >
               {Math.round(smoothProgress.get() * 100)}
-            </motion.span>
+            </m.span>
 
             {/* Arrow icon (appears on hover) */}
-            <motion.div
+            <m.div
               animate={{ opacity: hovered ? 1 : 0, y: hovered ? 0 : 6, scale: hovered ? 1 : 0.5 }}
               transition={{ duration: 0.2 }}
               className="absolute text-[#6B7A3D]"
@@ -83,9 +83,9 @@ export function BackToTop() {
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <path d="M12 19V5M5 12l7-7 7 7" />
               </svg>
-            </motion.div>
+            </m.div>
           </div>
-        </motion.button>
+        </m.button>
       )}
     </AnimatePresence>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { IndustriesMarquee } from "@/components/industries-marquee";
 
 const EXPERIENCE = [
@@ -147,7 +147,7 @@ export default function AboutPage() {
 
         <div className="mt-8">
           {EXPERIENCE.map((exp, i) => (
-            <motion.div
+            <m.div
               key={exp.company}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -174,7 +174,7 @@ export default function AboutPage() {
                   </p>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </section>

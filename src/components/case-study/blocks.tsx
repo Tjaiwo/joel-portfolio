@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import type { CaseStudyBlock } from "@/data/case-studies";
 
@@ -19,12 +19,12 @@ export function BlockRenderer({ block }: { block: CaseStudyBlock; index: number 
 function TextBlock({ block }: { block: Extract<CaseStudyBlock, { type: "text" }> }) {
   return (
     <section id={block.id} className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-12 scroll-mt-20">
-      <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.6 }}>
+      <m.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.6 }}>
         <h2 className="text-3xl font-medium tracking-tight sm:text-4xl mb-8" style={{ fontFamily: "var(--font-sans)" }}>{block.heading}</h2>
         <div className="space-y-6 text-base lg:text-[24px] leading-relaxed text-muted-foreground" style={{ letterSpacing: "-2px", wordSpacing: "-2px" }}>
           {block.body.map((para, i) => (<p key={i}>{para}</p>))}
         </div>
-      </motion.div>
+      </m.div>
     </section>
   );
 }
@@ -33,20 +33,20 @@ function TextImageBlock({ block }: { block: Extract<CaseStudyBlock, { type: "tex
   return (
     <section id={block.id} className="scroll-mt-20">
       <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-12">
-        <motion.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.6 }}>
+        <m.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.6 }}>
           <h2 className="text-3xl font-medium tracking-tight sm:text-4xl mb-8" style={{ fontFamily: "var(--font-sans)" }}>{block.heading}</h2>
           <div className="space-y-6 text-base lg:text-[24px] leading-relaxed text-muted-foreground mb-12" style={{ letterSpacing: "-2px", wordSpacing: "-2px" }}>
             {block.body.map((para, i) => (<p key={i}>{para}</p>))}
           </div>
-        </motion.div>
+        </m.div>
       </div>
-      <motion.figure initial={{ opacity: 0, scale: 0.96, y: 40 }} whileInView={{ opacity: 1, scale: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="mx-auto max-w-6xl overflow-hidden border border-dotted border-border">
+      <m.figure initial={{ opacity: 0, scale: 0.96, y: 40 }} whileInView={{ opacity: 1, scale: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="mx-auto max-w-6xl overflow-hidden border border-dotted border-border">
         <div className="border-t border-b border-dotted border-border">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={block.image.src} alt={block.image.alt} className="w-full h-auto object-cover" loading="lazy" />
         </div>
         {block.image.caption && (<figcaption className="px-6 py-4 text-sm text-muted-foreground max-w-5xl mx-auto">{block.image.caption}</figcaption>)}
-      </motion.figure>
+      </m.figure>
     </section>
   );
 }
@@ -66,10 +66,10 @@ function ParallaxImage({ src, alt, caption }: { src: string; alt: string; captio
   return (
     <figure ref={ref} className={isDesktop ? "relative h-[60vh] overflow-hidden border-t border-b border-dotted border-border" : "relative overflow-hidden border-t border-b border-dotted border-border"}>
       {isDesktop ? (
-        <motion.div style={{ y, scale }} className="absolute inset-0">
+        <m.div style={{ y, scale }} className="absolute inset-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt={alt} className="h-[130%] w-full object-cover object-top" loading="lazy" />
-        </motion.div>
+        </m.div>
       ) : (
         /* eslint-disable-next-line @next/next/no-img-element */
         <img src={src} alt={alt} className="w-full h-auto object-cover" loading="lazy" />
@@ -91,13 +91,13 @@ function GalleryBlock({ block }: { block: Extract<CaseStudyBlock, { type: "galle
       <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20 lg:px-12">
         <div className={"grid gap-5 " + colClass}>
           {block.images.map((img, i) => (
-            <motion.figure key={img.src} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.5, delay: 0.1 * i }} className="border border-dotted border-border overflow-hidden">
+            <m.figure key={img.src} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.5, delay: 0.1 * i }} className="border border-dotted border-border overflow-hidden">
               <div className="overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={img.src} alt={img.alt} className="w-full h-auto object-cover" loading="lazy" />
               </div>
               {img.caption && (<figcaption className="px-4 py-3 text-xs text-muted-foreground border-t border-dotted border-border">{img.caption}</figcaption>)}
-            </motion.figure>
+            </m.figure>
           ))}
         </div>
       </div>
@@ -109,7 +109,7 @@ function QuoteBlock({ block }: { block: Extract<CaseStudyBlock, { type: "quote" 
   return (
     <section className="border-t border-dashed border-primary scroll-mt-20">
       <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-12">
-        <motion.blockquote initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.6 }} className="text-2xl font-medium leading-snug sm:text-3xl lg:text-[32px] italic" style={{ fontFamily: "var(--font-serif)" }}>{block.text}</motion.blockquote>
+        <m.blockquote initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.6 }} className="text-2xl font-medium leading-snug sm:text-3xl lg:text-[32px] italic" style={{ fontFamily: "var(--font-serif)" }}>{block.text}</m.blockquote>
         {block.attribution && (<p className="mt-6 text-sm lg:text-lg text-muted-foreground">{block.attribution}</p>)}
       </div>
     </section>
@@ -120,14 +120,14 @@ function StatsBlock({ block }: { block: Extract<CaseStudyBlock, { type: "stats" 
   return (
     <section id={block.id} className="border-t border-dashed border-primary scroll-mt-20">
       <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20 lg:px-12">
-        {block.heading && (<motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5 }}><h2 className="text-3xl font-medium tracking-tight sm:text-4xl mb-10" style={{ fontFamily: "var(--font-sans)" }}>{block.heading}</h2></motion.div>)}
+        {block.heading && (<m.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5 }}><h2 className="text-3xl font-medium tracking-tight sm:text-4xl mb-10" style={{ fontFamily: "var(--font-sans)" }}>{block.heading}</h2></m.div>)}
         <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
           {block.stats.map((stat, i) => (
-            <motion.div key={stat.label} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.4, delay: 0.1 * i }} className="border border-dotted border-border p-5 sm:p-6">
+            <m.div key={stat.label} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.4, delay: 0.1 * i }} className="border border-dotted border-border p-5 sm:p-6">
               <div className="text-3xl font-bold tracking-tight tabular-nums sm:text-4xl" style={{ fontFamily: "var(--font-sans)" }}>{stat.value}</div>
               <div className="mt-2 text-sm font-medium">{stat.label}</div>
               {stat.sublabel && (<div className="mt-1 text-xs text-muted-foreground">{stat.sublabel}</div>)}
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>

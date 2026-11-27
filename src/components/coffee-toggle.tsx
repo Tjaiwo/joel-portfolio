@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 
 export function CoffeeToggle() {
   const [isDark, setIsDark] = useState(false);
@@ -85,7 +85,7 @@ export function CoffeeToggle() {
         {/* Handle */}
         <path d="M16 9h2a3 3 0 0 1 0 6h-2" />
         {/* Coffee liquid (animated fill) */}
-        <motion.path
+        <m.path
           d="M5 9h10v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V9z"
           fill="#6B7A3D"
           stroke="none"
@@ -97,13 +97,13 @@ export function CoffeeToggle() {
         {/* Steam (only when light = coffee's brewing) */}
         <AnimatePresence>
           {!isDark && (
-            <motion.g
+            <m.g
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.4 }}
             >
-              <motion.path
+              <m.path
                 d="M8 3c0 1 .5 1.5.5 2.5S8 6.5 8 7.5"
                 stroke="#6B7A3D"
                 strokeWidth="1.2"
@@ -117,7 +117,7 @@ export function CoffeeToggle() {
                   ease: "easeInOut",
                 }}
               />
-              <motion.path
+              <m.path
                 d="M11 3c0 1 .5 1.5.5 2.5S11 6.5 11 7.5"
                 stroke="#6B7A3D"
                 strokeWidth="1.2"
@@ -132,7 +132,7 @@ export function CoffeeToggle() {
                   delay: 0.3,
                 }}
               />
-              <motion.path
+              <m.path
                 d="M14 3c0 1 .5 1.5.5 2.5S14 6.5 14 7.5"
                 stroke="#6B7A3D"
                 strokeWidth="1.2"
@@ -147,7 +147,7 @@ export function CoffeeToggle() {
                   delay: 0.6,
                 }}
               />
-            </motion.g>
+            </m.g>
           )}
         </AnimatePresence>
       </svg>

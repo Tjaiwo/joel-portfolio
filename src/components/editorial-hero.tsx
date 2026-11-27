@@ -1,9 +1,5 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
-
-
 export function EditorialHero() {
 
   return (

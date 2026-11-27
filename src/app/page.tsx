@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { EditorialHero } from "@/components/editorial-hero";
 import { Testimonials } from "@/components/testimonials";
 import { ArrowUpRight, ExternalLink, ArrowRight } from "lucide-react";
@@ -25,7 +25,7 @@ const DESIGNER = { name: "Mayowa Oduntan", url: "https://thisismayor.webflow.io/
 
 function ProjectCard({ project, index }: { project: typeof PROJECTS[number]; index: number }) {
   return (
-    <motion.div
+    <m.div
       initial={{ opacity: 0, y: 16 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-40px" }}
@@ -70,7 +70,7 @@ function ProjectCard({ project, index }: { project: typeof PROJECTS[number]; ind
           </p>
         )}
       </div>
-    </motion.div>
+    </m.div>
   );
 }
 

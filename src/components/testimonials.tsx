@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 
 const TESTIMONIALS = [
   {
@@ -31,7 +31,7 @@ export function Testimonials() {
 
       <div className="grid md:grid-cols-3 gap-4">
         {TESTIMONIALS.map((t, i) => (
-          <motion.div
+          <m.div
             key={i}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -44,7 +44,7 @@ export function Testimonials() {
               <span className="lp-testimonial-name">{t.name}</span>
               <span className="lp-testimonial-role">{t.role}</span>
             </div>
-          </motion.div>
+          </m.div>
         ))}
       </div>
 

@@ -2,7 +2,7 @@
 
 import { useTheme } from "@/components/theme-provider";
 import { Sun, Moon, Monitor } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 
 export function ThemeToggle({ className = "" }: { className?: string }) {
   const { resolved, toggle, theme } = useTheme();
@@ -30,7 +30,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       aria-label={`Current: ${label}. Click to switch theme.`}
     >
       <AnimatePresence mode="wait" initial={false}>
-        <motion.span
+        <m.span
           key={resolved + theme}
           initial={{ rotate: -90, opacity: 0, scale: 0.5 }}
           animate={{ rotate: 0, opacity: 1, scale: 1 }}
@@ -39,7 +39,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
           className="flex items-center justify-center w-4 h-4"
         >
           {icon}
-        </motion.span>
+        </m.span>
       </AnimatePresence>
       <span className="text-xs hidden lg:inline">{label}</span>
     </button>

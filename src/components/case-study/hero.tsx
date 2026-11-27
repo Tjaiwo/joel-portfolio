@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { m, useScroll, useTransform } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import type { CaseStudy } from "@/data/case-studies";
@@ -49,11 +49,11 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
       onMouseMove={handleMouseMove}
       className="relative min-h-[100svh] lg:min-h-[80vh] overflow-hidden"
     >
-      <motion.div className="absolute inset-0 -z-10" style={{ y: imageY }}>
+      <m.div className="absolute inset-0 -z-10" style={{ y: imageY }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={cs.heroImage} alt={cs.heroImageAlt} className="h-[120%] w-full object-cover object-top" loading="eager" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/85 to-black/85" />
-      </motion.div>
+      </m.div>
 
       {isDesktop && (
         <div
@@ -64,12 +64,12 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
         />
       )}
 
-      <motion.div
+      <m.div
         style={{ opacity: contentOpacity, y: contentY }}
         className="relative z-10 mx-auto flex min-h-[100svh] lg:min-h-[80vh] max-w-7xl flex-col justify-center px-6 py-6 sm:px-8 lg:px-12"
       >
         <div className="flex flex-col justify-center flex-1">
-          <motion.h1
+          <m.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
@@ -77,16 +77,16 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
             style={{ fontFamily: "var(--font-sans)" }}
           >
             {cs.title}
-          </motion.h1>
-          <motion.p
+          </m.h1>
+          <m.p
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.35 }}
             className="mt-6 w-full text-lg text-white/80 sm:text-2xl lg:text-3xl"
           >
             {cs.tagline}
-          </motion.p>
-          <motion.div
+          </m.p>
+          <m.div
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5 }}
@@ -100,10 +100,10 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
             >
               Visit Live Site <ArrowUpRight className="h-4 w-4" />
             </a>
-          </motion.div>
+          </m.div>
         </div>
 
-        <motion.dl
+        <m.dl
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.65 }}
@@ -114,8 +114,8 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
           <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/50">Duration</dt><dd className="mt-1.5 text-sm font-medium text-white">{cs.meta.duration}</dd></div>
           <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/50">Read time</dt><dd className="mt-1.5 text-sm font-medium text-white">~{readingTime} min</dd></div>
           <div className="col-span-2 sm:col-span-1"><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/50">Services</dt><dd className="mt-1.5 flex flex-wrap gap-1.5">{cs.meta.services.slice(0, 3).map((s) => (<span key={s} className="rounded-md border border-white/20 px-2 py-0.5 text-xs text-white/70">{s}</span>))}</dd></div>
-        </motion.dl>
-      </motion.div>
+        </m.dl>
+      </m.div>
     </header>
   );
 }

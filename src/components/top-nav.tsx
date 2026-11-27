@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "framer-motion";
 import { CoffeeToggle } from "@/components/coffee-toggle";
 
 const NAV_ITEMS = [
@@ -106,7 +106,7 @@ export function TopNav() {
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -129,11 +129,11 @@ export function TopNav() {
               {NAV_ITEMS.map((item, i) => {
                 const isActive = pathname === item.href;
                 return (
-                  <motion.div key={item.href} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3, delay: 0.1 + i * 0.05 }}>
+                  <m.div key={item.href} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3, delay: 0.1 + i * 0.05 }}>
                     <Link href={item.href} onClick={() => setOpen(false)} className={`block py-4 text-2xl font-medium uppercase tracking-[0.04em] transition-colors ${isActive ? "text-[#6B7A3D]" : "text-white/80 hover:text-white"}`} style={{ fontFamily: "var(--font-mono)" }}>
                       {item.label}
                     </Link>
-                  </motion.div>
+                  </m.div>
                 );
               })}
             </nav>
@@ -143,7 +143,7 @@ export function TopNav() {
                 * Coded by hand, backed by coffee
               </p>
             </div>
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </>
