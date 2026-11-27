@@ -1,8 +1,5 @@
-"use client";
-
-import { m, useScroll, useTransform } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
 import type { CaseStudyBlock } from "@/data/case-studies";
+import { RevealOnScroll } from "@/components/reveal-on-scroll";
 
 export function BlockRenderer({ block }: { block: CaseStudyBlock; index: number }) {
   switch (block.type) {
@@ -19,12 +16,14 @@ export function BlockRenderer({ block }: { block: CaseStudyBlock; index: number 
 function TextBlock({ block }: { block: Extract<CaseStudyBlock, { type: "text" }> }) {
   return (
     <section id={block.id} className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-12 scroll-mt-20">
-      <m.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.6 }}>
-        <h2 className="text-3xl font-medium tracking-tight sm:text-4xl mb-8" style={{ fontFamily: "var(--font-sans)" }}>{block.heading}</h2>
+      <RevealOnScroll>
+        <h2 className="text-3xl font-medium tracking-tight sm:text-4xl mb-8" style={{ fontFamily: "var(--font-sans)" }}>
+          {block.heading}
+        </h2>
         <div className="space-y-6 text-base lg:text-[24px] leading-relaxed text-muted-foreground" style={{ letterSpacing: "-2px", wordSpacing: "-2px" }}>
           {block.body.map((para, i) => (<p key={i}>{para}</p>))}
         </div>
-      </m.div>
+      </RevealOnScroll>
     </section>
   );
 }
@@ -33,53 +32,39 @@ function TextImageBlock({ block }: { block: Extract<CaseStudyBlock, { type: "tex
   return (
     <section id={block.id} className="scroll-mt-20">
       <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-12">
-        <m.div initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.6 }}>
-          <h2 className="text-3xl font-medium tracking-tight sm:text-4xl mb-8" style={{ fontFamily: "var(--font-sans)" }}>{block.heading}</h2>
+        <RevealOnScroll>
+          <h2 className="text-3xl font-medium tracking-tight sm:text-4xl mb-8" style={{ fontFamily: "var(--font-sans)" }}>
+            {block.heading}
+          </h2>
           <div className="space-y-6 text-base lg:text-[24px] leading-relaxed text-muted-foreground mb-12" style={{ letterSpacing: "-2px", wordSpacing: "-2px" }}>
             {block.body.map((para, i) => (<p key={i}>{para}</p>))}
           </div>
-        </m.div>
+        </RevealOnScroll>
       </div>
-      <m.figure initial={{ opacity: 0, scale: 0.96, y: 40 }} whileInView={{ opacity: 1, scale: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} className="mx-auto max-w-6xl overflow-hidden border border-dotted border-border">
+      <RevealOnScroll as="figure" className="mx-auto max-w-6xl overflow-hidden border border-dotted border-border">
         <div className="border-t border-b border-dotted border-border">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={block.image.src} alt={block.image.alt} className="w-full h-auto object-cover" loading="lazy" />
         </div>
-        {block.image.caption && (<figcaption className="px-6 py-4 text-sm text-muted-foreground max-w-5xl mx-auto">{block.image.caption}</figcaption>)}
-      </m.figure>
+        {block.image.caption && (
+          <figcaption className="px-6 py-4 text-sm text-muted-foreground max-w-5xl mx-auto">{block.image.caption}</figcaption>
+        )}
+      </RevealOnScroll>
     </section>
   );
 }
 
 function ImageBlock({ block }: { block: Extract<CaseStudyBlock, { type: "image" }> }) {
-  return (<section className="my-12 sm:my-16 lg:my-20"><ParallaxImage src={block.src} alt={block.alt} caption={block.caption} /></section>);
-}
-
-function ParallaxImage({ src, alt, caption }: { src: string; alt: string; caption?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isDesktop, setIsDesktop] = useState(false);
-  useEffect(() => { const check = () => setIsDesktop(window.innerWidth >= 768); check(); window.addEventListener("resize", check); return () => window.removeEventListener("resize", check); }, []);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], isDesktop ? ["-12%", "12%"] : ["0%", "0%"]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], isDesktop ? [1.15, 1, 1.05] : [1, 1, 1]);
-
   return (
-    <figure ref={ref} className={isDesktop ? "relative h-[60vh] overflow-hidden border-t border-b border-dotted border-border" : "relative overflow-hidden border-t border-b border-dotted border-border"}>
-      {isDesktop ? (
-        <m.div style={{ y, scale }} className="absolute inset-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={src} alt={alt} className="h-[130%] w-full object-cover object-top" loading="lazy" />
-        </m.div>
-      ) : (
-        /* eslint-disable-next-line @next/next/no-img-element */
-        <img src={src} alt={alt} className="w-full h-auto object-cover" loading="lazy" />
-      )}
-      {caption && (isDesktop ? (
-        <div className="absolute bottom-4 left-4 right-4 lg:bottom-6 lg:left-6"><p className="inline-block bg-background/80 px-3 py-1.5 text-xs text-foreground backdrop-blur-sm sm:text-sm">{caption}</p></div>
-      ) : (
-        <figcaption className="px-6 py-4 text-sm text-muted-foreground">{caption}</figcaption>
-      ))}
-    </figure>
+    <section className="my-12 sm:my-16 lg:my-20">
+      <RevealOnScroll as="figure" className="relative overflow-hidden border-t border-b border-dotted border-border">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={block.src} alt={block.alt} className="w-full h-auto object-cover" loading="lazy" />
+        {block.caption && (
+          <figcaption className="px-6 py-4 text-sm text-muted-foreground">{block.caption}</figcaption>
+        )}
+      </RevealOnScroll>
+    </section>
   );
 }
 
@@ -91,13 +76,22 @@ function GalleryBlock({ block }: { block: Extract<CaseStudyBlock, { type: "galle
       <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20 lg:px-12">
         <div className={"grid gap-5 " + colClass}>
           {block.images.map((img, i) => (
-            <m.figure key={img.src} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.5, delay: 0.1 * i }} className="border border-dotted border-border overflow-hidden">
+            <RevealOnScroll
+              key={img.src}
+              as="figure"
+              delayMs={100 * i}
+              className="border border-dotted border-border overflow-hidden"
+            >
               <div className="overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={img.src} alt={img.alt} className="w-full h-auto object-cover" loading="lazy" />
               </div>
-              {img.caption && (<figcaption className="px-4 py-3 text-xs text-muted-foreground border-t border-dotted border-border">{img.caption}</figcaption>)}
-            </m.figure>
+              {img.caption && (
+                <figcaption className="px-4 py-3 text-xs text-muted-foreground border-t border-dotted border-border">
+                  {img.caption}
+                </figcaption>
+              )}
+            </RevealOnScroll>
           ))}
         </div>
       </div>
@@ -109,7 +103,13 @@ function QuoteBlock({ block }: { block: Extract<CaseStudyBlock, { type: "quote" 
   return (
     <section className="border-t border-dashed border-primary scroll-mt-20">
       <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-12">
-        <m.blockquote initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.6 }} className="text-2xl font-medium leading-snug sm:text-3xl lg:text-[32px] italic" style={{ fontFamily: "var(--font-serif)" }}>{block.text}</m.blockquote>
+        <RevealOnScroll
+          as="blockquote"
+          className="text-2xl font-medium leading-snug sm:text-3xl lg:text-[32px] italic"
+          style={{ fontFamily: "var(--font-serif)" }}
+        >
+          {block.text}
+        </RevealOnScroll>
         {block.attribution && (<p className="mt-6 text-sm lg:text-lg text-muted-foreground">{block.attribution}</p>)}
       </div>
     </section>
@@ -120,14 +120,26 @@ function StatsBlock({ block }: { block: Extract<CaseStudyBlock, { type: "stats" 
   return (
     <section id={block.id} className="border-t border-dashed border-primary scroll-mt-20">
       <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20 lg:px-12">
-        {block.heading && (<m.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-80px" }} transition={{ duration: 0.5 }}><h2 className="text-3xl font-medium tracking-tight sm:text-4xl mb-10" style={{ fontFamily: "var(--font-sans)" }}>{block.heading}</h2></m.div>)}
+        {block.heading && (
+          <RevealOnScroll>
+            <h2 className="text-3xl font-medium tracking-tight sm:text-4xl mb-10" style={{ fontFamily: "var(--font-sans)" }}>
+              {block.heading}
+            </h2>
+          </RevealOnScroll>
+        )}
         <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
           {block.stats.map((stat, i) => (
-            <m.div key={stat.label} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.4, delay: 0.1 * i }} className="border border-dotted border-border p-5 sm:p-6">
-              <div className="text-3xl font-bold tracking-tight tabular-nums sm:text-4xl" style={{ fontFamily: "var(--font-sans)" }}>{stat.value}</div>
+            <RevealOnScroll
+              key={stat.label}
+              delayMs={100 * i}
+              className="border border-dotted border-border p-5 sm:p-6"
+            >
+              <div className="text-3xl font-bold tracking-tight tabular-nums sm:text-4xl" style={{ fontFamily: "var(--font-sans)" }}>
+                {stat.value}
+              </div>
               <div className="mt-2 text-sm font-medium">{stat.label}</div>
               {stat.sublabel && (<div className="mt-1 text-xs text-muted-foreground">{stat.sublabel}</div>)}
-            </m.div>
+            </RevealOnScroll>
           ))}
         </div>
       </div>
