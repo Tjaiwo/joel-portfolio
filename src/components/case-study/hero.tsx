@@ -51,7 +51,7 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
     >
       <m.div className="absolute inset-0 -z-10" style={{ y: imageY }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={cs.heroImage} alt={cs.heroImageAlt} className="h-[120%] w-full object-cover object-top" loading="eager" />
+        <img src={cs.heroImage} alt={cs.heroImageAlt} className="h-[120%] w-full object-cover object-top" loading="eager" fetchPriority="high" />
         <div className="absolute inset-0 bg-gradient-to-b from-black/85 via-black/85 to-black/85" />
       </m.div>
 
@@ -69,29 +69,18 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
         className="relative z-10 mx-auto flex min-h-[100svh] lg:min-h-[80vh] max-w-7xl flex-col justify-center px-6 py-6 sm:px-8 lg:px-12"
       >
         <div className="flex flex-col justify-center flex-1">
-          <m.h1
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.2 }}
+          <h1
             className="text-5xl font-bold tracking-tight text-white sm:text-7xl lg:text-8xl"
             style={{ fontFamily: "var(--font-sans)" }}
           >
             {cs.title}
-          </m.h1>
-          <m.p
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.35 }}
+          </h1>
+          <p
             className="mt-6 w-full text-lg text-white/80 sm:text-2xl lg:text-3xl"
           >
             {cs.tagline}
-          </m.p>
-          <m.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.5 }}
-            className="mt-10"
-          >
+          </p>
+          <div className="mt-10">
             <a
               href={cs.liveUrl}
               target="_blank"
@@ -100,13 +89,10 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
             >
               Visit Live Site <ArrowUpRight className="h-4 w-4" />
             </a>
-          </m.div>
+          </div>
         </div>
 
-        <m.dl
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.65 }}
+        <dl
           className="grid grid-cols-2 gap-6 border-t border-white/20 pt-6 backdrop-blur-sm sm:grid-cols-5 p-6 -mb-2.5"
         >
           <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Industry</dt><dd className="mt-1.5 text-sm font-medium text-white">{cs.meta.industry}</dd></div>
@@ -114,7 +100,7 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
           <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Duration</dt><dd className="mt-1.5 text-sm font-medium text-white">{cs.meta.duration}</dd></div>
           <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Read time</dt><dd className="mt-1.5 text-sm font-medium text-white">~{readingTime} min</dd></div>
           <div className="col-span-2 sm:col-span-1"><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Services</dt><dd className="mt-1.5 flex flex-wrap gap-1.5">{cs.meta.services.slice(0, 3).map((s) => (<span key={s} className="rounded-md border border-white/25 px-2 py-0.5 text-xs text-white/85">{s}</span>))}</dd></div>
-        </m.dl>
+        </dl>
       </m.div>
     </header>
   );
