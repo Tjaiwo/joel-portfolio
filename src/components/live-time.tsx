@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-export function LiveTime() {
+export function LiveTime({ compact = false }: { compact?: boolean }) {
   const [time, setTime] = useState("");
 
   useEffect(() => {
@@ -20,6 +20,14 @@ export function LiveTime() {
     const interval = setInterval(update, 1000 * 30); // update every 30s
     return () => clearInterval(interval);
   }, []);
+
+  if (compact) {
+    return (
+      <span className="live-time tabular-nums whitespace-nowrap">
+        {time ? `${time} WAT` : "WAT"}
+      </span>
+    );
+  }
 
   return (
     <span className="live-time">

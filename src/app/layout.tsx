@@ -9,6 +9,7 @@ import { BackToTop } from "@/components/back-to-top";
 import { TopNav } from "@/components/top-nav";
 import { EditorialFooter } from "@/components/editorial-footer";
 import { MotionProvider } from "@/components/motion-provider";
+import { CASE_STUDIES } from "@/data/case-studies";
 
 const interTight = Inter_Tight({
   variable: "--font-sans",
@@ -79,6 +80,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const commandProjects = CASE_STUDIES.slice(0, 11).map((cs) => ({
+    slug: cs.slug,
+    title: cs.title,
+    industry: cs.meta.industry,
+    services: cs.meta.services,
+  }));
+
   return (
     <html
       lang="en"
@@ -87,7 +95,7 @@ export default function RootLayout({
     >
       <body>
         <MotionProvider>
-          <TopNav />
+          <TopNav projects={commandProjects} />
           <ThemeProvider>{children}</ThemeProvider>
           <Toaster />
           <Analytics />
