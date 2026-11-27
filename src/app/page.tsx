@@ -24,14 +24,8 @@ const CASE_STUDY_SLUGS = ["elin-group", "elin-air", "evan-micky", "livewithlatas
 const DESIGNER = { name: "Mayowa Oduntan", url: "https://thisismayor.webflow.io/" };
 
 function ProjectCard({ project, index }: { project: typeof PROJECTS[number]; index: number }) {
-  return (
-    <m.div
-      initial={{ opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-40px" }}
-      transition={{ duration: 0.4, delay: 0.04 * Math.min(index, 6) }}
-      className="lp-card group"
-    >
+  const cardContent = (
+    <>
       <a href={project.url} target="_blank" rel="noopener noreferrer" className="block overflow-hidden">
         <Image
           src={project.image}
@@ -40,6 +34,7 @@ function ProjectCard({ project, index }: { project: typeof PROJECTS[number]; ind
           height={project.height}
           sizes="(max-width: 768px) 100vw, 33vw"
           priority={index < 3}
+          fetchPriority={index === 0 ? "high" : undefined}
           {...(index >= 3 ? { loading: "lazy" } : {})}
           className="lp-card-image"
         />
@@ -70,6 +65,22 @@ function ProjectCard({ project, index }: { project: typeof PROJECTS[number]; ind
           </p>
         )}
       </div>
+    </>
+  );
+
+  if (index < 3) {
+    return <div className="lp-card group">{cardContent}</div>;
+  }
+
+  return (
+    <m.div
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-40px" }}
+      transition={{ duration: 0.4, delay: 0.04 * Math.min(index, 6) }}
+      className="lp-card group"
+    >
+      {cardContent}
     </m.div>
   );
 }

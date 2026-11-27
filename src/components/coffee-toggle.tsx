@@ -3,6 +3,8 @@
 import { useState, useEffect } from "react";
 import { m, AnimatePresence } from "framer-motion";
 
+export const THEME_CHANGE_EVENT = "portfolio-theme-change";
+
 export function CoffeeToggle({ className = "" }: { className?: string }) {
   const [isDark, setIsDark] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -18,9 +20,11 @@ export function CoffeeToggle({ className = "" }: { className?: string }) {
     const onThemeSync = (e: Event) => {
       const nextDark = (e as CustomEvent<boolean>).detail;
       setIsDark(nextDark);
+      localStorage.setItem("theme", nextDark ? "dark" : "light");
+      updateTheme(nextDark);
     };
-    window.addEventListener("portfolio-theme-change", onThemeSync);
-    return () => window.removeEventListener("portfolio-theme-change", onThemeSync);
+    window.addEventListener(THEME_CHANGE_EVENT, onThemeSync);
+    return () => window.removeEventListener(THEME_CHANGE_EVENT, onThemeSync);
   }, []);
 
   const updateTheme = (dark: boolean) => {
@@ -70,7 +74,7 @@ export function CoffeeToggle({ className = "" }: { className?: string }) {
     setIsDark(newDark);
     localStorage.setItem("theme", newDark ? "dark" : "light");
     updateTheme(newDark);
-    window.dispatchEvent(new CustomEvent("portfolio-theme-change", { detail: newDark }));
+    window.dispatchEvent(new CustomEvent(THEME_CHANGE_EVENT, { detail: newDark }));
   };
 
   if (!mounted) return null;

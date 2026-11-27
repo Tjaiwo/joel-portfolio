@@ -1,11 +1,18 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Search } from "lucide-react";
 import { m, AnimatePresence } from "framer-motion";
 import { CoffeeToggle } from "@/components/coffee-toggle";
+import { LiveTime } from "@/components/live-time";
+import type { CommandProjectItem } from "@/components/command-palette";
+
+const CommandPalette = dynamic(() => import("@/components/command-palette"), {
+  ssr: false,
+});
 
 const NAV_ITEMS = [
   { href: "/", label: "WORK" },
@@ -13,11 +20,20 @@ const NAV_ITEMS = [
   { href: "/contact", label: "CONTACT" },
 ];
 
-export function TopNav() {
+export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
   const [open, setOpen] = useState(false);
-  const [time, setTime] = useState("");
-  const [timeGreeting, setTimeGreeting] = useState("sunny one");
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteLoaded, setPaletteLoaded] = useState(false);
+  const [platform, setPlatform] = useState<"neutral" | "mac" | "other">("neutral");
   const pathname = usePathname();
+  const desktopPillRef = useRef<HTMLButtonElement>(null);
+  const mobileMenuBtnRef = useRef<HTMLButtonElement>(null);
+  const returnFocusRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+    setPlatform(isMac ? "mac" : "other");
+  }, []);
 
   useEffect(() => {
     if (open) {
@@ -25,80 +41,151 @@ export function TopNav() {
     } else {
       document.body.style.overflow = "";
     }
-    return () => { document.body.style.overflow = ""; };
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, [open]);
 
-  useEffect(() => { setOpen(false); }, [pathname]);
-
-  // Live Lagos time
   useEffect(() => {
-    const updateTime = () => {
-      const now = new Date();
-      
-      const lagosDate = new Date(now.toLocaleString("en-US", { timeZone: "Africa/Lagos" }));
-      const lagosHour = lagosDate.getHours();
-      
-      let greeting = "sunny one";
-      if (lagosHour >= 5 && lagosHour < 12) {
-        greeting = "bright morning";
-      } else if (lagosHour >= 12 && lagosHour < 17) {
-        greeting = "sunny afternoon";
-      } else {
-        greeting = "quiet evening";
-      }
-      setTimeGreeting(greeting);
+    setOpen(false);
+  }, [pathname]);
 
-      const lagosTime = now.toLocaleTimeString("en-US", {
-        timeZone: "Africa/Lagos",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true,
-      });
-      setTime(lagosTime);
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        returnFocusRef.current =
+          window.innerWidth < 768 ? mobileMenuBtnRef.current : desktopPillRef.current;
+        setPaletteLoaded(true);
+        setOpen(false);
+        setPaletteOpen((prev) => !prev);
+      }
     };
-    updateTime();
-    const interval = setInterval(updateTime, 30000);
-    return () => clearInterval(interval);
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  const openFromDesktopPill = () => {
+    returnFocusRef.current = desktopPillRef.current;
+    setPaletteLoaded(true);
+    setPaletteOpen(true);
+  };
+
+  const openFromMobileDrawer = () => {
+    returnFocusRef.current = mobileMenuBtnRef.current;
+    setOpen(false);
+    setPaletteLoaded(true);
+    setPaletteOpen(true);
+  };
 
   return (
     <>
       <header className="top-nav">
-        <Link href="/" className="text-base" style={{ fontFamily: "var(--font-mono)" }}>
-          <span style={{ color: "var(--foreground)" }}>&lt;</span>
-          <span style={{ color: "var(--primary)" }}>JA</span>
-          <span style={{ color: "var(--foreground)" }}>/&gt;</span>
-        </Link>
+        {/* Zone 1 (Left): Monogram + Mobile availability indicator */}
+        <div className="flex items-center gap-3 shrink-0">
+          <Link
+            href="/"
+            className="inline-flex items-center min-h-[44px] text-base"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            <span style={{ color: "var(--foreground)" }}>&lt;</span>
+            <span style={{ color: "var(--primary)" }}>JA</span>
+            <span style={{ color: "var(--foreground)" }}>/&gt;</span>
+          </Link>
 
-        {/* La Playa-style greeting with live time */}
-        <div className="hidden md:block text-xs text-muted-foreground uppercase">
-          Hi, stranger. It&apos;s a {timeGreeting} over here. {time}
+          <span className="inline-flex md:hidden items-center gap-1.5" aria-label="Available for Q1">
+            <span
+              className="w-2 h-2 rounded-full bg-[var(--primary)] availability-dot"
+              aria-hidden="true"
+            />
+            <span className="sr-only">Available for Q1</span>
+          </span>
+
+          {/* Zone 2 (Desktop Telemetry): Live WAT clock + availability */}
+          <div
+            className="hidden md:flex items-center gap-2.5 ml-2 pl-4 border-l border-dashed border-[var(--border)]/30"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            <LiveTime compact />
+            <span className="text-[var(--muted-foreground)]" aria-hidden="true">
+              ·
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] whitespace-nowrap">
+              <span
+                className="w-1.5 h-1.5 rounded-full bg-[var(--primary)] availability-dot shrink-0"
+                aria-hidden="true"
+              />
+              AVAILABLE FOR Q1
+            </span>
+          </div>
         </div>
 
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-[30px]">
-          {NAV_ITEMS.map((item) => {
-            const isActive = pathname === item.href;
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`text-xs uppercase tracking-[0.08em] transition-colors ${
-                  isActive
-                    ? "text-primary"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-                style={{ fontFamily: "var(--font-mono)" }}
-              >
-                {item.label}
-              </Link>
-            );
-          })}
-          <CoffeeToggle />
-        </nav>
+        {/* Zone 3 (Right Desktop): Primary nav + Cmd+K pill + CoffeeToggle */}
+        <div className="hidden md:flex items-center gap-5 shrink-0">
+          <nav aria-label="Primary" className="flex items-center gap-6">
+            {NAV_ITEMS.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`inline-flex items-center min-h-[44px] text-xs uppercase tracking-[0.08em] transition-colors ${
+                    isActive
+                      ? "text-primary"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                  style={{ fontFamily: "var(--font-mono)" }}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+          </nav>
 
-        <div className="flex md:hidden items-center gap-2">
+          <button
+            ref={desktopPillRef}
+            type="button"
+            onClick={openFromDesktopPill}
+            aria-label="Open command palette"
+            className="inline-flex items-center justify-center gap-1 min-w-[44px] min-h-[44px] px-2.5 border border-[var(--border)]/40 text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--border)] transition-colors text-xs cursor-pointer"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            {platform === "mac" && (
+              <>
+                <kbd className="px-1 py-0.5 text-[11px] leading-none border border-[var(--border)]/30">
+                  ⌘
+                </kbd>
+                <kbd className="px-1 py-0.5 text-[11px] leading-none border border-[var(--border)]/30">
+                  K
+                </kbd>
+              </>
+            )}
+            {platform === "other" && (
+              <>
+                <kbd className="px-1 py-0.5 text-[11px] leading-none border border-[var(--border)]/30">
+                  Ctrl
+                </kbd>
+                <kbd className="px-1 py-0.5 text-[11px] leading-none border border-[var(--border)]/30">
+                  K
+                </kbd>
+              </>
+            )}
+            {platform === "neutral" && (
+              <kbd className="px-1 py-0.5 text-[11px] leading-none border border-[var(--border)]/30">
+                K
+              </kbd>
+            )}
+          </button>
+
+          <CoffeeToggle />
+        </div>
+
+        {/* Zone 3 (Right Mobile): CoffeeToggle + Menu button */}
+        <div className="flex md:hidden items-center gap-2 shrink-0">
           <CoffeeToggle />
           <button
+            ref={mobileMenuBtnRef}
+            type="button"
             onClick={() => setOpen(true)}
             aria-label="Open menu"
             className="inline-flex items-center justify-center min-w-[44px] min-h-[44px]"
@@ -119,7 +206,12 @@ export function TopNav() {
             style={{ backgroundColor: "#0f0f0e", color: "#E8E2D0" }}
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
-              <Link href="/" onClick={() => setOpen(false)} className="text-base" style={{ fontFamily: "var(--font-mono)" }}>
+              <Link
+                href="/"
+                onClick={() => setOpen(false)}
+                className="inline-flex items-center min-h-[44px] text-base"
+                style={{ fontFamily: "var(--font-mono)" }}
+              >
                 <span className="text-white">&lt;</span>
                 <span style={{ color: "#8FA856" }}>JA</span>
                 <span className="text-white">/&gt;</span>
@@ -127,6 +219,7 @@ export function TopNav() {
               <div className="flex items-center gap-2">
                 <CoffeeToggle className="border-[#E8E2D0]/60 text-[#E8E2D0]" />
                 <button
+                  type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
                   className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-white"
@@ -140,23 +233,57 @@ export function TopNav() {
               {NAV_ITEMS.map((item, i) => {
                 const isActive = pathname === item.href;
                 return (
-                  <m.div key={item.href} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3, delay: 0.1 + i * 0.05 }}>
-                    <Link href={item.href} onClick={() => setOpen(false)} className={`block py-4 text-2xl font-medium uppercase tracking-[0.04em] transition-colors ${isActive ? "text-[#8FA856]" : "text-white/85 hover:text-white"}`} style={{ fontFamily: "var(--font-mono)" }}>
+                  <m.div
+                    key={item.href}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.3, delay: 0.1 + i * 0.05 }}
+                  >
+                    <Link
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className={`block py-4 text-2xl font-medium uppercase tracking-[0.04em] transition-colors ${
+                        isActive ? "text-[#8FA856]" : "text-white/85 hover:text-white"
+                      }`}
+                      style={{ fontFamily: "var(--font-mono)" }}
+                    >
                       {item.label}
                     </Link>
                   </m.div>
                 );
               })}
+
+              <button
+                type="button"
+                onClick={openFromMobileDrawer}
+                className="mt-4 inline-flex items-center gap-3 min-h-[44px] py-3 px-4 border border-dashed border-[#E8E2D0]/40 text-left text-sm uppercase tracking-[0.06em] text-[#E8E2D0] hover:border-[#8FA856] transition-colors"
+                style={{ fontFamily: "var(--font-mono)" }}
+              >
+                <Search size={16} aria-hidden="true" />
+                <span>Search / Jump to…</span>
+              </button>
             </nav>
 
             <div className="px-5 py-6 border-t border-white/10">
-              <p className="text-[10px] uppercase tracking-[0.1em] text-white/75" style={{ fontFamily: "var(--font-mono)" }}>
+              <p
+                className="text-[10px] uppercase tracking-[0.1em] text-white/75"
+                style={{ fontFamily: "var(--font-mono)" }}
+              >
                 * Coded by hand, backed by coffee
               </p>
             </div>
           </m.div>
         )}
       </AnimatePresence>
+
+      {paletteLoaded && (
+        <CommandPalette
+          open={paletteOpen}
+          onOpenChange={setPaletteOpen}
+          projects={projects}
+          returnFocusTo={returnFocusRef}
+        />
+      )}
     </>
   );
 }

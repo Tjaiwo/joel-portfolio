@@ -77,6 +77,7 @@ export default function AboutPage() {
                 height={1020}
                 sizes="(max-width: 768px) 100vw, 42vw"
                 priority
+                fetchPriority="high"
                 className="w-full h-auto object-cover"
                 style={{
                   filter: "grayscale(100%) sepia(100%) hue-rotate(50deg) saturate(0.8) brightness(0.9)",
