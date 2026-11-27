@@ -8,6 +8,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { BackToTop } from "@/components/back-to-top";
 import { TopNav } from "@/components/top-nav";
 import { EditorialFooter } from "@/components/editorial-footer";
+import { MotionProvider } from "@/components/motion-provider";
 
 const interTight = Inter_Tight({
   variable: "--font-sans",
@@ -85,13 +86,15 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body>
-        <TopNav />
-        <ThemeProvider>{children}</ThemeProvider>
-        <Toaster />
-        <Analytics />
-        <SpeedInsights />
-        <BackToTop />
-        <EditorialFooter />
+        <MotionProvider>
+          <TopNav />
+          <ThemeProvider>{children}</ThemeProvider>
+          <Toaster />
+          <Analytics />
+          <SpeedInsights />
+          <BackToTop />
+          <EditorialFooter />
+        </MotionProvider>
             <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
