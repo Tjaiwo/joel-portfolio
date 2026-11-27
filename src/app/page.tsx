@@ -33,7 +33,7 @@ function ProjectCard({ project, index }: { project: typeof PROJECTS[number]; ind
           width={project.width}
           height={project.height}
           sizes="(max-width: 768px) 100vw, 33vw"
-          priority={index < 3}
+          priority={index === 0}
           fetchPriority={index === 0 ? "high" : undefined}
           {...(index >= 3 ? { loading: "lazy" } : {})}
           className="lp-card-image"

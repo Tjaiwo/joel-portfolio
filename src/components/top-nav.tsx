@@ -14,6 +14,11 @@ const CommandPalette = dynamic(() => import("@/components/command-palette"), {
   ssr: false,
 });
 
+const LazyToaster = dynamic(
+  () => import("@/components/ui/toaster").then((mod) => mod.Toaster),
+  { ssr: false }
+);
+
 const NAV_ITEMS = [
   { href: "/", label: "WORK" },
   { href: "/about", label: "ABOUT" },
@@ -277,12 +282,15 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
       </AnimatePresence>
 
       {paletteLoaded && (
-        <CommandPalette
-          open={paletteOpen}
-          onOpenChange={setPaletteOpen}
-          projects={projects}
-          returnFocusTo={returnFocusRef}
-        />
+        <>
+          <CommandPalette
+            open={paletteOpen}
+            onOpenChange={setPaletteOpen}
+            projects={projects}
+            returnFocusTo={returnFocusRef}
+          />
+          <LazyToaster />
+        </>
       )}
     </>
   );
