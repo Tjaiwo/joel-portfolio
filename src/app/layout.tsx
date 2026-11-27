@@ -26,8 +26,10 @@ const ptMono = PT_Mono({
 const fraunces = Fraunces({
   variable: "--font-serif",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
+  weight: ["400", "500"],
+  style: ["italic"],
+  preload: false,
+  display: "swap",
 });
 
 export const metadata: Metadata = {
