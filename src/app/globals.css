@@ -130,7 +130,7 @@
   transition: background 0.2s ease;
 }
 .lp-card:hover { background: var(--secondary); }
-.lp-card-image { width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
+.lp-card-image { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
 .lp-card-body { padding: 1rem 1.25rem; }
 .lp-card-title { font-size: 14px; font-weight: 500; color: var(--foreground); margin-bottom: 4px; }
 .lp-card-url { font-size: 11px; color: var(--muted-foreground); }

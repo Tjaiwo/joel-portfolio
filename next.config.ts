@@ -14,15 +14,11 @@ const nextConfig: NextConfig = {
       "next-themes",
     ],
   },
-  images: { unoptimized: true },
-  // Force browsers to always fetch fresh assets
+  images: { formats: ["image/avif", "image/webp"] },
   headers: async () => [
     {
       source: "/(.*)",
       headers: [
-        { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
-        { key: "Pragma", value: "no-cache" },
-        { key: "Expires", value: "0" },
         { key: "X-Content-Type-Options", value: "nosniff" },
         { key: "X-Frame-Options", value: "DENY" },
         { key: "X-XSS-Protection", value: "1; mode=block" },
@@ -32,7 +28,19 @@ const nextConfig: NextConfig = {
       ],
     },
     {
-      source: "/_next/static/(.*)",
+      source: "/screenshots/:path*",
+      headers: [
+        { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+      ],
+    },
+    {
+      source: "/joel-photo.jpg",
+      headers: [
+        { key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" },
+      ],
+    },
+    {
+      source: "/_next/static/:path*",
       headers: [
         { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
       ],

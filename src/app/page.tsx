@@ -1,22 +1,23 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { EditorialHero } from "@/components/editorial-hero";
 import { Testimonials } from "@/components/testimonials";
 import { ArrowUpRight, ExternalLink, ArrowRight } from "lucide-react";
 
 const PROJECTS = [
-  { id: 1, slug: "elin-group", title: "Elin Group", description: "Corporate website for a diversified African industrial platform.", url: "https://elin-group.com/", image: "/screenshots/elingroup.webp", tags: ["WordPress", "Elementor", "Corporate", "SEO"], results: "7 subsidiary brands unified under one industrial platform", designer: true },
-  { id: 2, slug: "elin-air", title: "Elin Air", description: "Aviation company website with booking system.", url: "https://flyelinair.com/", image: "/screenshots/flyelinair.webp", tags: ["WordPress", "Elementor", "Booking System", "SEO"], results: "Integrated booking system with fleet showcase", designer: true },
-  { id: 5, slug: "evan-micky", title: "Evan Micky Photography", description: "Documentary-style wedding photography portfolio.", url: "https://evanmickyphotography.com/", image: "/screenshots/evanmickyphotography.webp", tags: ["WordPress", "Portfolio", "Gallery", "SEO"], results: "Clean photo gallery with a direct booking system", designer: false },
-  { id: 10, slug: "livewithlatasha", title: "Live With Latasha", description: "Headless WordPress site powered by an Astro frontend.", url: "https://livewithlatasha.com/", image: "/screenshots/case-studies/livewithlatasha/desktop-home.webp", tags: ["Astro", "Headless WP", "TypeScript"], results: "A high-performance digital platform with full editorial control", designer: false },
-  { id: 7, slug: "diamond-source", title: "Diamond Source Jewelers", description: "Custom jewelry e-commerce with deep taxonomy.", url: "https://www.diamondsourcejewelers.com", image: "/screenshots/case-studies/diamond-source/desktop-engagement.webp", tags: ["WooCommerce", "E-Commerce", "Data Migration"], results: "200+ products uploaded with 100% attribute coverage", designer: false },
-  { id: 3, slug: "mediapool", title: "Mediapool", description: "Creative media buying and planning agency.", url: "https://mediapool.ng/", image: "/screenshots/mediapool.webp", tags: ["WordPress", "Elementor", "Media", "SEO"], results: "Media campaigns for 4+ major Nigerian brands", designer: true },
-  { id: 4, slug: "clayton-prints", title: "Clayton Prints", description: "E-commerce store with WooCommerce.", url: "https://claytonprints.com/", image: "/screenshots/case-studies/clayton-prints/desktop-home.webp", tags: ["WordPress", "WooCommerce", "E-Commerce"], results: "Organized 8+ product categories with a fast checkout flow", designer: true },
-  { id: 6, slug: "atomdsn", title: "Atom", description: "Creative experiential design agency.", url: "https://atomdsn.com/", image: "/screenshots/case-studies/atomdsn/desktop-home.webp", tags: ["Web Design", "WordPress", "Agency", "SEO"], results: "Portfolio showcasing 20+ experiential brand activations", designer: false },
-  { id: 8, slug: "designed-spaces", title: "Designed Spaces by Yemi", description: "Architecture firm portfolio, 12+ projects.", url: "https://designedspacesbyyemi.com/", image: "/screenshots/case-studies/designed-spaces/desktop-home.webp", tags: ["Web Design", "WordPress", "Portfolio", "SEO"], results: "Portfolio showcasing 12+ landmark architectural projects", designer: false },
-  { id: 9, slug: "cedar-rush", title: "Cedar Rush", description: "Creative production and media company.", url: "https://cedarrush.ng/", image: "/screenshots/case-studies/cedar-rush/desktop-home.webp", tags: ["WordPress", "Elementor", "Media", "SEO"], results: "20+ years of creative production experience showcased", designer: false },
-  { id: 11, slug: "alukayode", title: "Alu Kayode", description: "Minimalist portfolio for an experiential design director.", url: "https://alukayode.com/", image: "/screenshots/case-studies/alukayode/desktop-home.webp", tags: ["WordPress", "Elementor", "Portfolio"], results: "A high-contrast, distraction-free gallery for physical design projects", designer: false },
+  { id: 1, slug: "elin-group", title: "Elin Group", description: "Corporate website for a diversified African industrial platform.", url: "https://elin-group.com/", image: "/screenshots/elingroup.webp", width: 800, height: 450, tags: ["WordPress", "Elementor", "Corporate", "SEO"], results: "7 subsidiary brands unified under one industrial platform", designer: true },
+  { id: 2, slug: "elin-air", title: "Elin Air", description: "Aviation company website with booking system.", url: "https://flyelinair.com/", image: "/screenshots/flyelinair.webp", width: 800, height: 500, tags: ["WordPress", "Elementor", "Booking System", "SEO"], results: "Integrated booking system with fleet showcase", designer: true },
+  { id: 5, slug: "evan-micky", title: "Evan Micky Photography", description: "Documentary-style wedding photography portfolio.", url: "https://evanmickyphotography.com/", image: "/screenshots/evanmickyphotography.webp", width: 800, height: 500, tags: ["WordPress", "Portfolio", "Gallery", "SEO"], results: "Clean photo gallery with a direct booking system", designer: false },
+  { id: 10, slug: "livewithlatasha", title: "Live With Latasha", description: "Headless WordPress site powered by an Astro frontend.", url: "https://livewithlatasha.com/", image: "/screenshots/case-studies/livewithlatasha/desktop-home.webp", width: 1200, height: 750, tags: ["Astro", "Headless WP", "TypeScript"], results: "A high-performance digital platform with full editorial control", designer: false },
+  { id: 7, slug: "diamond-source", title: "Diamond Source Jewelers", description: "Custom jewelry e-commerce with deep taxonomy.", url: "https://www.diamondsourcejewelers.com", image: "/screenshots/case-studies/diamond-source/desktop-engagement.webp", width: 1440, height: 900, tags: ["WooCommerce", "E-Commerce", "Data Migration"], results: "200+ products uploaded with 100% attribute coverage", designer: false },
+  { id: 3, slug: "mediapool", title: "Mediapool", description: "Creative media buying and planning agency.", url: "https://mediapool.ng/", image: "/screenshots/mediapool.webp", width: 800, height: 500, tags: ["WordPress", "Elementor", "Media", "SEO"], results: "Media campaigns for 4+ major Nigerian brands", designer: true },
+  { id: 4, slug: "clayton-prints", title: "Clayton Prints", description: "E-commerce store with WooCommerce.", url: "https://claytonprints.com/", image: "/screenshots/case-studies/clayton-prints/desktop-home.webp", width: 1440, height: 900, tags: ["WordPress", "WooCommerce", "E-Commerce"], results: "Organized 8+ product categories with a fast checkout flow", designer: true },
+  { id: 6, slug: "atomdsn", title: "Atom", description: "Creative experiential design agency.", url: "https://atomdsn.com/", image: "/screenshots/case-studies/atomdsn/desktop-home.webp", width: 1440, height: 900, tags: ["Web Design", "WordPress", "Agency", "SEO"], results: "Portfolio showcasing 20+ experiential brand activations", designer: false },
+  { id: 8, slug: "designed-spaces", title: "Designed Spaces by Yemi", description: "Architecture firm portfolio, 12+ projects.", url: "https://designedspacesbyyemi.com/", image: "/screenshots/case-studies/designed-spaces/desktop-home.webp", width: 1440, height: 900, tags: ["Web Design", "WordPress", "Portfolio", "SEO"], results: "Portfolio showcasing 12+ landmark architectural projects", designer: false },
+  { id: 9, slug: "cedar-rush", title: "Cedar Rush", description: "Creative production and media company.", url: "https://cedarrush.ng/", image: "/screenshots/case-studies/cedar-rush/desktop-home.webp", width: 1440, height: 900, tags: ["WordPress", "Elementor", "Media", "SEO"], results: "20+ years of creative production experience showcased", designer: false },
+  { id: 11, slug: "alukayode", title: "Alu Kayode", description: "Minimalist portfolio for an experiential design director.", url: "https://alukayode.com/", image: "/screenshots/case-studies/alukayode/desktop-home.webp", width: 1440, height: 900, tags: ["WordPress", "Elementor", "Portfolio"], results: "A high-contrast, distraction-free gallery for physical design projects", designer: false },
 ];
 
 const CASE_STUDY_SLUGS = ["elin-group", "elin-air", "evan-micky", "livewithlatasha", "diamond-source", "mediapool", "clayton-prints", "atomdsn", "designed-spaces", "cedar-rush", "alukayode"];
@@ -32,8 +33,16 @@ function ProjectCard({ project, index }: { project: typeof PROJECTS[number]; ind
       className="lp-card group"
     >
       <a href={project.url} target="_blank" rel="noopener noreferrer" className="block overflow-hidden">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={project.image} alt={project.title} loading="lazy" className="lp-card-image" />
+        <Image
+          src={project.image}
+          alt={`${project.title} — ${project.description}`}
+          width={project.width}
+          height={project.height}
+          sizes="(max-width: 768px) 100vw, 33vw"
+          priority={index < 3}
+          {...(index >= 3 ? { loading: "lazy" } : {})}
+          className="lp-card-image"
+        />
       </a>
       <div className="lp-card-body">
         <div className="flex items-start justify-between gap-2 mb-1.5">

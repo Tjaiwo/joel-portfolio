@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { IndustriesMarquee } from "@/components/industries-marquee";
 
@@ -69,10 +70,13 @@ export default function AboutPage() {
         <div className="grid md:grid-cols-12 gap-12 items-start">
           <div className="md:col-span-5">
             <div className="relative overflow-hidden border border-dashed border-primary bg-card">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
+              <Image
                 src="/joel-photo.jpg"
                 alt="Joel Akinlosotu - Web Developer"
+                width={768}
+                height={1020}
+                sizes="(max-width: 768px) 100vw, 42vw"
+                priority
                 className="w-full h-auto object-cover"
                 style={{
                   filter: "grayscale(100%) sepia(100%) hue-rotate(50deg) saturate(0.8) brightness(0.9)",
