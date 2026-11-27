@@ -14,6 +14,13 @@ export function CoffeeToggle() {
     const dark = stored === "dark" || (!stored && prefersDark);
     setIsDark(dark);
     updateTheme(dark);
+
+    const onThemeSync = (e: Event) => {
+      const nextDark = (e as CustomEvent<boolean>).detail;
+      setIsDark(nextDark);
+    };
+    window.addEventListener("portfolio-theme-change", onThemeSync);
+    return () => window.removeEventListener("portfolio-theme-change", onThemeSync);
   }, []);
 
   const updateTheme = (dark: boolean) => {
@@ -57,6 +64,7 @@ export function CoffeeToggle() {
     setIsDark(newDark);
     localStorage.setItem("theme", newDark ? "dark" : "light");
     updateTheme(newDark);
+    window.dispatchEvent(new CustomEvent("portfolio-theme-change", { detail: newDark }));
   };
 
   if (!mounted) return null;
@@ -64,7 +72,7 @@ export function CoffeeToggle() {
   return (
     <button
       onClick={toggle}
-      className="relative flex h-9 w-9 items-center justify-center rounded-full border border-dotted border-border transition-all hover:bg-secondary"
+      className="relative inline-flex h-11 w-11 min-w-[44px] min-h-[44px] items-center justify-center rounded-full border border-dotted border-border transition-all hover:bg-secondary"
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Coffee's done" : "Coffee's brewing"}
     >

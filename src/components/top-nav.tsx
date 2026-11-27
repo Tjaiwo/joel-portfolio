@@ -96,9 +96,13 @@ export function TopNav() {
           <CoffeeToggle />
         </nav>
 
-        <div className="flex md:hidden items-center gap-4">
+        <div className="flex md:hidden items-center gap-2">
           <CoffeeToggle />
-          <button onClick={() => setOpen(true)} aria-label="Open menu">
+          <button
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            className="inline-flex items-center justify-center min-w-[44px] min-h-[44px]"
+          >
             <Menu size={20} />
           </button>
         </div>
@@ -120,9 +124,16 @@ export function TopNav() {
                 <span style={{ color: "#6B7A3D" }}>JA</span>
                 <span className="text-white">/&gt;</span>
               </Link>
-              <button onClick={() => setOpen(false)} aria-label="Close menu" className="text-white">
-                <X size={22} />
-              </button>
+              <div className="flex items-center gap-2">
+                <CoffeeToggle />
+                <button
+                  onClick={() => setOpen(false)}
+                  aria-label="Close menu"
+                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-white"
+                >
+                  <X size={22} />
+                </button>
+              </div>
             </div>
 
             <nav aria-label="Mobile navigation" className="flex-1 flex flex-col justify-center px-5">
