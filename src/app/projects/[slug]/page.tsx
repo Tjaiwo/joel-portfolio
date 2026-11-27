@@ -88,14 +88,14 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
 
       <NextProject next={next} />
 
-      <footer className="border-t border-dotted border-border">
+      <nav aria-label="Case study navigation" className="border-t border-dotted border-border">
         <div className="mx-auto max-w-5xl px-6 py-8 lg:px-12">
           <div className="flex justify-between items-center">
             <a href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">← Back to work</a>
             <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Joel Akinlosotu</p>
           </div>
         </div>
-      </footer>
+      </nav>
     </main>
   );
 }

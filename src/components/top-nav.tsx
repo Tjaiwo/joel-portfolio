@@ -63,7 +63,7 @@ export function TopNav() {
 
   return (
     <>
-      <nav className="top-nav">
+      <header className="top-nav">
         <Link href="/" className="text-base" style={{ fontFamily: "var(--font-mono)" }}>
           <span style={{ color: "var(--foreground)" }}>&lt;</span>
           <span style={{ color: "var(--primary)" }}>JA</span>
@@ -75,7 +75,7 @@ export function TopNav() {
           Hi, stranger. It&apos;s a {timeGreeting} over here. {time}
         </div>
 
-        <div className="hidden md:flex items-center gap-[30px]">
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-[30px]">
           {NAV_ITEMS.map((item) => {
             const isActive = pathname === item.href;
             return (
@@ -94,7 +94,7 @@ export function TopNav() {
             );
           })}
           <CoffeeToggle />
-        </div>
+        </nav>
 
         <div className="flex md:hidden items-center gap-4">
           <CoffeeToggle />
@@ -102,7 +102,7 @@ export function TopNav() {
             <Menu size={20} />
           </button>
         </div>
-      </nav>
+      </header>
 
       <AnimatePresence>
         {open && (
@@ -125,7 +125,7 @@ export function TopNav() {
               </button>
             </div>
 
-            <div className="flex-1 flex flex-col justify-center px-5">
+            <nav aria-label="Mobile navigation" className="flex-1 flex flex-col justify-center px-5">
               {NAV_ITEMS.map((item, i) => {
                 const isActive = pathname === item.href;
                 return (
@@ -136,7 +136,7 @@ export function TopNav() {
                   </motion.div>
                 );
               })}
-            </div>
+            </nav>
 
             <div className="px-5 py-6 border-t border-white/10">
               <p className="text-[10px] uppercase tracking-[0.1em] text-white/40" style={{ fontFamily: "var(--font-mono)" }}>

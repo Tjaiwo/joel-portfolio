@@ -76,11 +76,11 @@ function ProjectCard({ project, index }: { project: typeof PROJECTS[number]; ind
 
 export default function Page() {
   return (
-    <>
+    <main>
       <EditorialHero />
 
       <section className="lp-section pt-[100px] lg:pt-[180px]">
-        <p className="lp-section-label">Selected work: 100% shipped by Joel</p>
+        <h2 className="lp-section-label">Selected work: 100% shipped by Joel</h2>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {PROJECTS.map((project, i) => (
@@ -118,6 +118,6 @@ export default function Page() {
           </div>
         </div>
       </section>
-    </>
+    </main>
   );
 }

@@ -141,6 +141,8 @@
 }
 
 .lp-section-label {
+  font-family: var(--font-mono);
+  font-weight: 400;
   font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em;
   color: var(--muted-foreground); margin-bottom: 0.5rem;
 }
