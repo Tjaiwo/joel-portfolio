@@ -28,6 +28,11 @@
   }
   h1, h2, h3, h4 { font-family: var(--font-sans); font-weight: 500; letter-spacing: normal; }
   em, i, .italic { font-family: var(--font-serif); font-style: italic; }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 }
 
 .dotted-border { border: 1px dashed var(--primary); }
@@ -37,18 +42,21 @@
 .dotted-input {
   background: transparent; border: none; border-bottom: 1px dashed var(--border);
   padding: 8px 0; font-family: var(--font-mono); font-size: 14px;
-  color: var(--foreground); width: 100%; outline: none;
+  color: var(--foreground); width: 100%;
 }
+.dotted-input:focus:not(:focus-visible),
+.dotted-textarea:focus:not(:focus-visible),
+.dotted-select:focus:not(:focus-visible) { outline: none; }
 .dotted-input::placeholder { color: var(--muted-foreground); }
 .dotted-textarea {
   background: transparent; border: 1px dashed var(--border); padding: 12px;
   font-family: var(--font-mono); font-size: 14px; color: var(--foreground);
-  width: 100%; outline: none; resize: vertical; min-height: 120px;
+  width: 100%; resize: vertical; min-height: 120px;
 }
 .dotted-select {
   background: transparent; border: none; border-bottom: 1px dashed var(--border);
   padding: 16px; font-family: var(--font-mono); font-size: 14px;
-  color: var(--foreground); width: 100%; outline: none; appearance: none; cursor: pointer;
+  color: var(--foreground); width: 100%; appearance: none; cursor: pointer;
 }
 .dotted-select option {
   padding: 16px; color: #3D4135; background: #F5F1E8;

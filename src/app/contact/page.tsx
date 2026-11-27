@@ -200,12 +200,12 @@ export default function ContactPage() {
             <div className="grid md:grid-cols-2 gap-10">
               <div>
                 <label className="text-sm font-mono uppercase tracking-widest font-bold mb-4 block text-foreground">Name *</label>
-                <input type="text" name="name" required value={form.name} onChange={handleChange} className="w-full bg-transparent border-b border-primary/30 pb-3 focus:outline-none focus:border-primary transition-colors text-lg" placeholder="Your name" disabled={status === "submitting"} />
+                <input type="text" name="name" required value={form.name} onChange={handleChange} className="w-full bg-transparent border-b border-primary/30 pb-3 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] focus:border-primary transition-colors text-lg" placeholder="Your name" disabled={status === "submitting"} />
                 {fieldErrors.name && <p className="text-xs text-destructive mt-2">{fieldErrors.name}</p>}
               </div>
               <div>
                 <label className="text-sm font-mono uppercase tracking-widest font-bold mb-4 block text-foreground">Email *</label>
-                <input type="email" name="email" required value={form.email} onChange={handleChange} className="w-full bg-transparent border-b border-primary/30 pb-3 focus:outline-none focus:border-primary transition-colors text-lg" placeholder="you@example.com" disabled={status === "submitting"} />
+                <input type="email" name="email" required value={form.email} onChange={handleChange} className="w-full bg-transparent border-b border-primary/30 pb-3 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] focus:border-primary transition-colors text-lg" placeholder="you@example.com" disabled={status === "submitting"} />
                 {fieldErrors.email && <p className="text-xs text-destructive mt-2">{fieldErrors.email}</p>}
               </div>
             </div>
@@ -263,7 +263,7 @@ export default function ContactPage() {
               <label className="text-sm font-mono uppercase tracking-widest font-bold mb-4 block text-foreground">Budget *</label>
               <div className="flex items-center border-b border-primary/30 pb-3 focus-within:border-primary transition-colors">
                 <span className="text-lg text-primary pr-3 font-mono">{currency.code}</span>
-                <input type="number" name="budget" required min={currency.min} value={form.budget} onChange={handleChange} className="bg-transparent border-0 flex-1 focus:outline-none text-lg" placeholder="Enter your budget" disabled={status === "submitting"} />
+                <input type="number" name="budget" required min={currency.min} value={form.budget} onChange={handleChange} className="bg-transparent border-0 flex-1 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] text-lg" placeholder="Enter your budget" disabled={status === "submitting"} />
               </div>
               <p className="text-xs font-mono text-muted-foreground mt-2 opacity-70">
                 Minimum budget: {formatMinBudget()} ({currency.name}).
@@ -273,13 +273,13 @@ export default function ContactPage() {
 
             <div>
               <label className="text-sm font-mono uppercase tracking-widest font-bold mb-4 block text-foreground">Project details *</label>
-              <textarea name="message" required value={form.message} onChange={handleChange} className="w-full bg-transparent border-b border-primary/30 pb-3 focus:outline-none focus:border-primary transition-colors text-lg" placeholder="Tell me about your project..." rows={3} disabled={status === "submitting"} />
+              <textarea name="message" required value={form.message} onChange={handleChange} className="w-full bg-transparent border-b border-primary/30 pb-3 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] focus:border-primary transition-colors text-lg" placeholder="Tell me about your project..." rows={3} disabled={status === "submitting"} />
               {fieldErrors.message && <p className="text-xs text-destructive mt-2">{fieldErrors.message}</p>}
             </div>
 
             <div>
               <label className="text-sm font-mono uppercase tracking-widest font-bold mb-4 block text-foreground">How Did You Find Me? *</label>
-              <input type="text" name="hearAbout" required value={form.hearAbout} onChange={handleChange} className="w-full bg-transparent border-b border-primary/30 pb-3 focus:outline-none focus:border-primary transition-colors text-lg" placeholder="How did you hear about me?" disabled={status === "submitting"} />
+              <input type="text" name="hearAbout" required value={form.hearAbout} onChange={handleChange} className="w-full bg-transparent border-b border-primary/30 pb-3 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--primary)] focus:border-primary transition-colors text-lg" placeholder="How did you hear about me?" disabled={status === "submitting"} />
             </div>
 
             <label className="flex items-start gap-3 cursor-pointer">
