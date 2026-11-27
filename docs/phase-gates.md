@@ -61,3 +61,23 @@ Measured sequentially via clean CDP sessions (throttled Moto G Power, `7×` on `
 | **`/`** | `7` | **`700 / 936 / 1,042 / 1,137 / 1,214 ms`** (IQR `201`, spread `514`) · `[700, 1098, 1176, 1214, 832, 1042, 1039]` | `1,890 / 2,586 / 2,671 / 2,849 ms` · `[1890, 2586, 2849, 2713, 2452, 2439, 2628]` | `1,339 / 1,523 / 1,685 / 1,876 ms` · `[1523, 1499, 1876, 1339, 1683, 1440, 1686]` | `1,523 ms` (`[1523, 1499, 1543, 1339, 1683, 1440, 1686]`) | `img.lp-card-image` (`22,945 B` xfer med / `22,678 B` raw) | `0` (`0–0.0008`) / `73` (`70–81`) |
 | **`/about`** | `7` | **`776 / 886 / 928 / 1,236 / 1,476 ms`** (IQR `350`, spread `700`) · `[925, 776, 1476, 1185, 928, 1287, 846]` | `2,484 / 2,649 / 2,760 / 2,959 ms` · `[2959, 2484, 2720, 2625, 2649, 2527, 2800]` | `1,503 / 1,627 / 1,712 / 1,863 ms` · `[1512, 1503, 1527, 1654, 1863, 1627, 1770]` | `1,604 ms` (`[1512, 1503, 1527, 1654, 1717, 1627, 1604]`) | `img.w-full` (`32,891 B` xfer / `32,632 B` raw) | `0` (`0–0.0008`) / `73` (`70–78`) |
 | **`/projects/elin-group`** | `5` | **`1,261 / 1,353 / 1,857 / 2,025 / 2,040 ms`** (IQR `672`, spread `779`) · `[1857, 1353, 2025, 1261, 2040]` | `976 / 2,531 / 3,089 / 3,159 ms` · `[3089, 989, 976, 2531, 3159]` | `1,637 / 1,842 / 1,845 / 1,942 ms` · `[1845, 1637, 1942, 1842, 1729]` | `1,842 ms` (`[1845, 1637, 1942, 1842, 1729]`) | `header.relative > div.relative > div.flex > p.mt-6` (HTML text, `null` bytes) | `0.0008` (`0–0.0008`) / `70` (`64–74`) |
+
+---
+
+## Post-Server-Components Production Baseline (`main` @ `07f21d4`, `https://www.joelakinlosotu.xyz/`, `x-vercel-cache=PRERENDER`)
+
+Converted `/projects/[slug]` (`f3bcd13`), `/` (`0b8f141`), and `/about` (`07f21d4`) to Server Components with zero Framer Motion in route chunks (scroll reveals handled via `RevealOnScroll` + CSS; hero background parallax kept as minimal `HeroParallaxBg` island).
+
+| Route | Runs | TBT (`min / p25 / med / p75 / max`, IQR, spread) vs `9cb7adc` | `simLCP` (`min / med / p75 / max`) vs `9cb7adc` | `obsLCP` Median | `obsFCP` Median | `CLS` / `Perf` (med) | Target (`p75 < 2,000 ms`) |
+|---|---:|---|---|---|---|---|---|
+| **`/`** (`0b8f141`+) | `7` | **`900 / 1,035 / 1,144 / 1,384 / 1,614 ms`** (IQR `349`, spread `714`) · `[1614, 1144, 1490, 976, 1094, 900, 1277]` (`+247 ms` p75) | `2,527 / 2,677 / 2,709 / 2,899 ms` (`+91 ms`) | `1,544 ms` (`+21 ms`) | `1,383 ms` (**`-140 ms`**) | `0` / `72` (`67–75`) | **PASS (`1,384 < 2,000`)** |
+| **`/about`** (`07f21d4`) | `7` | **`1,138 / 1,377 / 1,527 / 1,653 / 1,865 ms`** (IQR `276`, spread `727`) · `[1527, 1423, 1138, 1330, 1865, 1698, 1607]` (`+417 ms` p75) | `2,734 / 2,891 / 2,951 / 2,992 ms` (`+242 ms`) | `1,793 ms` (`+166 ms`) | `1,568 ms` (`-36 ms`) | `0` / `68` (`67–71`) | (`1,653 < 2,000`) |
+| **`/projects/elin-group`** (`f3bcd13`+) | `7` | **`817 / 1,302 / 1,831 / 2,130 / 2,839 ms`** (IQR `828`, spread `2,022`) · `[2167, 2092, 2839, 1288, 1831, 817, 1315]` (`+105 ms` p75, `-26 ms` med) | `929 / 1,008 / 1,082 / 2,762 ms` (**`-1,523 ms`**) | `1,866 ms` (`+24 ms`) | `1,866 ms` (`+24 ms`) | `0.0008` / `71` (`69–76`) | (`/projects/elin-group` `p75 2,130 ms` > `2,000`; `10`-run follow-up recommended due to `2,022 ms` spread) |
+
+### Residual Main-Thread Cost (Post-RSC `bootup-time`)
+- Route chunks (`feb11da541254801.js` `1.5 KB` raw on `/projects/[slug]`, `c56eac075ffe074c.js` `14.8 KB` raw on `/`, `9f782341bce74d71.js` `16.3 KB` raw on `/about`) contribute `0 ms` to top `bootup-time`.
+- Remaining CPU blocking sits inside the shared `RootLayout` client tree ([src/app/layout.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/layout.tsx#L98-L106)):
+  - `86d10f68de2d4a8f.js` (`react-dom` reconciler `198 KB` raw): `856–1,639 ms` total (`738–1,381 ms` scripting)
+  - `0d6c6744ebdc908a.js` (`next/app-router`): `86–606 ms`
+  - `9d613cbad01efcdc.js` / `8cc8ad5e400460da.js` (`framer-motion` runtime kept loaded by `MotionProvider`, `TopNav`, `CoffeeToggle`, and `BackToTop`): `114–231 ms`
+- **Next architectural lever (if reducing `RootLayout` TBT further or cutting `simLCP ≤ 2,500 ms` on `/` & `/about`):** remove Framer Motion from initial `RootLayout` (`TopNav`/`CoffeeToggle` CSS transitions + scroll-deferred `BackToTop` + remove `<MotionProvider>` wrapper) and eliminate render-blocking CSS or optimize `/_next/image` hero `sizes`/quality.
