@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import { Title as DialogTitle, Description as DialogDescription } from "@radix-ui/react-dialog";
 import { m } from "framer-motion";
-import { Search, ArrowUpRight, Copy, SunMoon, FileText, Github } from "lucide-react";
+import { Search, ArrowUpRight, Copy, SunMoon, Github } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { THEME_CHANGE_EVENT } from "@/components/coffee-toggle";
 
@@ -85,22 +85,9 @@ export default function CommandPalette({
     closeAndRestoreFocus();
   };
 
-  const handleDownloadCv = () => {
-    // TODO: Point directly to /cv.pdf once public/cv.pdf is added
-    navigateTo("/contact");
-  };
-
   const handleOpenGithub = () => {
     window.open(GITHUB_URL, "_blank", "noopener,noreferrer");
     closeAndRestoreFocus();
-  };
-
-  const handleItemKeyDown = (e: React.KeyboardEvent, action: () => void) => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      e.stopPropagation();
-      action();
-    }
   };
 
   return (
@@ -154,30 +141,24 @@ export default function CommandPalette({
               className="mb-2 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.08em] [&_[cmdk-group-heading]]:text-[var(--muted-foreground)]"
             >
               <Command.Item
-                tabIndex={0}
                 value="Home Work"
                 onSelect={() => navigateTo("/")}
-                onKeyDown={(e) => handleItemKeyDown(e, () => navigateTo("/"))}
                 className={ITEM_CLASS}
               >
                 <span>Home</span>
                 <span className="text-[11px] text-[var(--muted-foreground)]">/</span>
               </Command.Item>
               <Command.Item
-                tabIndex={0}
                 value="About"
                 onSelect={() => navigateTo("/about")}
-                onKeyDown={(e) => handleItemKeyDown(e, () => navigateTo("/about"))}
                 className={ITEM_CLASS}
               >
                 <span>About</span>
                 <span className="text-[11px] text-[var(--muted-foreground)]">/about</span>
               </Command.Item>
               <Command.Item
-                tabIndex={0}
                 value="Contact"
                 onSelect={() => navigateTo("/contact")}
-                onKeyDown={(e) => handleItemKeyDown(e, () => navigateTo("/contact"))}
                 className={ITEM_CLASS}
               >
                 <span>Contact</span>
@@ -192,13 +173,9 @@ export default function CommandPalette({
               {projects.map((project) => (
                 <Command.Item
                   key={project.slug}
-                  tabIndex={0}
                   value={`${project.title} ${project.industry}`}
                   keywords={[project.title, project.industry, ...project.services]}
                   onSelect={() => navigateTo(`/projects/${project.slug}`)}
-                  onKeyDown={(e) =>
-                    handleItemKeyDown(e, () => navigateTo(`/projects/${project.slug}`))
-                  }
                   className={ITEM_CLASS}
                 >
                   <span className="truncate">{project.title}</span>
@@ -215,11 +192,9 @@ export default function CommandPalette({
               className="border-t border-dashed border-[var(--border)]/25 pt-2 [&_[cmdk-group-heading]]:px-3 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.08em] [&_[cmdk-group-heading]]:text-[var(--muted-foreground)]"
             >
               <Command.Item
-                tabIndex={0}
                 value="Copy email"
                 keywords={["email", "mail", CONTACT_EMAIL]}
                 onSelect={handleCopyEmail}
-                onKeyDown={(e) => handleItemKeyDown(e, handleCopyEmail)}
                 className={ITEM_CLASS}
               >
                 <span className="inline-flex items-center gap-2">
@@ -232,11 +207,9 @@ export default function CommandPalette({
               </Command.Item>
 
               <Command.Item
-                tabIndex={0}
                 value="Toggle theme"
                 keywords={["dark", "light", "mode", "coffee"]}
                 onSelect={handleToggleTheme}
-                onKeyDown={(e) => handleItemKeyDown(e, handleToggleTheme)}
                 className={ITEM_CLASS}
               >
                 <span className="inline-flex items-center gap-2">
@@ -247,26 +220,9 @@ export default function CommandPalette({
               </Command.Item>
 
               <Command.Item
-                tabIndex={0}
-                value="Download CV"
-                keywords={["resume", "cv", "pdf"]}
-                onSelect={handleDownloadCv}
-                onKeyDown={(e) => handleItemKeyDown(e, handleDownloadCv)}
-                className={ITEM_CLASS}
-              >
-                <span className="inline-flex items-center gap-2">
-                  <FileText size={13} aria-hidden="true" />
-                  Download CV
-                </span>
-                <span className="text-[11px] text-[var(--muted-foreground)]">Request via Contact</span>
-              </Command.Item>
-
-              <Command.Item
-                tabIndex={0}
                 value="Open on GitHub"
                 keywords={["github", "code", "Tjaiwo"]}
                 onSelect={handleOpenGithub}
-                onKeyDown={(e) => handleItemKeyDown(e, handleOpenGithub)}
                 className={ITEM_CLASS}
               >
                 <span className="inline-flex items-center gap-2">
@@ -279,7 +235,7 @@ export default function CommandPalette({
           </Command.List>
 
           <div className="flex items-center justify-between px-4 py-2 border-t border-dashed border-[var(--border)]/30 text-[10px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
-            <span>↑↓ / Tab navigate · ↵ select</span>
+            <span>↑↓ navigate · ↵ select</span>
             <span>Esc close</span>
           </div>
         </m.div>
