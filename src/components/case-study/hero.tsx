@@ -23,8 +23,6 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const imageY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
-  const contentY = useTransform(scrollYProgress, [0, 0.6], ["0%", "20%"]);
 
   useEffect(() => {
     const check = () => setIsDesktop(window.innerWidth >= 768);
@@ -64,8 +62,7 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
         />
       )}
 
-      <m.div
-        style={{ opacity: contentOpacity, y: contentY }}
+      <div
         className="relative z-10 mx-auto flex min-h-[100svh] lg:min-h-[80vh] max-w-7xl flex-col justify-center px-6 py-6 sm:px-8 lg:px-12"
       >
         <div className="flex flex-col justify-center flex-1">
@@ -101,7 +98,7 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
           <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Read time</dt><dd className="mt-1.5 text-sm font-medium text-white">~{readingTime} min</dd></div>
           <div className="col-span-2 sm:col-span-1"><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Services</dt><dd className="mt-1.5 flex flex-wrap gap-1.5">{cs.meta.services.slice(0, 3).map((s) => (<span key={s} className="rounded-md border border-white/25 px-2 py-0.5 text-xs text-white/85">{s}</span>))}</dd></div>
         </dl>
-      </m.div>
+      </div>
     </header>
   );
 }
