@@ -6,6 +6,7 @@ import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { RevealText } from "@/components/reveal-text";
 import { ProjectViewSwitcher } from "@/components/project-view-switcher";
 import { ProjectHoverPreview } from "@/components/project-hover-preview";
+import { HowIWorkDrum } from "@/components/how-i-work-drum";
 import { getFeaturedCaseStudies, type CaseStudy } from "@/data/case-studies";
 import { ArrowUpRight, ExternalLink, ArrowRight } from "lucide-react";
 
@@ -181,6 +182,8 @@ export default function Page() {
   return (
     <main>
       <EditorialHero />
+
+      <HowIWorkDrum />
 
       <section className="lp-section pt-[100px] lg:pt-[180px]">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
