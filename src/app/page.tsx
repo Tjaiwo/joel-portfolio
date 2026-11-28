@@ -4,10 +4,15 @@ import { EditorialHero } from "@/components/editorial-hero";
 import { Testimonials } from "@/components/testimonials";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { RevealText } from "@/components/reveal-text";
+import { ProjectViewSwitcher } from "@/components/project-view-switcher";
 import { getFeaturedCaseStudies, type CaseStudy } from "@/data/case-studies";
 import { ArrowUpRight, ExternalLink, ArrowRight } from "lucide-react";
 
 const DESIGNER = { name: "Mayowa Oduntan", url: "https://thisismayor.webflow.io/" };
+
+function extractYear(date: string): string {
+  return date.match(/\d{4}/)?.[0] ?? date;
+}
 
 function ProjectCard({ project, index }: { project: CaseStudy; index: number }) {
   const cardContent = (
@@ -66,8 +71,100 @@ function ProjectCard({ project, index }: { project: CaseStudy; index: number }) 
   );
 }
 
+function ProjectCompactGrid({ projects }: { projects: CaseStudy[] }) {
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-[880px]">
+      {projects.map((project) => (
+        <Link
+          key={project.slug}
+          href={`/projects/${project.slug}`}
+          className="lp-grid-card group block w-full max-w-[280px] h-[176px] overflow-hidden border border-dashed border-[var(--primary)] bg-[var(--card)] hover:bg-[var(--secondary)] transition-colors"
+        >
+          <Image
+            src={project.cardImage}
+            alt={`${project.title} — ${project.cardDescription}`}
+            width={project.cardWidth}
+            height={project.cardHeight}
+            sizes="(max-width: 640px) 100vw, 280px"
+            loading="lazy"
+            className="block w-full h-[112px] object-cover object-top"
+          />
+          <div className="px-3 py-2">
+            <div className="flex items-baseline justify-between gap-2">
+              <h3 className="text-xs font-medium text-[var(--foreground)] truncate">
+                {project.title}
+              </h3>
+              <span className="font-mono text-[10px] tabular-nums text-[var(--muted-foreground)] shrink-0">
+                {extractYear(project.meta.date)}
+              </span>
+            </div>
+            <p className="mt-0.5 text-[10px] text-[var(--muted-foreground)] truncate">
+              {project.cardTags.slice(0, 3).join(" / ")}
+            </p>
+          </div>
+        </Link>
+      ))}
+    </div>
+  );
+}
+
+function ProjectDenseIndex({ projects }: { projects: CaseStudy[] }) {
+  return (
+    <div>
+      <div
+        className="hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)_72px_minmax(0,2fr)_32px] gap-4 pb-3 border-b border-dashed border-[var(--primary)] text-[11px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]"
+        aria-hidden="true"
+      >
+        <span>Project</span>
+        <span>Client</span>
+        <span>Year</span>
+        <span>Stack</span>
+        <span className="text-right">→</span>
+      </div>
+
+      <ul>
+        {projects.map((cs) => (
+          <li key={cs.slug}>
+            <Link
+              href={`/projects/${cs.slug}`}
+              className="group grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)_72px_minmax(0,2fr)_32px] items-center gap-x-4 gap-y-1 py-3.5 min-h-[48px] border-b border-dashed border-[var(--border)]/50 hover:bg-[var(--secondary)]/60 transition-colors px-2 -mx-2"
+            >
+              <span className="font-sans text-base font-medium text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
+                {cs.title}
+              </span>
+              <span className="text-xs text-[var(--muted-foreground)] col-span-2 md:col-span-1">
+                {cs.meta.industry}
+              </span>
+              <span className="text-xs text-[var(--muted-foreground)] tabular-nums row-start-1 col-start-2 md:row-start-auto md:col-start-auto justify-self-end md:justify-self-start">
+                {extractYear(cs.meta.date)}
+              </span>
+              <span className="text-xs text-[var(--muted-foreground)] col-span-2 md:col-span-1">
+                {cs.cardTags.slice(0, 3).join(" / ")}
+              </span>
+              <span
+                className="hidden md:inline-flex justify-self-end text-[var(--muted-foreground)] group-hover:text-[var(--primary)] transition-colors"
+                aria-hidden="true"
+              >
+                <ArrowUpRight size={14} />
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function Page() {
   const featuredProjects = getFeaturedCaseStudies();
+
+  const stageSlot = (
+    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {featuredProjects.map((project, i) => (
+        <ProjectCard key={project.slug} project={project} index={i} />
+      ))}
+    </div>
+  );
 
   return (
     <main>
@@ -86,11 +183,11 @@ export default function Page() {
           </Link>
         </div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {featuredProjects.map((project, i) => (
-            <ProjectCard key={project.slug} project={project} index={i} />
-          ))}
-        </div>
+        <ProjectViewSwitcher
+          stage={stageSlot}
+          grid={<ProjectCompactGrid projects={featuredProjects} />}
+          index={<ProjectDenseIndex projects={featuredProjects} />}
+        />
       </section>
 
       <Testimonials />

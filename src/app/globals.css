@@ -385,9 +385,26 @@ body::before {
   .line-inner.is-revealed {
     transform: translateY(0);
   }
+
+  .project-view-panel:not([hidden]) {
+    animation: view-panel-in var(--duration-fast) var(--ease-editorial);
+  }
+}
+
+@keyframes view-panel-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .project-view-panel {
+    animation: none !important;
+    transition: none !important;
+  }
   .reveal-on-scroll {
     opacity: 1;
     transform: none;
