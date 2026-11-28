@@ -81,3 +81,33 @@ Converted `/projects/[slug]` (`f3bcd13`), `/` (`0b8f141`), and `/about` (`07f21d
   - `0d6c6744ebdc908a.js` (`next/app-router`): `86–606 ms`
   - `9d613cbad01efcdc.js` / `8cc8ad5e400460da.js` (`framer-motion` runtime kept loaded by `MotionProvider`, `TopNav`, `CoffeeToggle`, and `BackToTop`): `114–231 ms`
 - **Next architectural lever (if reducing `RootLayout` TBT further or cutting `simLCP ≤ 2,500 ms` on `/` & `/about`):** remove Framer Motion from initial `RootLayout` (`TopNav`/`CoffeeToggle` CSS transitions + scroll-deferred `BackToTop` + remove `<MotionProvider>` wrapper) and eliminate render-blocking CSS or optimize `/_next/image` hero `sizes`/quality.
+
+---
+
+## Phase 2 RSC refactor — retrospective
+
+### Pre/Post 7-Run Comparison (`9cb7adc` → `07f21d4`)
+
+| Route | Pre `9cb7adc` TBT (`med / p75`, all runs) | Post `07f21d4` TBT (`med / p75`, all runs) | `Δ TBT` (`med / p75`) | `simLCP` (`Pre → Post` med) |
+|---|---|---|---|---|
+| **`/`** | `1,042 / 1,137 ms` · `[700, 1098, 1176, 1214, 832, 1042, 1039]` | `1,144 / 1,384 ms` · `[1614, 1144, 1490, 976, 1094, 900, 1277]` | `+102 / +247 ms` | `2,586 → 2,677 ms` |
+| **`/about`** | `928 / 1,236 ms` · `[925, 776, 1476, 1185, 928, 1287, 846]` | `1,527 / 1,653 ms` · `[1527, 1423, 1138, 1330, 1865, 1698, 1607]` | `+599 / +417 ms` | `2,649 → 2,891 ms` |
+| **`/projects/elin-group`** | `1,857 / 2,025 ms` (5 runs) · `[1857, 1353, 2025, 1261, 2040]` | `1,831 / 2,130 ms` (7 runs) · `[2167, 2092, 2839, 1288, 1831, 817, 1315]` | `−26 / +105 ms` | `2,531 →` **`1,008 ms`** (`−1,523 ms`) |
+
+### Honest Assessment
+The `/projects/elin-group` `simLCP` improvement (`2,531 ms → 1,008 ms` median, `−1,523 ms`) is real and stands as the refactor's clear win, achieved by isolating Framer Motion scroll hooks into a minimal parallax island and cutting that route's client chunk by `−87.5%` (`12,181 B → 1,525 B` raw). On `/about`, a 10-run re-measurement of `07f21d4` (`[3861, 2976, 2589, 2371, 4094, 2629, 2333, 2459, 3335, 3262] ms`, median `2,803 ms`, `p75 3,317 ms`, IQR `825 ms`, min `2,333 ms`, max `4,094 ms`) triggered the `p75 ≥ 1,236 + 300 ms` revert rule and `/about` was reverted cleanly in `896a8a5`, yet 5 post-revert confirmation runs still produced `[3635, 1440, 2840, 3253, 2328] ms` (median `2,840 ms`, `p75 3,253 ms`), showing the shift was driven primarily by session-to-session host CPU contention rather than the RSC change itself. Meanwhile, `/` remained inside normal run-to-run variance (`1,042 → 1,144 ms` median) and should not be framed as either a win or a regression. Finally, the original urgency came from 3-run TBT medians (`2,741 ms` on `/` at `3df9e7b`) that were not reproduced once measured cleanly at 7 runs (`1,042 ms` at `9cb7adc`); 3-run Lighthouse TBT samples are insufficient to gate or prioritize engineering work.
+
+### Decision Record
+- **RSC refactor sequence:** Closed cleanly on `main` @ `896a8a5` (`/` and `/projects/[slug]` remain RSC; `/about` reverted per threshold rule).
+- **Branches preserved:** `feat/telemetry-rail-cmdk` (`4e13140`), `perf/prod-tbt-diagnosis` (`00959b8`), `perf/rsc-case-studies` (`316e06b`), `perf/rsc-home` (`fb8959b`), and `perf/rsc-about` (`c518e1e`).
+- **Remaining TBT floor:** Shared `RootLayout` chunks (`86d10f68de2d4a8f.js` react-dom reconciler + `0d6c6744ebdc908a.js` app-router + Framer Motion pulled by `TopNav`, `CoffeeToggle`, and `BackToTop`), addressed separately if pursued.
+
+### Final Post-Close-Out Production State (`main` @ `896a8a5`, `https://www.joelakinlosotu.xyz/`)
+
+| Route | State | Runs | TBT (`min / p25 / med / p75 / max`, IQR, all runs) | `simLCP` (med) | `obsLCP` (med) | `CLS` / `Perf` |
+|---|---|---:|---|---:|---:|---|
+| **`/`** (`0b8f141`+) | RSC (`RevealOnScroll`) | `7` | `900 / 1,035 / 1,144 / 1,384 / 1,614 ms` (IQR `349`) · `[1614, 1144, 1490, 976, 1094, 900, 1277]` | `2,677 ms` | `1,544 ms` | `0` / `72` |
+| **`/about`** (`896a8a5`) | Reverted (client route, 5 conf runs) | `5` | `1,440 / 2,328 / 2,840 / 3,253 / 3,635 ms` (IQR `925`) · `[3635, 1440, 2840, 3253, 2328]` | `2,750 ms` | `2,151 ms` | `0` (`0.0008`) / `63` |
+| **`/projects/elin-group`** (`f3bcd13`+) | RSC (`HeroParallaxBg` + `RevealOnScroll`) | `7` | `817 / 1,302 / 1,831 / 2,130 / 2,839 ms` (IQR `828`) · `[2167, 2092, 2839, 1288, 1831, 817, 1315]` | **`1,008 ms`** | `1,866 ms` | `0.0008` / `71` |
+
+- **Accessibility / Palette / Reduced Motion (`07f21d4` full suite + `896a8a5` `/about` axe):** `axe-core` **`0` violations** across `/`, `/about`, `/contact`, `/projects/elin-group` (dark & light); `Cmd/Ctrl+K` palette `17` items + `Copy email` toast + `Toggle theme` sync + reduced-motion static dot & `transform: none` verified.
