@@ -1007,6 +1007,13 @@ export function getFeaturedCaseStudies(): CaseStudy[] {
   return CASE_STUDIES.filter((cs) => cs.featured);
 }
 
+export function getNextFeaturedCaseStudy(slug: string): CaseStudy | undefined {
+  const featured = getFeaturedCaseStudies();
+  const idx = featured.findIndex((cs) => cs.slug === slug);
+  if (idx === -1) return undefined;
+  return featured[(idx + 1) % featured.length];
+}
+
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
   return CASE_STUDIES.find((cs) => cs.slug === slug);
 }

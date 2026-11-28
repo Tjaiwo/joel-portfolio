@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { CASE_STUDIES, getCaseStudyBySlug, getAllCaseStudySlugs } from "@/data/case-studies";
+import { getCaseStudyBySlug, getAllCaseStudySlugs, getNextFeaturedCaseStudy } from "@/data/case-studies";
 import { CaseStudyHero } from "@/components/case-study/hero";
 import { CaseStudyIntro } from "@/components/case-study/intro";
 import { BlockRenderer } from "@/components/case-study/blocks";
@@ -39,7 +39,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
   const cs = getCaseStudyBySlug(slug);
   if (!cs) notFound();
 
-  const next = CASE_STUDIES.find((c) => c.slug === cs.nextSlug);
+  const next = cs.featured ? getNextFeaturedCaseStudy(cs.slug) : undefined;
 
   const creativeWorkSchema = {
     "@context": "https://schema.org",
@@ -77,7 +77,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         <BlockRenderer key={block.id} block={block} index={i} />
       ))}
 
-      <NextProject next={next} />
+      <NextProject next={next} isArchived={!cs.featured} />
 
       <nav aria-label="Case study navigation" className="border-t border-dotted border-border">
         <div className="mx-auto max-w-5xl px-6 py-8 lg:px-12">
