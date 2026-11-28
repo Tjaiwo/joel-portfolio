@@ -157,6 +157,14 @@ export default function CommandPalette({
                 <span className="text-[11px] text-[var(--muted-foreground)]">/about</span>
               </Command.Item>
               <Command.Item
+                value="Archive Index All Projects"
+                onSelect={() => navigateTo("/archive")}
+                className={ITEM_CLASS}
+              >
+                <span>Archive</span>
+                <span className="text-[11px] text-[var(--muted-foreground)]">/archive</span>
+              </Command.Item>
+              <Command.Item
                 value="Contact"
                 onSelect={() => navigateTo("/contact")}
                 className={ITEM_CLASS}

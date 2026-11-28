@@ -103,7 +103,7 @@ export default function AboutPage() {
               My work is about <em>clarity over cleverness</em>. The fastest path to a happy client isn't a fancier design, it's a clearer one. Every decision I make is measured against the business goal: reducing reliance on brokers, enabling direct customer acquisition, making the work visible.
             </p>
             <p>
-              I've shipped 50+ freelance projects with a 95% client satisfaction rate. Eleven of those are featured on this site as full case studies. Each one shipped, measured, and documented.
+              I've shipped 50+ freelance projects with a 95% client satisfaction rate. Nine of those are featured on this site as full case studies. Each one shipped, measured, and documented.
             </p>
             <p>
               When I'm not coding, I'm reading, walking, or scheming about the next project. Let's build something useful.

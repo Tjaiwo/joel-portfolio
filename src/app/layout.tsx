@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   title: "Joel Akinlosotu — Web Developer",
   description:
-    "WordPress and Next.js developer based in Lagos. Eleven live projects across aviation, industrial, media, e-commerce, and architecture.",
+    "WordPress and Next.js developer based in Lagos. Nine live projects across aviation, industrial, media, e-commerce, and architecture.",
   keywords: [
     "Joel Akinlosotu",
     "WordPress Developer",
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Joel Akinlosotu — Web Developer",
     description:
-      "WordPress and Next.js developer based in Lagos. Eleven live projects shipped.",
+      "WordPress and Next.js developer based in Lagos. Nine live projects shipped.",
     images: [{ url: "https://www.joelakinlosotu.xyz/screenshots/elingroup.webp", width: 1200, height: 630, alt: "Joel Akinlosotu - Web Developer" }],
     type: "website",
   },
@@ -81,7 +81,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const commandProjects = CASE_STUDIES.slice(0, 11).map((cs) => ({
+  const commandProjects = CASE_STUDIES.filter((cs) => cs.featured).map((cs) => ({
     slug: cs.slug,
     title: cs.title,
     industry: cs.meta.industry,
