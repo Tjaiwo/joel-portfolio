@@ -6,6 +6,7 @@ import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { RevealText } from "@/components/reveal-text";
 import { ProjectViewSwitcher } from "@/components/project-view-switcher";
 import { ProjectHoverPreview } from "@/components/project-hover-preview";
+import { ProjectWheel, type WheelProject } from "@/components/project-wheel";
 import { HowIWorkDrum } from "@/components/how-i-work-drum";
 import { getFeaturedCaseStudies, type CaseStudy } from "@/data/case-studies";
 import { ArrowUpRight, ExternalLink, ArrowRight } from "lucide-react";
@@ -79,45 +80,6 @@ function ProjectCard({ project, index }: { project: CaseStudy; index: number }) 
   );
 }
 
-function ProjectCompactGrid({ projects }: { projects: CaseStudy[] }) {
-  return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-[880px]">
-      {projects.map((project) => (
-        <Link
-          key={project.slug}
-          href={`/projects/${project.slug}`}
-          className="lp-grid-card group block w-full max-w-[280px] h-[176px] overflow-hidden border border-dashed border-[var(--primary)] bg-[var(--card)] hover:bg-[var(--secondary)] transition-colors"
-        >
-          <div className="overflow-hidden">
-            <Image
-              src={project.cardImage}
-              alt={`${project.title} — ${project.cardDescription}`}
-              width={project.cardWidth}
-              height={project.cardHeight}
-              sizes="(max-width: 640px) 100vw, 280px"
-              loading="lazy"
-              className="lp-grid-card-img block w-full h-[112px] object-cover object-top"
-            />
-          </div>
-          <div className="px-3 py-2">
-            <div className="flex items-baseline justify-between gap-2">
-              <h3 className="text-xs font-medium text-[var(--foreground)] truncate">
-                {project.title}
-              </h3>
-              <span className="font-mono text-[10px] tabular-nums text-[var(--muted-foreground)] shrink-0">
-                {extractYear(project.meta.date)}
-              </span>
-            </div>
-            <p className="mt-0.5 text-[10px] text-[var(--muted-foreground)] truncate">
-              {project.cardTags.slice(0, 3).join(" / ")}
-            </p>
-          </div>
-        </Link>
-      ))}
-    </div>
-  );
-}
-
 function ProjectDenseIndex({ projects }: { projects: CaseStudy[] }) {
   return (
     <div>
@@ -168,6 +130,16 @@ function ProjectDenseIndex({ projects }: { projects: CaseStudy[] }) {
 export default function Page() {
   const featuredProjects = getFeaturedCaseStudies();
 
+  const featuredWheelData: WheelProject[] = featuredProjects.map((project) => ({
+    slug: project.slug,
+    title: project.title,
+    industry: project.meta.industry,
+    year: extractYear(project.meta.date),
+    cardImage: project.cardImage,
+    cardWidth: project.cardWidth,
+    cardHeight: project.cardHeight,
+  }));
+
   const stageSlot = (
     <>
       <div data-stage-grid="" className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -200,7 +172,7 @@ export default function Page() {
 
         <ProjectViewSwitcher
           stage={stageSlot}
-          grid={<ProjectCompactGrid projects={featuredProjects} />}
+          wheel={<ProjectWheel projects={featuredWheelData} />}
           index={<ProjectDenseIndex projects={featuredProjects} />}
         />
       </section>
