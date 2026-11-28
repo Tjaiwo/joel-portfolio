@@ -8,6 +8,7 @@ export type CaseStudyBlock =
 
 export type CaseStudy = {
   slug: string;
+  featured: boolean;
   status: "Live" | "In Progress" | "Archived";
   title: string;
   tagline: string;
@@ -17,6 +18,13 @@ export type CaseStudy = {
   heroImage: string;
   heroImageLink?: string;
   heroImageAlt: string;
+  cardImage: string;
+  cardWidth: number;
+  cardHeight: number;
+  cardDescription: string;
+  cardResults: string;
+  cardTags: string[];
+  designer?: boolean;
   blocks: CaseStudyBlock[];
   resultsFootnote?: string;
   nextSlug: string | null;
@@ -25,6 +33,7 @@ export type CaseStudy = {
 export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "alukayode",
+    featured: false,
     status: "Live",
     title: "Alu Kayode",
     tagline: "Digital portfolio for a leading experiential and brand creative director.",
@@ -42,6 +51,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     heroImage: "/screenshots/case-studies/alukayode/desktop-home.webp",
     heroImageAlt: "Alu Kayode homepage hero",
     heroImageLink: "https://alukayode.com/",
+    cardImage: "/screenshots/case-studies/alukayode/desktop-home.webp",
+    cardWidth: 1440,
+    cardHeight: 900,
+    cardDescription: "Minimalist portfolio for an experiential design director.",
+    cardResults: "A high-contrast, distraction-free gallery for physical design projects",
+    cardTags: ["WordPress", "Elementor", "Portfolio"],
+    designer: false,
     blocks: [
       {
         type: "image",
@@ -108,6 +124,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "livewithlatasha",
+    featured: true,
     status: "Live",
     title: "Live With Latasha",
     tagline: "Building a high-performance digital platform for a leading media and communications strategist.",
@@ -125,6 +142,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     heroImage: "/screenshots/case-studies/livewithlatasha/desktop-home.webp",
     heroImageAlt: "Live With Latasha homepage hero",
     heroImageLink: "https://livewithlatasha.com/",
+    cardImage: "/screenshots/case-studies/livewithlatasha/desktop-home.webp",
+    cardWidth: 1200,
+    cardHeight: 750,
+    cardDescription: "Headless WordPress site powered by an Astro frontend.",
+    cardResults: "A high-performance digital platform with full editorial control",
+    cardTags: ["Astro", "Headless WP", "TypeScript"],
+    designer: false,
     blocks: [
       {
         type: "image",
@@ -200,6 +224,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "elin-group",
+    featured: true,
     status: "Live",
     title: "Elin Group",
     tagline: "Branding and digital architecture for a diversified African industrial platform.",
@@ -217,6 +242,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     heroImage: "/screenshots/case-studies/elin-group/desktop-businesses.webp",
     heroImageLink: "https://elin-group.com/businesses/",
     heroImageAlt: "Elin Group businesses directory with subsidiary cards",
+    cardImage: "/screenshots/elingroup.webp",
+    cardWidth: 800,
+    cardHeight: 450,
+    cardDescription: "Corporate website for a diversified African industrial platform.",
+    cardResults: "7 subsidiary brands unified under one industrial platform",
+    cardTags: ["WordPress", "Elementor", "Corporate", "SEO"],
+    designer: true,
     blocks: [
       { type: "image", id: "hero-break", src: "/screenshots/case-studies/elin-group/desktop-oil-gas.webp", alt: "Elin Oil and Gas Services subsidiary landing page", caption: "Elin Oil and Gas Services subsidiary page. One of seven dedicated subsidiary landing pages.", parallax: true },
       { type: "text", id: "platform", heading: "Seven businesses, one platform", body: [
@@ -256,6 +288,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "elin-air",
+    featured: true,
     status: "Live",
     title: "Elin Air",
     tagline: "Building a private aviation brand's digital front door for direct bookings.",
@@ -273,6 +306,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     heroImage: "/screenshots/case-studies/elin-air/desktop-fleet.webp",
     heroImageLink: "https://flyelinair.com/fleet/",
     heroImageAlt: "Elin Air fleet showcase with aircraft cards",
+    cardImage: "/screenshots/flyelinair.webp",
+    cardWidth: 800,
+    cardHeight: 500,
+    cardDescription: "Aviation company website with booking system.",
+    cardResults: "Integrated booking system with fleet showcase",
+    cardTags: ["WordPress", "Elementor", "Booking System", "SEO"],
+    designer: true,
     blocks: [
       { type: "image", id: "hero-break", src: "/screenshots/case-studies/elin-air/desktop-fleet.webp", alt: "Elin Air fleet detail page", caption: "Fleet showcase with aircraft cards", parallax: true },
       { type: "text", id: "transformation", heading: "From brochure to booking platform", body: [
@@ -314,6 +354,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "mediapool",
+    featured: true,
     status: "Live",
     title: "Mediapool",
     tagline: "Building a digital storefront for a leading Nigerian media buying agency.",
@@ -331,6 +372,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     heroImage: "/screenshots/case-studies/mediapool/desktop-works.webp",
     heroImageLink: "https://mediapool.ng/works/",
     heroImageAlt: "Mediapool campaign portfolio with the tagline Our work swims for itself",
+    cardImage: "/screenshots/mediapool.webp",
+    cardWidth: 800,
+    cardHeight: 500,
+    cardDescription: "Creative media buying and planning agency.",
+    cardResults: "Media campaigns for 4+ major Nigerian brands",
+    cardTags: ["WordPress", "Elementor", "Media", "SEO"],
+    designer: true,
     blocks: [
       { type: "image", id: "hero-break", src: "/screenshots/case-studies/mediapool/desktop-renmoney.webp", alt: "Renmoney campaign case study with branded bus advertisement", caption: "Renmoney campaign detail. Out-of-home advertising for the finance sector.", parallax: true },
       { type: "text", id: "structure", heading: "Campaign-first, not services-first", body: [
@@ -374,6 +422,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   /* ────────────────────────────────────────────────────────────── */
   {
     slug: "clayton-prints",
+    featured: true,
     status: "Live",
     title: "Clayton Prints",
     tagline: "Building a WooCommerce store for printing equipment with 150+ SKUs across 8 product categories.",
@@ -391,6 +440,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     heroImage: "/screenshots/case-studies/clayton-prints/desktop-shop.webp",
     heroImageAlt: "Clayton Prints shop page with product grid",
     heroImageLink: "https://claytonprints.com/shop/",
+    cardImage: "/screenshots/case-studies/clayton-prints/desktop-home.webp",
+    cardWidth: 1440,
+    cardHeight: 900,
+    cardDescription: "E-commerce store with WooCommerce.",
+    cardResults: "Organized 8+ product categories with a fast checkout flow",
+    cardTags: ["WordPress", "WooCommerce", "E-Commerce"],
+    designer: true,
     blocks: [
       {
         type: "image",
@@ -500,6 +556,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   /* ────────────────────────────────────────────────────────────── */
   {
     slug: "evan-micky",
+    featured: true,
     status: "Live",
     title: "Evan Micky Photography",
     tagline: "Building a documentary-style wedding photography portfolio with immersive galleries.",
@@ -517,6 +574,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     heroImage: "/screenshots/case-studies/evan-micky/desktop-portfolio.webp",
     heroImageAlt: "Evan Micky Photography portfolio page",
     heroImageLink: "https://evanmickyphotography.com/portfolio/",
+    cardImage: "/screenshots/evanmickyphotography.webp",
+    cardWidth: 800,
+    cardHeight: 500,
+    cardDescription: "Documentary-style wedding photography portfolio.",
+    cardResults: "Clean photo gallery with a direct booking system",
+    cardTags: ["WordPress", "Portfolio", "Gallery", "SEO"],
+    designer: false,
     blocks: [
       {
         type: "image",
@@ -622,6 +686,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   /* ────────────────────────────────────────────────────────────── */
   {
     slug: "atomdsn",
+    featured: true,
     status: "Live",
     title: "Atom",
     tagline: "Building a digital front door for a creative experiential design agency.",
@@ -639,6 +704,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     heroImage: "/screenshots/case-studies/atomdsn/desktop-home.webp",
     heroImageAlt: "Atom homepage hero with experiential design tagline",
     heroImageLink: "https://atomdsn.com/",
+    cardImage: "/screenshots/case-studies/atomdsn/desktop-home.webp",
+    cardWidth: 1440,
+    cardHeight: 900,
+    cardDescription: "Creative experiential design agency.",
+    cardResults: "Portfolio showcasing 20+ experiential brand activations",
+    cardTags: ["Web Design", "WordPress", "Agency", "SEO"],
+    designer: false,
     blocks: [
       {
         type: "image",
@@ -740,6 +812,7 @@ export const CASE_STUDIES: CaseStudy[] = [
 
   {
     slug: "diamond-source",
+    featured: false,
     status: "Live",
     title: "Diamond Source Jewelers",
     tagline: "Contributing to a custom jewelry e-commerce experience for engagement rings and wedding bands.",
@@ -757,6 +830,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     heroImage: "/screenshots/case-studies/diamond-source/desktop-engagement.webp",
     heroImageAlt: "Diamond Source engagement rings category page",
     heroImageLink: "https://www.diamondsourcejewelers.com/product-category/engagement-rings/",
+    cardImage: "/screenshots/case-studies/diamond-source/desktop-engagement.webp",
+    cardWidth: 1440,
+    cardHeight: 900,
+    cardDescription: "Custom jewelry e-commerce with deep taxonomy.",
+    cardResults: "200+ products uploaded with 100% attribute coverage",
+    cardTags: ["WooCommerce", "E-Commerce", "Data Migration"],
+    designer: false,
     blocks: [
       { type: "image", id: "hero-break", src: "/screenshots/case-studies/diamond-source/desktop-lab-grown.webp", alt: "Diamond Source lab grown diamonds category", caption: "Lab grown diamonds category. One of several product taxonomies in the catalog.", parallax: true, link: "https://www.diamondsourcejewelers.com/product-category/lab-grown-diamonds/" },
       { type: "text", id: "catalog", heading: "A deep product taxonomy", body: [
@@ -795,6 +875,7 @@ export const CASE_STUDIES: CaseStudy[] = [
 
   {
     slug: "designed-spaces",
+    featured: true,
     status: "Live",
     title: "Designed Spaces by Yemi",
     tagline: "Building a portfolio-driven website for an architecture firm that delivers end-to-end.",
@@ -812,6 +893,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     heroImage: "/screenshots/case-studies/designed-spaces/desktop-home.webp",
     heroImageAlt: "Designed Spaces by Yemi homepage hero",
     heroImageLink: "https://designedspacesbyyemi.com/",
+    cardImage: "/screenshots/case-studies/designed-spaces/desktop-home.webp",
+    cardWidth: 1440,
+    cardHeight: 900,
+    cardDescription: "Architecture firm portfolio, 12+ projects.",
+    cardResults: "Portfolio showcasing 12+ landmark architectural projects",
+    cardTags: ["Web Design", "WordPress", "Portfolio", "SEO"],
+    designer: false,
     blocks: [
       { type: "image", id: "hero-break", src: "/screenshots/case-studies/designed-spaces/desktop-cases.webp", alt: "Designed Spaces cases portfolio", caption: "Cases portfolio. Each case gets its own detail page.", parallax: true, link: "https://designedspacesbyyemi.com/cases/" },
       { type: "text", id: "positioning", heading: "End-to-end delivery as differentiator", body: [
@@ -851,6 +939,7 @@ export const CASE_STUDIES: CaseStudy[] = [
 
   {
     slug: "cedar-rush",
+    featured: true,
     status: "Live",
     title: "Cedar Rush",
     tagline: "Building a digital presence for Nigeria's leading creative production and media company.",
@@ -868,6 +957,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     heroImage: "/screenshots/case-studies/cedar-rush/desktop-home.webp",
     heroImageAlt: "Cedar Rush homepage hero",
     heroImageLink: "https://cedarrush.ng/",
+    cardImage: "/screenshots/case-studies/cedar-rush/desktop-home.webp",
+    cardWidth: 1440,
+    cardHeight: 900,
+    cardDescription: "Creative production and media company.",
+    cardResults: "20+ years of creative production experience showcased",
+    cardTags: ["WordPress", "Elementor", "Media", "SEO"],
+    designer: false,
     blocks: [
       { type: "image", id: "hero-break", src: "/screenshots/case-studies/cedar-rush/desktop-services.webp", alt: "Cedar Rush services page", caption: "Services page. Four core production capabilities.", parallax: true, link: "https://cedarrush.ng/services/" },
       { type: "text", id: "positioning", heading: "Premium production, not generic media", body: [
@@ -906,6 +1002,10 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
 
 ];
+
+export function getFeaturedCaseStudies(): CaseStudy[] {
+  return CASE_STUDIES.filter((cs) => cs.featured);
+}
 
 export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
   return CASE_STUDIES.find((cs) => cs.slug === slug);
