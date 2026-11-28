@@ -205,3 +205,21 @@ Completed across 8 sequentially shipped and verified branches (`ad81c5f` → `e0
 ### Branch Hygiene Record
 - **Deleted obsolete unmerged layout candidates (local + remote):** `perf/layout-back-to-top` (`799e8b9`) and `perf/layout-mobile-drawer` (`125bca6`). Both were left unmerged from an invalid pre-correction TBT gate and can be re-derived cleanly from the `RootLayout` Audit Table above if performance work resumes under the interleaved methodology.
 - **Preserved history branches:** `feat/telemetry-rail-cmdk`, `perf/prod-tbt-diagnosis`, `perf/rsc-case-studies`, `perf/rsc-home`, `perf/rsc-about`, `design/curate-nine`, `design/case-study-header`, `design/next-project-rail`, `design/motion-tokens`, `design/stage-grid-index`, `design/hover-preview`, `design/drumroll`, `design/route-transition`.
+
+---
+
+## Tier B1 — WebGL ink-press hover plane
+
+Upgraded desktop `/` `STAGE` card hover previews ([project-hover-preview.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/project-hover-preview.tsx)) from CSS `clip-path` alone to a real `ogl` (`^1.0.11`) WebGL fragment shader ([ink-press.ts](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/shaders/ink-press.ts)) while preserving Item 6's CSS `clip-path` `<img>` implementation as a mandatory additive fallback.
+
+- **Branch / Merge SHA:** `design/webgl-hover` (`139665c`) → `main` (`46698b1`, Vercel production `7PxU9hnkwiziYKgFjCePa99pzqCm`).
+- **Bundle Delta vs `dc0c262` (`225,332 B` gz):**
+  - `/` initial HTML JS: `225,332 B → 228,484 B` gz (**`+3,152 B` gz**, `13` chunks; home module `10f86c59b78c07e6.js` `35,773 B` raw / `12,724 B` gz vs `dc0c262` home chunk).
+  - Lazy dynamic OGL + shader chunks (fetched ONLY on first desktop `STAGE` card hover): `944193c34c650e6d.js` (`3,765 B` gz / `12,066 B` raw, OGL `Renderer`/`Program`/`Mesh`/`Texture`/`Triangle`), `15921ef2420513fc.js` (`3,165 B` gz / `9,389 B` raw), `34835df4ec0935bb.js` (`2,065 B` gz / `6,340 B` raw), `461ccd39687411a5.js` (`1,178 B` gz / `2,570 B` raw, GLSL shader strings) — **`10,173 B` gz** lazy total.
+  - Combined `/` initial + lazy hover delta vs `dc0c262`: **`+13,325 B` gz** (budget ceiling: `≤ +25 KB` gz).
+- **New Cumulative Bundle Baseline vs `9b4ddb6` (`220,419 B` gz):** **`+8,065 B` gz initial** (`+18,238 B` gz including lazy WebGL/shader chunks). Supersedes Tier A's CSS/motion-only `+12 KB` gz cap going forward for WebGL Tier B work.
+- **Cross-Route Isolation:** Verified against both built `.next/server/app/*.html` and live production (`verify-b1.mjs`): `0` OGL or GLSL shader chunks appear on `/about`, `/contact`, `/archive`, `/projects/elin-group`, or initial pre-hover `/`.
+- **Fallback & Resilience:** Probes `getContext("webgl2") || getContext("webgl")`, catches GL init / texture errors with `console.warn`, and handles `webglcontextlost` permanently for the session by re-rendering the unchanged Item 6 CSS `clip-path` (`inset(50%) → inset(0%)`) + `backgroundImage` crossfade-under `<img>` path. Decodes images via `createImageBitmap` + offscreen `canvas` (`≤ 1024px`, CSP-safe) with `Map` texture caching (`max 9`) and `AbortController` cancellation on rapid pointer swaps.
+- **Frame Budget (`verify-b1.mjs` live prod, `108` samples over continuous hover):** **`p50: 16.7 ms` / `p95: 16.7 ms` / `p99: 16.8 ms`** (`60 fps`, target `p95 < 25 ms`); reduced-motion (`prefers-reduced-motion: reduce`), touch (`(hover: none)` / `(pointer: coarse)` / `< 768px`), and `GRID`/`INDEX` panel switches remain non-WebGL / hidden.
+- **Post-Merge Mobile Lighthouse (`/` live prod vs `dc0c262`):** Perf **`78`**, LCP element unchanged (**`body > main > section#home > h1`**), `simLCP = 1,334 ms`, `obsLCP = 1,920 ms` (`obsFCP = 1,920 ms`, `gap = 0 ms`, within `+144 ms` of `dc0c262`'s `1,776 ms`), `TBT = 850 ms`, `CLS = 0`.
+- **Zero Regression (`rsc-safety-net.mjs` live prod):** `100%` pass including all `16` `axe-core` `0`-violation sweeps across routes and dark/light themes.
