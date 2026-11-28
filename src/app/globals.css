@@ -231,6 +231,29 @@
   }
 }
 
+.next-project-rail:focus-visible {
+  outline: 2px solid var(--background);
+  outline-offset: -4px;
+}
+.next-project-thumb,
+.next-project-arrow {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .next-project-rail:hover .next-project-thumb {
+    transform: scale(1.03);
+  }
+  .next-project-rail:hover .next-project-arrow {
+    transform: translateX(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .next-project-rail:hover .next-project-thumb,
+  .next-project-rail:hover .next-project-arrow {
+    transform: none !important;
+  }
+}
+
 .lp-section-label {
   font-family: var(--font-mono);
   font-weight: 400;
