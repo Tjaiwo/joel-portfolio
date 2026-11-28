@@ -1,20 +1,15 @@
 import type { CaseStudy } from "@/data/case-studies";
-import { RevealOnScroll } from "@/components/reveal-on-scroll";
 
 export function CaseStudyIntro({ cs }: { cs: CaseStudy }) {
   return (
-    <section className="border-b border-border/40">
-      <div className="mx-auto max-w-4xl px-6 py-20 sm:py-28 lg:px-12">
-        <div className="space-y-8">
+    <section
+      aria-label="Project overview"
+      className="border-b border-dashed border-border/50"
+    >
+      <div className="mx-auto max-w-7xl px-6 py-12 lg:px-12 lg:py-16">
+        <div className="max-w-4xl space-y-6 text-base leading-relaxed text-muted-foreground sm:text-lg lg:text-xl">
           {cs.intro.map((para, i) => (
-            <RevealOnScroll
-              key={i}
-              as="p"
-              delayMs={100 * i}
-              className="text-xl leading-relaxed text-foreground/90 sm:text-2xl lg:text-3xl lg:leading-relaxed"
-            >
-              {para}
-            </RevealOnScroll>
+            <p key={i}>{para}</p>
           ))}
         </div>
       </div>
