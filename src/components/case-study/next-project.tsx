@@ -24,11 +24,11 @@ export function NextProject({
           <div className="mx-auto max-w-7xl px-6 py-14 sm:py-16 lg:px-12 lg:py-20">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div className="min-w-0">
-                <p className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-[var(--background)] opacity-80 mb-3">
+                <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.1em] text-[var(--background)] opacity-80 mb-3">
                   <span>Archived case study</span>
                 </p>
                 <h2
-                  className="inline-flex items-center gap-3 font-sans text-[28px] font-medium leading-[1.08] tracking-tight sm:text-[40px] lg:text-[48px]"
+                  className="flex items-center gap-3 font-sans text-[28px] font-medium leading-[1.08] tracking-tight sm:text-[40px] lg:text-[48px]"
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
                   <span>Back to archive</span>
