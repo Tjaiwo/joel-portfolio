@@ -298,3 +298,28 @@ Coordinated two-phase upgrade on `design/bw-and-wheel` (`c35d7f3` Phase 1 palett
 - **Suites Passed Live:** `verify-phase1-bw.mjs` (`12` `axe` checks `0`), `verify-wheel-v2.mjs` (`20` `axe` checks `0`, entry `-19.36°` at `100 ms`, lerp `36.82°` at `185 ms`, settle pulse `1.016 → 1`, wrap `360°` / `-40°`, drag snap `0°` err), `rsc-safety-net.mjs` (`16` `axe` sweeps `0`), `verify-b1.mjs` (`p95: 16.8 ms`, `axe` `0`).
 - **Mobile Lighthouse (`/` post-merge):** Perf **`78`** / Accessibility **`100`** / Best Practices **`100`** / SEO **`100`**, LCP element unchanged (**`body > main > section#home > h1`**), `simLCP = 1,522 ms`, `obsLCP = 1,663 ms` (`obsFCP = 1,663 ms`, `-218 ms` faster than `7b52552`'s `1,881 ms`), `TBT = 856 ms`, `CLS = 0`.
 - **Screenshots (`C:\Users\Lenovo\.gemini\antigravity\brain\44d40d08-9a97-4d2b-9fce-2ae1fc596168\`):** Phase 1 `bw-{dark,light}-{home,archive,about,contact,elin,wheel}.png`; Phase 2 `wheel2-{01..10}-*.png`.
+
+---
+
+## Tier B2a — Wheel visual v3
+
+Visual redesign of [project-wheel.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/project-wheel.tsx) and [globals.css](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/globals.css) on `design/wheel-visual-v3` (`7aec73f`) merged `--no-ff` into `main` at **`a6742f6`** (Vercel production `GSBHDDdmceF4VVNS3at6bKCSfFje`; `design/wheel-visual-v3` preserved). All existing wheel physics, drag, lerp (`13.8`), wrap direction, ARIA `listbox` / `aria-activedescendant`, keyboard, wheel throttle (`100 ms`), `RouteCurtain` click navigation, B1 WebGL hover, mobile, and reduced-motion behavior remain unchanged.
+
+- **Before vs After Visual Diff (`bw-{dark,light}-wheel.png` vs `wheel3-01-dark-settled-idx0.png` / `wheel3-02-light-settled-idx0.png`):**
+  - Before (`b9be11d`): 1 active thumbnail card (`232 px`) + 8 title-only chips (`132 px`, binary `0.85` scale / `0.78` light / `0.65` dark), no track or center readout, `-40°` entry nudge, `1.016` settle pulse.
+  - After (`a6742f6`): All **9 / 9** projects render `.project-wheel-card` with `.project-wheel-thumb img`, `.project-wheel-title`, and `.project-wheel-meta` around a **680 px** dashed track (`RADIUS = 280 → 340`, `.project-wheel` `min-height: 760 → 820`) with continuous 3D falloff, **9** ticks, center index/title readout, drag hint, `-180°` entry, and `1.035` settle pulse.
+- **Progressive Falloff (`signedAngle = (((itemAngle % 360) + 540) % 360) - 180`):**
+  - `scale = max(0.42, 1 - (absAngle / 40) * 0.28)` → **`1.00`** (`0°`), **`0.72`** (`40°`), **`0.44`** (`80°`), **`0.42`** (`120°+`).
+  - `opacity = max(0.12, 1 - (absAngle / 40) * 0.32)` → **`1.00`** (`0°`), **`0.68`** (`40°`), **`0.36`** (`80°`), **`0.12`** (`120°+`).
+  - `rotateY = min(60, absAngle * 0.6) * sign(signedAngle)` → **`0°`** (`0°`), **`±24°`** (`40°`), **`±48°`** (`80°`), **`±60°`** (`120°+`), composed inside `.project-wheel` `perspective: 1400px` with `preserve-3d` chain (`matrix3d` active). Non-active `.project-wheel-meta` uses `var(--foreground)` and `.project-wheel-info` hides (`data-info-hidden="true"`) when `absAngle >= 60°` for strict `axe-core` WCAG AA compliance across faded back cards.
+- **Wheel Visual Language, Image Cap & Polish:**
+  - `.project-wheel-track` (`680 px`, `1px dashed var(--border)`, `opacity: 0.5`), `9` static `.project-wheel-tick` marks at `40°` intervals (`is-top` `3px` `var(--foreground)`, others `2px` `var(--border)`), and `.project-wheel-center` (`01 / 09` + active project title).
+  - Priority/lazy thumbnail loading (`loadedIndices` seeded with `slotDist <= 2`, `fetchPriority="high"` + `loading="eager"` for `slotDist <= 1`, transparent placeholder + `loading="lazy"` outside window) limits initial WHEEL activation to **`4` image requests** (`≤ 5` budget) while rendering all `9` DOM `<img>` nodes.
+  - `.project-wheel-hint` (`opacity: 0.6`) fades to `0` on first drag and persists dismissal via `sessionStorage` key `ja:wheel-hint-dismissed`.
+  - Entry start changed `-40° → -180°` (`600 ms` `dt`-clamped `2.5` power ease-out, `-113.55°` at `100 ms`, settle pulse suppressed); container settle pulse increased `1.016 → 1.035` over `400 ms`.
+- **Bundle Delta vs `b9be11d` (`230,473 B` gz):**
+  - Post-B2a: **`230,970 B` gz** (`732,643 B` raw across `13` chunks) = **`+497 B` gz** (`≤ +2,048 B` budget).
+- **Live Verification (`https://www.joelakinlosotu.xyz/`):**
+  - `verify-wheel-v3.mjs`: All assertions passed (`20 / 20` `axe-core` passes = `0` violations across routes, drum, WHEEL dark+light, and STAGE hover; `0` console/hydration errors; landmarks `header: 1, main: 1, h1: 1`).
+  - `verify-b1.mjs` (`p95: 16.8 ms`, `axe` `0` dark+light) and `rsc-safety-net.mjs` (`16` `axe` sweeps `0` violations, all prior items intact) passed live.
+  - **Screenshots (`C:\Users\Lenovo\.gemini\antigravity\brain\44d40d08-9a97-4d2b-9fce-2ae1fc596168\`):** `wheel3-01`..`wheel3-09`.
