@@ -111,3 +111,32 @@ The `/projects/elin-group` `simLCP` improvement (`2,531 ms → 1,008 ms` median,
 | **`/projects/elin-group`** (`f3bcd13`+) | RSC (`HeroParallaxBg` + `RevealOnScroll`) | `7` | `817 / 1,302 / 1,831 / 2,130 / 2,839 ms` (IQR `828`) · `[2167, 2092, 2839, 1288, 1831, 817, 1315]` | **`1,008 ms`** | `1,866 ms` | `0.0008` / `71` |
 
 - **Accessibility / Palette / Reduced Motion (`07f21d4` full suite + `896a8a5` `/about` axe):** `axe-core` **`0` violations** across `/`, `/about`, `/contact`, `/projects/elin-group` (dark & light); `Cmd/Ctrl+K` palette `17` items + `Copy email` toast + `Toggle theme` sync + reduced-motion static dot & `transform: none` verified.
+
+---
+
+## Shared `RootLayout` Hydration Audit & Candidate Deferrals
+
+Audited every component mounted in [src/app/layout.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/layout.tsx#L98-L106) and evaluated lazy-mount candidates against the **`≥ 150 ms` preview `/` TBT `p75` reduction gate** (`7` sequential runs per route, baseline `/` `p75 = 1,384 ms`, target `≤ 1,234 ms`):
+
+### Layout Component Audit Table
+| Component | Above Fold (`390×844`) | Interactive Above Fold | Mounted On | Framer Motion Surface | Deferral Rank / Decision |
+|---|---|---|---|---|---|
+| `BackToTop` ([back-to-top.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/back-to-top.tsx)) | No (hidden at `y=0`, reveals at `smoothProgress > 0.06`) | No | All routes | `m.button`, `m.circle`, `AnimatePresence`, `useScroll`, `useSpring`, `useMotionValueEvent`, `useTransform` | **Rank 1 — Tested (`799e8b9`)** |
+| `TopNav` mobile drawer ([top-nav.tsx#L203-L282](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/top-nav.tsx#L203-L282)) | No (hidden until `"Open menu"` click) | No | All routes | `m.div`, `AnimatePresence` | **Rank 2 — Tested (`125bca6`)** |
+| `TopNav` `Cmd+K` listener ([top-nav.tsx#L58-L71](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/top-nav.tsx#L58-L71)) | Global `keydown` listener | Yes (`Cmd/Ctrl+K`) | All routes | None directly (`TopNav` itself needs `usePathname`/`useState`) | **Rank 3 — Skipped** (Candidate 2 did not clear gate; isolating 12-line listener leaves `TopNav` client boundary intact) |
+| `CoffeeToggle` ([coffee-toggle.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/coffee-toggle.tsx)) | Yes (`390×844` rail right) | Yes (primary theme toggle) | All routes | `m.path`, `m.g`, `AnimatePresence` | **Rank 4 — DO NOT DEFER** (above-fold primary control) |
+| `MotionProvider` ([motion-provider.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/motion-provider.tsx)) | Wraps `<body>` | Context only | All routes | `LazyMotion` (`domAnimation`, `strict`), `MotionConfig` | Required ancestor while `CoffeeToggle` mounts above fold |
+| `ThemeProvider` ([theme-provider.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/theme-provider.tsx)) | Wraps `{children}` | Reads `localStorage` + OS `prefers-color-scheme` | All routes | None | Cannot defer (prevents theme flicker) |
+| `Toaster` | N/A | N/A | Already lazy | Radix Toast (no Framer Motion) | Already deferred via CW-2a (`61d856e`) |
+| `EditorialFooter` | No (footer) | Footer links + `LiveTime` | All routes | None | Minor (`42` lines) |
+
+### Candidate Measurement Results (7 Sequential Preview Runs per Route)
+- **Candidate 1 (`perf/layout-back-to-top` @ `799e8b9`, unmerged):** Scroll-gated `LazyBackToTop` (`window.scrollY > 80`) passed all local Playwright smoke checks (`verify-c1.mjs` + `rsc-safety-net.mjs`) and cut initial JS transfer by `~3.9 KB` (`188,978 → 185,058 B` on `/`; `193,700 → 189,489 B` on `/projects/elin-group`). Preview 7-run TBT:
+  - `/`: `[9623, 2142, 4353, 5044, 4767, 4084, 1623] ms` (`min 1,623`, `p25 3,113`, `median 4,353`, **`p75 4,906`**, `max 9,623`) — **REJECTED (`p75 4,906 ms > 1,234 ms`)**.
+  - `/projects/elin-group`: `[4839, 4325, 4729, 4456, 2458, 2390, 3520] ms` (`median 4,325`, `p75 4,593`, `simLCP 1,007 ms`).
+- **Candidate 2 (`perf/layout-mobile-drawer` @ `125bca6`, unmerged):** Extracted `MobileNavDrawer` (`dynamic(..., { ssr: false })`), removing all Framer Motion imports from `top-nav.tsx`, and passed all local checks (`verify-c2.mjs` + `rsc-safety-net.mjs`). Preview 7-run TBT:
+  - `/`: `[8015, 3180, 5631, 5397, 3562, 3602, 4494] ms` (`min 3,180`, `p25 3,582`, `median 4,494`, **`p75 5,514`**, `max 8,015`) — **REJECTED (`p75 5,514 ms > 1,234 ms`)**.
+  - `/projects/elin-group`: `[4574, 3762, 4688, 4709, 2240, 3451, 4897] ms` (`median 4,574`, `p75 4,699`, `simLCP 1,028 ms`).
+
+### Structural Floor Finding
+Because neither Candidate 1 nor Candidate 2 cleared the `≥ 150 ms` `p75` reduction gate, `main` remains at the **`896a8a5` / `f8ea27a`** production state (`perf/layout-back-to-top` and `perf/layout-mobile-drawer` preserved unmerged). The shared client-hydration floor (`react-dom` reconciler `86d10f68de2d4a8f.js` `198 KB` + `next/app-router` `0d6c6744ebdc908a.js` + above-fold `CoffeeToggle`/`MotionProvider`) is **structural** under the current Next.js / React architecture, while single-session mobile Lighthouse TBT remains heavily sensitive to host CPU load (`700–1,614 ms` evening runs vs `1,440–9,623 ms` morning runs on equivalent JS bundles). Further gains require upgrading React/Next scheduler behavior, replacing `CoffeeToggle`'s Framer Motion with pure CSS, or accepting the current baseline (`/` `p75 1,384 ms`, `/projects/elin-group` `simLCP 1,008 ms`, `axe-core` `0` violations).
