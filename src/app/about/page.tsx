@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
+import { RevealText } from "@/components/reveal-text";
 import { IndustriesMarquee } from "@/components/industries-marquee";
 
 const EXPERIENCE = [
@@ -93,9 +94,9 @@ export default function AboutPage() {
           </div>
 
           <div className="md:col-span-7 space-y-6 text-lg text-muted-foreground leading-relaxed pt-4 md:pt-12">
-            <h2 className="text-4xl md:text-6xl text-foreground mb-10" style={{ fontFamily: "var(--font-serif)", fontStyle: "italic" }}>
-              Hey! I'm Joel.
-            </h2>
+            <RevealText as="h2" className="text-4xl md:text-6xl text-foreground mb-10" style={{ fontFamily: "var(--font-serif)", fontStyle: "italic" }}>
+              Hey! I&apos;m Joel.
+            </RevealText>
             <p>
               I'm a web developer based in Lagos, Nigeria. For the past 10 years I've been building custom WordPress and Next.js websites for clients across e-commerce, education, real estate, media, and personal branding.
             </p>
@@ -118,7 +119,7 @@ export default function AboutPage() {
       {/* Services */}
       <section className="lp-section border-t border-dashed border-primary bg-card/20">
         <p className="lp-section-label">Capabilities</p>
-        <h2 className="lp-heading">What I can do for you.</h2>
+        <RevealText as="h2" className="lp-heading">What I can do for you.</RevealText>
         
         <div className="grid md:grid-cols-3 gap-8 mt-12 py-8">
           <div className="space-y-4">
@@ -142,7 +143,7 @@ export default function AboutPage() {
       {/* Experience */}
       <section className="lp-section border-t border-dashed border-primary">
         <p className="lp-section-label">Experience</p>
-        <h2 className="lp-heading">Where I've worked.</h2>
+        <RevealText as="h2" className="lp-heading">Where I&apos;ve worked.</RevealText>
 
         <div className="mt-8">
           {EXPERIENCE.map((exp, i) => (
@@ -178,7 +179,7 @@ export default function AboutPage() {
       {/* Education */}
       <section className="lp-section border-t border-dashed border-primary">
         <p className="lp-section-label">Education</p>
-        <h2 className="lp-heading">Where I studied.</h2>
+        <RevealText as="h2" className="lp-heading">Where I studied.</RevealText>
         <div className="grid md:grid-cols-4 gap-4 mt-8">
           <div className="md:col-span-2">
             <h3 className="text-lg">Federal University of Technology, Akure</h3>
@@ -191,7 +192,7 @@ export default function AboutPage() {
       {/* Skills */}
       <section className="lp-section border-t border-dashed border-primary">
         <p className="lp-section-label">Skills</p>
-        <h2 className="lp-heading">What I work with.</h2>
+        <RevealText as="h2" className="lp-heading">What I work with.</RevealText>
 
         <div className="space-y-8 mt-8">
           {Object.entries(SKILLS).map(([category, items]) => (
@@ -209,11 +210,11 @@ export default function AboutPage() {
 
       {/* CTA */}
       <section className="lp-section border-t border-dashed border-primary">
-        <p className="lp-section-label">Let's talk</p>
-        <h2 className="lp-heading">
+        <p className="lp-section-label">Let&apos;s talk</p>
+        <RevealText as="h2" className="lp-heading">
           Available for<br />
           <em>freelance work.</em>
-        </h2>
+        </RevealText>
         <a
           href="/contact"
           className="inline-flex items-center gap-2 mt-6 text-primary underline decoration-dotted underline-offset-4 text-lg"

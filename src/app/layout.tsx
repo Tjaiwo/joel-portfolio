@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import { PT_Mono, Inter_Tight, Fraunces } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
@@ -9,6 +10,7 @@ import { TopNav } from "@/components/top-nav";
 import { EditorialFooter } from "@/components/editorial-footer";
 import { MotionProvider } from "@/components/motion-provider";
 import { CASE_STUDIES } from "@/data/case-studies";
+import { motionCssVars } from "@/motion/tokens";
 
 const interTight = Inter_Tight({
   variable: "--font-sans",
@@ -92,6 +94,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${interTight.variable} ${ptMono.variable} ${fraunces.variable}`}
+      style={motionCssVars as CSSProperties}
       suppressHydrationWarning
     >
       <body>

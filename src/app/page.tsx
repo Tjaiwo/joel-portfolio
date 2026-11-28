@@ -3,6 +3,7 @@ import Link from "next/link";
 import { EditorialHero } from "@/components/editorial-hero";
 import { Testimonials } from "@/components/testimonials";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
+import { RevealText } from "@/components/reveal-text";
 import { getFeaturedCaseStudies, type CaseStudy } from "@/data/case-studies";
 import { ArrowUpRight, ExternalLink, ArrowRight } from "lucide-react";
 
@@ -74,7 +75,9 @@ export default function Page() {
 
       <section className="lp-section pt-[100px] lg:pt-[180px]">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-          <h2 className="lp-section-label mb-0">Selected work: 100% shipped by Joel</h2>
+          <RevealText as="h2" className="lp-section-label mb-0">
+            Selected work: 100% shipped by Joel
+          </RevealText>
           <Link
             href="/archive"
             className="text-xs uppercase tracking-[0.05em] text-primary underline decoration-dashed underline-offset-4 hover:opacity-80 transition-opacity"
@@ -96,10 +99,10 @@ export default function Page() {
       <section className="lp-section border-t border-dashed border-primary">
         <div className="text-center">
           <p className="lp-section-label">Your turn</p>
-          <h2 className="lp-heading" style={{ marginBottom: "1.5rem" }}>
+          <RevealText as="h2" className="lp-heading" style={{ marginBottom: "1.5rem" }}>
             Have a project<br />
             <em>in mind?</em>
-          </h2>
+          </RevealText>
           <p className="text-sm text-muted-foreground max-w-md mx-auto mb-8">
             Available for freelance WordPress and Next.js work. Tell me what you&apos;re building and I&apos;ll reply within 24 hours.
           </p>

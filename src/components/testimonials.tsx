@@ -1,4 +1,5 @@
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
+import { RevealText } from "@/components/reveal-text";
 
 const TESTIMONIALS = [
   {
@@ -22,10 +23,10 @@ export function Testimonials() {
   return (
     <section className="lp-section border-t border-dashed border-primary">
       <p className="lp-section-label">People talk*</p>
-      <h2 className="lp-heading">
+      <RevealText as="h2" className="lp-heading">
         Feedback from recent<br />
         <em>client collaborations.</em>
-      </h2>
+      </RevealText>
 
       <div className="grid md:grid-cols-3 gap-4">
         {TESTIMONIALS.map((t, i) => (
