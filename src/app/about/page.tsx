@@ -1,5 +1,7 @@
+"use client";
+
 import Image from "next/image";
-import { RevealOnScroll } from "@/components/reveal-on-scroll";
+import { m } from "framer-motion";
 import { IndustriesMarquee } from "@/components/industries-marquee";
 
 const EXPERIENCE = [
@@ -146,9 +148,12 @@ export default function AboutPage() {
 
         <div className="mt-8">
           {EXPERIENCE.map((exp, i) => (
-            <RevealOnScroll
+            <m.div
               key={exp.company}
-              delayMs={100 * i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.5, delay: 0.1 * i }}
               className="mb-12 pb-12 border-b border-dashed border-primary last:border-0"
             >
               <div className="grid md:grid-cols-4 gap-4 mb-4">
@@ -170,7 +175,7 @@ export default function AboutPage() {
                   </p>
                 ))}
               </div>
-            </RevealOnScroll>
+            </m.div>
           ))}
         </div>
       </section>
