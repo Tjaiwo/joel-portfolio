@@ -5,6 +5,7 @@ import { Testimonials } from "@/components/testimonials";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { RevealText } from "@/components/reveal-text";
 import { ProjectViewSwitcher } from "@/components/project-view-switcher";
+import { ProjectHoverPreview } from "@/components/project-hover-preview";
 import { getFeaturedCaseStudies, type CaseStudy } from "@/data/case-studies";
 import { ArrowUpRight, ExternalLink, ArrowRight } from "lucide-react";
 
@@ -17,7 +18,13 @@ function extractYear(date: string): string {
 function ProjectCard({ project, index }: { project: CaseStudy; index: number }) {
   const cardContent = (
     <>
-      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="block overflow-hidden">
+      <a
+        href={project.liveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-preview={project.cardImage}
+        className="block overflow-hidden"
+      >
         <Image
           src={project.cardImage}
           alt={`${project.title} — ${project.cardDescription}`}
@@ -80,15 +87,17 @@ function ProjectCompactGrid({ projects }: { projects: CaseStudy[] }) {
           href={`/projects/${project.slug}`}
           className="lp-grid-card group block w-full max-w-[280px] h-[176px] overflow-hidden border border-dashed border-[var(--primary)] bg-[var(--card)] hover:bg-[var(--secondary)] transition-colors"
         >
-          <Image
-            src={project.cardImage}
-            alt={`${project.title} — ${project.cardDescription}`}
-            width={project.cardWidth}
-            height={project.cardHeight}
-            sizes="(max-width: 640px) 100vw, 280px"
-            loading="lazy"
-            className="block w-full h-[112px] object-cover object-top"
-          />
+          <div className="overflow-hidden">
+            <Image
+              src={project.cardImage}
+              alt={`${project.title} — ${project.cardDescription}`}
+              width={project.cardWidth}
+              height={project.cardHeight}
+              sizes="(max-width: 640px) 100vw, 280px"
+              loading="lazy"
+              className="lp-grid-card-img block w-full h-[112px] object-cover object-top"
+            />
+          </div>
           <div className="px-3 py-2">
             <div className="flex items-baseline justify-between gap-2">
               <h3 className="text-xs font-medium text-[var(--foreground)] truncate">
@@ -159,11 +168,14 @@ export default function Page() {
   const featuredProjects = getFeaturedCaseStudies();
 
   const stageSlot = (
-    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {featuredProjects.map((project, i) => (
-        <ProjectCard key={project.slug} project={project} index={i} />
-      ))}
-    </div>
+    <>
+      <div data-stage-grid="" className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {featuredProjects.map((project, i) => (
+          <ProjectCard key={project.slug} project={project} index={i} />
+        ))}
+      </div>
+      <ProjectHoverPreview />
+    </>
   );
 
   return (
