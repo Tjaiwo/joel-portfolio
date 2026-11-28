@@ -140,3 +140,30 @@ Audited every component mounted in [src/app/layout.tsx](file:///C:/Users/Lenovo/
 
 ### Structural Floor Finding
 Because neither Candidate 1 nor Candidate 2 cleared the `≥ 150 ms` `p75` reduction gate, `main` remains at the **`896a8a5` / `f8ea27a`** production state (`perf/layout-back-to-top` and `perf/layout-mobile-drawer` preserved unmerged). The shared client-hydration floor (`react-dom` reconciler `86d10f68de2d4a8f.js` `198 KB` + `next/app-router` `0d6c6744ebdc908a.js` + above-fold `CoffeeToggle`/`MotionProvider`) is **structural** under the current Next.js / React architecture, while single-session mobile Lighthouse TBT remains heavily sensitive to host CPU load (`700–1,614 ms` evening runs vs `1,440–9,623 ms` morning runs on equivalent JS bundles). Further gains require upgrading React/Next scheduler behavior, replacing `CoffeeToggle`'s Framer Motion with pure CSS, or accepting the current baseline (`/` `p75 1,384 ms`, `/projects/elin-group` `simLCP 1,008 ms`, `axe-core` `0` violations).
+
+---
+
+## Measurement-validity correction — `/about` revert (`896a8a5`) reverted (`fa50c83`)
+
+### What Happened
+- `9cb7adc` evening baseline `/about` (`7` runs): `[925, 776, 1476, 1185, 928, 1287, 846]` → median `928 ms` / `p75 1,236 ms`.
+- `07f21d4` (`/about` RSC) next morning (`10` runs): `[3861, 2976, 2589, 2371, 4094, 2629, 2333, 2459, 3335, 3262]` → median `2,803 ms` / `p75 3,317 ms`.
+- Reverted to `896a8a5`; `5` confirmation runs same morning: `[3635, 1440, 2840, 3253, 2328]` → median `2,840 ms` / `p75 3,253 ms`.
+- **Post-revert ≈ pre-revert**, refuting the RSC-caused-regression hypothesis. The morning session itself ran `2.5–3.5×` slower than the evening baseline — the measurement is session-dependent.
+
+### What This Proves
+- `3`-run and `7`-run Lighthouse TBT samples are not a valid basis for A/B decisions when session-to-session host CPU drift can reach `3×`.
+- Evening-vs-morning comparisons are not valid inputs for merge/revert decisions.
+- The `"structural floor reached"` claim in the earlier `b1580fb` RootLayout retrospective is not supported — the `RootLayout` candidates were tested against a `1,384 ms` evening baseline during a morning session where the equivalent page measured `~4,000 ms`, so the `≥ 150 ms` `p75` gate could not have been cleared.
+
+### Decision Record
+- `/about` RSC conversion (`07f21d4`) is restored at `fa50c83` (passed all functional, `axe-core`, palette, and reduced-motion checks at `c518e1e` preview and on production after restore). Performance measurement of `/about` is recorded as **"unresolved pending stable methodology"** — neither as "regression" nor as "structural floor."
+- `RootLayout` candidate branches (`perf/layout-back-to-top` @ `799e8b9`, `perf/layout-mobile-drawer` @ `125bca6`) remain unmerged and are neither accepted nor rejected — they are **untested by valid measurement** (preserved, not deleted).
+- Further performance work is paused until a stable measurement methodology is established.
+
+### Methodology Prerequisite for Resuming Performance Work
+- A/B measurements must use same-session, same-machine, alternating interleaved candidate/baseline runs (not one contiguous block of one variant followed by another).
+- Minimum sample size for TBT A/B comparisons: `10` interleaved runs per variant, reporting all per-run pairs rather than only medians.
+- Quantify host CPU drift within the same session (e.g., canonical reference run before and after the A/B block); discard the session if reference drift exceeds `20%`.
+- Alternatively, adopt a fixed-CPU-profile CI runner or WebPageTest with pinned origin/device; unpinned laptop Lighthouse runs are insufficient for A/B TBT gates.
+- Until this methodology is in place, record TBT per-run and per-session with session context, but do not use it as a merge/revert gate.
