@@ -8,6 +8,7 @@ import { m } from "framer-motion";
 import { Search, ArrowUpRight, Copy, SunMoon, Github } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { THEME_CHANGE_EVENT } from "@/components/coffee-toggle";
+import { durations, easings } from "@/motion/tokens";
 
 export type CommandProjectItem = {
   slug: string;
@@ -111,7 +112,7 @@ export default function CommandPalette({
         <m.div
           initial={{ opacity: 0, y: -6, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
-          transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: durations.fast, ease: easings.editorial }}
           className="border border-dashed border-[var(--border)] bg-[var(--popover)] text-[var(--popover-foreground)] shadow-2xl overflow-hidden"
           style={{ fontFamily: "var(--font-mono)" }}
         >

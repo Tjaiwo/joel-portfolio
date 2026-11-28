@@ -1,5 +1,6 @@
 import type { CaseStudyBlock } from "@/data/case-studies";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
+import { RevealText } from "@/components/reveal-text";
 
 export function BlockRenderer({ block }: { block: CaseStudyBlock; index: number }) {
   switch (block.type) {
@@ -16,10 +17,10 @@ export function BlockRenderer({ block }: { block: CaseStudyBlock; index: number 
 function TextBlock({ block }: { block: Extract<CaseStudyBlock, { type: "text" }> }) {
   return (
     <section id={block.id} className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-12 scroll-mt-20">
+      <RevealText as="h2" className="text-3xl font-medium tracking-tight sm:text-4xl mb-8" style={{ fontFamily: "var(--font-sans)" }}>
+        {block.heading}
+      </RevealText>
       <RevealOnScroll>
-        <h2 className="text-3xl font-medium tracking-tight sm:text-4xl mb-8" style={{ fontFamily: "var(--font-sans)" }}>
-          {block.heading}
-        </h2>
         <div className="space-y-6 text-base lg:text-[24px] leading-relaxed text-muted-foreground" style={{ letterSpacing: "-2px", wordSpacing: "-2px" }}>
           {block.body.map((para, i) => (<p key={i}>{para}</p>))}
         </div>
@@ -32,10 +33,10 @@ function TextImageBlock({ block }: { block: Extract<CaseStudyBlock, { type: "tex
   return (
     <section id={block.id} className="scroll-mt-20">
       <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-12">
+        <RevealText as="h2" className="text-3xl font-medium tracking-tight sm:text-4xl mb-8" style={{ fontFamily: "var(--font-sans)" }}>
+          {block.heading}
+        </RevealText>
         <RevealOnScroll>
-          <h2 className="text-3xl font-medium tracking-tight sm:text-4xl mb-8" style={{ fontFamily: "var(--font-sans)" }}>
-            {block.heading}
-          </h2>
           <div className="space-y-6 text-base lg:text-[24px] leading-relaxed text-muted-foreground mb-12" style={{ letterSpacing: "-2px", wordSpacing: "-2px" }}>
             {block.body.map((para, i) => (<p key={i}>{para}</p>))}
           </div>
@@ -121,11 +122,9 @@ function StatsBlock({ block }: { block: Extract<CaseStudyBlock, { type: "stats" 
     <section id={block.id} className="border-t border-dashed border-primary scroll-mt-20">
       <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20 lg:px-12">
         {block.heading && (
-          <RevealOnScroll>
-            <h2 className="text-3xl font-medium tracking-tight sm:text-4xl mb-10" style={{ fontFamily: "var(--font-sans)" }}>
-              {block.heading}
-            </h2>
-          </RevealOnScroll>
+          <RevealText as="h2" className="text-3xl font-medium tracking-tight sm:text-4xl mb-10" style={{ fontFamily: "var(--font-sans)" }}>
+            {block.heading}
+          </RevealText>
         )}
         <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
           {block.stats.map((stat, i) => (
