@@ -253,3 +253,48 @@ Replaced the `GRID` view (`ProjectCompactGrid`) inside `ProjectViewSwitcher` on 
   - Perf **`72`** / Accessibility **`100`** / Best Practices **`100`** / SEO **`100`**, LCP element unchanged (**`body > main > section#home > h1`**), `simLCP = 1,091 ms`, `obsLCP = 1,881 ms` (`obsFCP = 1,881 ms`, `gap = 0 ms`; `+105 ms` vs `dc0c262`'s `1,776 ms`, `-39 ms` vs `5b9f142`'s `1,920 ms`), `TBT = 1,511 ms`, `CLS = 0`.
 - **Captured Screenshots (`C:\Users\Lenovo\.gemini\antigravity\brain\44d40d08-9a97-4d2b-9fce-2ae1fc596168\`):**
   - `wheel-01-desktop-dark-idx0.png`, `wheel-02-desktop-light-idx0.png`, `wheel-03-desktop-dark-idx4.png`, `wheel-04-desktop-dark-mid-rotation.png`, `wheel-05-desktop-dark-focus-ring.png`, `wheel-06-desktop-dark-hover-inactive.png`, `wheel-07a-stage-before.png`, `wheel-07b-wheel-after.png`, `wheel-08-mobile-2tabs.png`, `wheel-09-reduced-motion-2tabs.png`, `wheel-10-a11y-devtools.png`.
+
+---
+
+## Tier B2 — Monochrome palette + wheel refinement
+
+Coordinated two-phase upgrade on `design/bw-and-wheel` (`c35d7f3` Phase 1 palette, `834980b` Phase 2 wheel) merged `--no-ff` into `main` at **`b9be11d`** (Vercel production `8AJvCTAhkvdwv8Vu1VJ6NjjMDHjV`; `design/bw-and-wheel` preserved).
+
+> **Color work unchanged:** UI chrome is strictly monochrome black/white/grey across light and dark modes; project screenshots (`cardImage`, case-study figures) and `/joel-photo.jpg` (with the prior olive filter/multiply overlay removed) are the only color on the site.  
+> **`CoffeeToggle` preserved:** Component name, file path ([coffee-toggle.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/coffee-toggle.tsx)), CSS classes, SVG icon, and `THEME_CHANGE_EVENT` stay intact; tooltip `title` updated to `"Ink settled"` / `"Fresh ink"`, [command-palette.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/command-palette.tsx) keyword `"coffee"` → `"ink"`, while personal tagline copy (`"Backed by Coffee & Instinct"` / `"backed by coffee"`) remains intentionally untouched.
+
+### Palette Token Diff (`globals.css` + `coffee-toggle.tsx`)
+
+| Token | Light Before | Light After | Dark Before | Dark After |
+|---|---|---|---|---|
+| `--background` | `#F5F1E8` | `#FAFAF8` | `#0f0f0e` | `#0A0A0A` |
+| `--foreground` | `#3D4135` | `#0F0F0E` | `#E8E2D0` | `#F5F5F2` |
+| `--card` | `#EDE8DC` | `#FFFFFF` | `#1a1a18` | `#161616` |
+| `--card-foreground` | `#3D4135` | `#0F0F0E` | `#E8E2D0` | `#F5F5F2` |
+| `--primary` | `#55632E` | `#0F0F0E` | `#8FA856` | `#F5F5F2` |
+| `--primary-foreground` | `#F5F1E8` | `#FAFAF8` | `#0f0f0e` | `#0A0A0A` |
+| `--secondary` / `--muted` / `--accent` | `#E8E2D0` | `#F0F0EC` | `#1a1a18` | `#1E1E1D` |
+| `--secondary-` / `--accent-foreground` | `#3D4135` | `#0F0F0E` | `#E8E2D0` | `#F5F5F2` |
+| `--muted-foreground` | `#595548` | `#595956` | `#A4AB97` | `#A5A5A0` |
+| `--border` / `--input` | `#3D4135` | `#D8D8D4` | `#E8E2D0` | `#2A2A28` |
+| `--ring` | `#55632E` | `#0F0F0E` | `#8FA856` | `#F5F5F2` |
+| `--popover` / `--popover-foreground` | `#F5F1E8` / `#3D4135` | `#FFFFFF` / `#0F0F0E` | `#0f0f0e` / `#E8E2D0` | `#141414` / `#F5F5F2` |
+
+### Hardcoded Colors Replaced & Retained Rationale
+- **Replaced:** [globals.css](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/globals.css) `.dotted-select option` and `.dark .lp-footer-section*` mapped to CSS tokens, wheel inactive border set to `var(--border)` (`0.78` light / `0.65` dark opacity); [about/page.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/about/page.tsx) removed olive `filter` and `rgba(107, 122, 61, 0.15)` overlay + fixed `digital studio` pill (`bg-[var(--primary)]`); [page.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/page.tsx), [contact/page.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/contact/page.tsx), and [industries-marquee.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/industries-marquee.tsx) replaced unmapped `bg-primary`/`text-primary-foreground`; [back-to-top.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/back-to-top.tsx) replaced `rgba(143, 168, 86, ...)` glow/shadow and `rgba(255,255,255,0.08)` stroke with `var(--foreground)`/`var(--border)`/neutral shadow; [top-nav.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/top-nav.tsx) mobile drawer updated to `#0A0A0A` / `#F5F5F2`; [editorial-footer.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/editorial-footer.tsx) removed `dark:text-white/70`; [project-hover-preview.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/project-hover-preview.tsx) `readPaperToneVec3()` fallback updated to `[10/255, 10/255, 10/255]` / `[250/255, 250/255, 248/255]`; [icon.svg](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/icon.svg) & [apple-icon.svg](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/apple-icon.svg) updated to `#FAFAF8` / `#0F0F0E`.
+- **Retained:** `src/app/api/contact/route.ts` (`#6B7A3D` in outbound email HTML, untouched per scope); `.preview-panel` `rgba(0, 0, 0, 0.28)` & `back-to-top` `rgba(0,0,0,0.18)` (neutral black UI shadows over content); `.drum-stage` `#000` mask gradient and `command-palette.tsx` `bg-black/60` modal scrim (luminance-neutral black masks/scrims).
+
+### Wheel Refinement (`project-wheel.tsx` + `globals.css`)
+- **rAF Exponential Lerp & Plain DOM Items:** Replaced Framer Motion `m.div animate` items with plain `<div>` nodes rotated via cumulative state `currentAngle` (`itemAngle = i * 40 - currentAngle`), driven by `alpha = 1 - Math.exp(-dt * 13.8)` (~350–400ms settle, `diff < 0.05°` exact snap, zero overshoot).
+- **Cumulative Wrap Direction:** `targetAngleRef` increments cumulatively (`320° → 360°` forward `+40°` on `ArrowRight` from item 8; `0° → -40°` backward `-40°` on `ArrowLeft` from item 0).
+- **Entry Choreography & Settle Pulse:** Mount initializes `currentAngle = -40° → 0°` over `600 ms` with `easings.editorial` (suppressing settle pulse); subsequent user-initiated settlements (`|diff| < 0.5°`) trigger a one-shot `1.016 → 1.0` scale pulse over `400 ms` via `[data-settle="true"]`.
+- **Pointer Drag (`desktop` non-touch):** `onPointerDown`/`onPointerMove`/`onPointerUp` track 1:1 radially outside `36 px` center radius (horizontally inside), deferring `setPointerCapture` past a `3°` movement threshold so item clicks navigate directly, then snapping to nearest `40°` multiple on release.
+
+### Bundle Delta vs `7b52552` (`229,579 B` gz)
+- **Phase 1 only (`c35d7f3`):** `229,587 B` gz (`+8 B` gz, CSS-only chrome conversion).
+- **Phase 1 + Phase 2 (`b9be11d`):** **`230,473 B` gz** (`731,201 B` raw across `13` chunks) = **`+894 B` gz** net (`8409856244222465.js` `/`-only home chunk `43,397 B` raw / `14,683 B` gz vs `7b52552` `13,801 B` gz).
+
+### Live Verification & Mobile Lighthouse (`https://www.joelakinlosotu.xyz/`)
+- **Suites Passed Live:** `verify-phase1-bw.mjs` (`12` `axe` checks `0`), `verify-wheel-v2.mjs` (`20` `axe` checks `0`, entry `-19.36°` at `100 ms`, lerp `36.82°` at `185 ms`, settle pulse `1.016 → 1`, wrap `360°` / `-40°`, drag snap `0°` err), `rsc-safety-net.mjs` (`16` `axe` sweeps `0`), `verify-b1.mjs` (`p95: 16.8 ms`, `axe` `0`).
+- **Mobile Lighthouse (`/` post-merge):** Perf **`78`** / Accessibility **`100`** / Best Practices **`100`** / SEO **`100`**, LCP element unchanged (**`body > main > section#home > h1`**), `simLCP = 1,522 ms`, `obsLCP = 1,663 ms` (`obsFCP = 1,663 ms`, `-218 ms` faster than `7b52552`'s `1,881 ms`), `TBT = 856 ms`, `CLS = 0`.
+- **Screenshots (`C:\Users\Lenovo\.gemini\antigravity\brain\44d40d08-9a97-4d2b-9fce-2ae1fc596168\`):** Phase 1 `bw-{dark,light}-{home,archive,about,contact,elin,wheel}.png`; Phase 2 `wheel2-{01..10}-*.png`.
