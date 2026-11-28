@@ -218,6 +218,19 @@
   text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 4px;
 }
 
+.cs-hero-frame {
+  border: 1px dashed var(--primary);
+  background: var(--card);
+  padding: 0.5rem;
+  box-shadow: 8px 8px 0 0 var(--card), 8px 8px 0 1px var(--primary);
+}
+@media (max-width: 639px) {
+  .cs-hero-frame {
+    box-shadow: 5px 5px 0 0 var(--card), 5px 5px 0 1px var(--primary);
+    margin-right: 6px;
+  }
+}
+
 .lp-section-label {
   font-family: var(--font-mono);
   font-weight: 400;

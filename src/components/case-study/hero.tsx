@@ -1,56 +1,107 @@
 import { ArrowUpRight } from "lucide-react";
 import type { CaseStudy } from "@/data/case-studies";
-import { HeroParallaxBg } from "@/components/case-study/hero-parallax-bg";
 
-function calculateReadingTime(cs: CaseStudy): number {
-  let wordCount = 0;
-  cs.intro.forEach((p) => { wordCount += p.split(/\s+/).length; });
-  cs.blocks.forEach((block) => {
-    if (block.type === "text" || block.type === "text-image") {
-      block.body.forEach((p) => { wordCount += p.split(/\s+/).length; });
-    }
-  });
-  return Math.max(1, Math.ceil(wordCount / 200));
+function extractYear(date: string): string {
+  return date.match(/\d{4}/)?.[0] ?? date;
+}
+
+function getRole(cs: CaseStudy): string {
+  if (cs.slug === "diamond-source") return "Catalog Migration";
+  return cs.designer ? "Development" : "Design & Build";
 }
 
 export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
-  const readingTime = calculateReadingTime(cs);
+  const year = extractYear(cs.meta.date);
+  const role = getRole(cs);
+  const stack = cs.cardTags.slice(0, 2).join(", ");
 
   return (
-    <header className="relative min-h-[100svh] lg:min-h-[80vh] overflow-hidden">
-      <HeroParallaxBg heroImage={cs.heroImage} heroImageAlt={cs.heroImageAlt} />
-
-      <div className="relative z-10 mx-auto flex min-h-[100svh] lg:min-h-[80vh] max-w-7xl flex-col justify-center px-6 py-6 sm:px-8 lg:px-12">
-        <div className="flex flex-col justify-center flex-1">
-          <h1
-            className="text-5xl font-bold tracking-tight text-white sm:text-7xl lg:text-8xl"
-            style={{ fontFamily: "var(--font-sans)" }}
-          >
-            {cs.title}
-          </h1>
-          <p className="mt-6 w-full text-lg text-white/80 sm:text-2xl lg:text-3xl">
-            {cs.tagline}
-          </p>
-          <div className="mt-10">
-            <a
-              href={cs.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black backdrop-blur-sm transition-all hover:scale-[1.03]"
+    <section className="cs-hero border-b border-dashed border-[var(--primary)] pt-28 pb-12 lg:pt-32 lg:pb-16">
+      <div className="mx-auto max-w-7xl px-6 lg:px-12">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-start lg:gap-12">
+          <div className="min-w-0">
+            <p className="lp-section-label mb-3">Case Study</p>
+            <h1
+              className="font-sans text-4xl font-medium tracking-tight leading-[1.06] text-[var(--foreground)] sm:text-5xl lg:text-6xl"
+              style={{ fontFamily: "var(--font-sans)" }}
             >
-              Visit Live Site <ArrowUpRight className="h-4 w-4" />
-            </a>
+              {cs.title}
+            </h1>
+            <p className="cs-hero-subtitle mt-4 max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg lg:text-xl">
+              {cs.tagline}
+            </p>
+
+            <dl className="mt-8 grid grid-cols-2 gap-x-5 gap-y-4 border-y border-dashed border-[var(--border)]/60 py-5 sm:grid-cols-3 lg:grid-cols-5">
+              <div className="min-w-0">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+                  Client
+                </dt>
+                <dd className="mt-1 text-xs font-medium text-[var(--foreground)] sm:text-sm">
+                  {cs.title}
+                </dd>
+              </div>
+              <div className="min-w-0">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+                  Role
+                </dt>
+                <dd className="mt-1 text-xs font-medium text-[var(--foreground)] sm:text-sm">
+                  {role}
+                </dd>
+              </div>
+              <div className="min-w-0">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+                  Stack
+                </dt>
+                <dd className="mt-1 text-xs font-medium text-[var(--foreground)] sm:text-sm">
+                  {stack}
+                </dd>
+              </div>
+              <div className="min-w-0">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+                  Year
+                </dt>
+                <dd className="mt-1 text-xs font-medium tabular-nums text-[var(--foreground)] sm:text-sm">
+                  {year}
+                </dd>
+              </div>
+              <div className="col-span-2 min-w-0 sm:col-span-1">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+                  Duration
+                </dt>
+                <dd className="mt-1 text-xs font-medium text-[var(--foreground)] sm:text-sm">
+                  {cs.meta.duration}
+                </dd>
+              </div>
+            </dl>
+
+            {cs.liveUrl && (
+              <div className="mt-7">
+                <a
+                  href={cs.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cs-live-cta inline-flex items-center gap-2 bg-[var(--primary)] px-5 py-2.5 text-xs font-medium uppercase tracking-[0.06em] text-[var(--primary-foreground)] transition-opacity hover:opacity-90"
+                >
+                  View live site <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              </div>
+            )}
+          </div>
+
+          <div className="min-w-0 lg:mt-2">
+            <figure className="cs-hero-frame">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={cs.heroImage}
+                alt={cs.heroImageAlt}
+                className="block aspect-[16/10] w-full object-cover object-top"
+                loading="eager"
+                fetchPriority="high"
+              />
+            </figure>
           </div>
         </div>
-
-        <dl className="grid grid-cols-2 gap-6 border-t border-white/20 pt-6 backdrop-blur-sm sm:grid-cols-5 p-6 -mb-2.5">
-          <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Industry</dt><dd className="mt-1.5 text-sm font-medium text-white">{cs.meta.industry}</dd></div>
-          <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Date</dt><dd className="mt-1.5 text-sm font-medium text-white">{cs.meta.date}</dd></div>
-          <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Duration</dt><dd className="mt-1.5 text-sm font-medium text-white">{cs.meta.duration}</dd></div>
-          <div><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Read time</dt><dd className="mt-1.5 text-sm font-medium text-white">~{readingTime} min</dd></div>
-          <div className="col-span-2 sm:col-span-1"><dt className="text-[11px] font-semibold uppercase tracking-wider text-white/75">Services</dt><dd className="mt-1.5 flex flex-wrap gap-1.5">{cs.meta.services.slice(0, 3).map((s) => (<span key={s} className="rounded-md border border-white/25 px-2 py-0.5 text-xs text-white/85">{s}</span>))}</dd></div>
-        </dl>
       </div>
-    </header>
+    </section>
   );
 }

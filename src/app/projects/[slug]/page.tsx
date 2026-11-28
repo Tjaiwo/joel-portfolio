@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { CASE_STUDIES, getCaseStudyBySlug, getAllCaseStudySlugs } from "@/data/case-studies";
 import { CaseStudyHero } from "@/components/case-study/hero";
+import { CaseStudyIntro } from "@/components/case-study/intro";
 import { BlockRenderer } from "@/components/case-study/blocks";
 import { NextProject } from "@/components/case-study/next-project";
 
@@ -70,17 +71,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
 
       <CaseStudyHero cs={cs} />
 
-      {/* Intro text: 22px desktop, max-w-6xl (100% wider), tighter spacing */}
-      <section className="mx-auto max-w-6xl px-6 py-16 lg:px-12">
-        <div
-          className="space-y-6 text-base lg:text-[24px] leading-relaxed text-muted-foreground"
-          style={{ letterSpacing: "-2px", wordSpacing: "-2px" }}
-        >
-          {cs.intro.map((p, i) => (
-            <p key={i}>{p}</p>
-          ))}
-        </div>
-      </section>
+      <CaseStudyIntro cs={cs} />
 
       {cs.blocks.map((block, i) => (
         <BlockRenderer key={block.id} block={block} index={i} />
