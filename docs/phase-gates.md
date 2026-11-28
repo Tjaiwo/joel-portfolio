@@ -223,3 +223,33 @@ Upgraded desktop `/` `STAGE` card hover previews ([project-hover-preview.tsx](fi
 - **Frame Budget (`verify-b1.mjs` live prod, `108` samples over continuous hover):** **`p50: 16.7 ms` / `p95: 16.7 ms` / `p99: 16.8 ms`** (`60 fps`, target `p95 < 25 ms`); reduced-motion (`prefers-reduced-motion: reduce`), touch (`(hover: none)` / `(pointer: coarse)` / `< 768px`), and `GRID`/`INDEX` panel switches remain non-WebGL / hidden.
 - **Post-Merge Mobile Lighthouse (`/` live prod vs `dc0c262`):** Perf **`78`**, LCP element unchanged (**`body > main > section#home > h1`**), `simLCP = 1,334 ms`, `obsLCP = 1,920 ms` (`obsFCP = 1,920 ms`, `gap = 0 ms`, within `+144 ms` of `dc0c262`'s `1,776 ms`), `TBT = 850 ms`, `CLS = 0`.
 - **Zero Regression (`rsc-safety-net.mjs` live prod):** `100%` pass including all `16` `axe-core` `0`-violation sweeps across routes and dark/light themes.
+
+---
+
+## Tier B1a — WHEEL view (replaces GRID)
+
+Replaced the `GRID` view (`ProjectCompactGrid`) inside `ProjectViewSwitcher` on `/` with a pure-DOM desktop-only circular `WHEEL` carousel ([project-wheel.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/project-wheel.tsx)) driven by Framer Motion `m.div` rotation (`easings.editorial`, `0.6s`, `RADIUS = 280px`, `40°` per item across the `9` featured projects).
+
+> **Supersedes Item 5 GRID:** Item 5's `GRID` view (documented under Tier A above) is superseded by the `WHEEL` view documented here; `STAGE` and `INDEX` remain unchanged.  
+> **Pre-existing Tier B1 intact:** Tier B1 (WebGL ink-press hover plane in `STAGE`, merged at `46698b1` / `5b9f142`) is pre-existing and unaffected; verified intact including `STAGE` → `WHEEL` → `STAGE` round-trip.
+
+- **Branch / Merge SHA:** `design/wheel-view` (`af38f9a`) → `main` (`7b52552`, Vercel production `GdefUU9M27BskwBAotCVnjhs8uy6`; `design/wheel-view` branch preserved).
+- **Bundle Delta vs `5b9f142` (`228,484 B` gz):**
+  - `/` initial HTML JS: `228,484 B → 229,579 B` gz (**`+1,095 B` gz**, `727,794 B` raw across `13` chunks; well under the `+3 KB` gz target / `+4 KB` gz cap).
+  - `/`-only home chunk (`d8b83ff05620052f.js`): `40,018 B` raw / `13,801 B` gz (vs `5b9f142`'s `10f86c59b78c07e6.js` `35,773 B` raw / `12,724 B` gz → **`+1,077 B` gz** net after deleting `ProjectCompactGrid` + `.lp-grid-card*`).
+  - Cumulative initial JS delta vs `9b4ddb6` (`220,419 B` gz): **`+9,160 B` gz**. Zero new npm dependencies; zero WebGL/canvas on the wheel.
+- **Accessibility Model:**
+  - `.project-wheel` uses `role="listbox"`, `aria-label="Project wheel"`, single `tabIndex={0}` stop (Tab enters `.project-wheel` directly from the switcher tablist; Tab exits cleanly), and `aria-activedescendant="wheel-item-${activeIndex}"`.
+  - All `9` items render as `role="option"` (`aria-selected={i === activeIndex}`, `aria-label="${title} — ${industry}"`) inside `<div role="presentation" class="project-wheel-stage">` (zero nested interactive buttons/links inside `role="option"`).
+  - Keyboard: `ArrowRight`/`ArrowDown` & `ArrowLeft`/`ArrowUp` rotate mod `9`; `Home`/`End` jump to `0`/`8`; `Enter`/`Space` navigate immediately to active slug; clicking any item rotates `300 ms` then navigates via hidden sibling anchor + `router.push()` so `RouteCurtain` plays `[JA] / [PROJECT]`. Manual NVDA check noted for physical screen-reader pass.
+  - Non-passive `wheel` listener (`{ passive: false }`, `100 ms` throttle, ±1 step clamp, `overscroll-behavior: contain`) steps only when pointer is inside `.project-wheel`.
+- **Reduced-Motion & Mobile Fallback:**
+  - `checkWheelAvailable()` in [project-view-switcher.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/project-view-switcher.tsx) disables `WHEEL` under `(prefers-reduced-motion: reduce)`, `(hover: none)`, `(pointer: coarse)`, or `innerWidth < 768` (plus `200 ms` debounced resize and media listeners). Only `STAGE` and `INDEX` tabs render, `.project-wheel` stays unmounted (`display: none !important` belt-and-suspenders CSS), and zero hydration mismatches occur.
+- **Persistence Migration (`ja:project-view`):**
+  - Stored `"grid"` migrates to `"wheel"` when wheel is available (or `"stage"` when unavailable); stored `"wheel"` migrates to `"stage"` when wheel is unavailable.
+- **Verification & Regression (`verify-wheel.mjs`, `rsc-safety-net.mjs`, `verify-b1.mjs` on live `https://www.joelakinlosotu.xyz`):**
+  - `100%` pass across all `23` wheel + B1 round-trip assertions (`0` box overlaps at `idx=0` & `idx=4`, `0°` counter-rotation uprightness, `axe-core` `0` violations in both dark and light on `WHEEL`, CDP AXTree verified), `16` `rsc-safety-net.mjs` `axe` sweeps (`0` violations), and `verify-b1.mjs` WebGL checks (`p95: 16.8 ms`).
+- **Post-Merge Mobile Lighthouse (`/` live prod vs `dc0c262` / `5b9f142`):**
+  - Perf **`72`** / Accessibility **`100`** / Best Practices **`100`** / SEO **`100`**, LCP element unchanged (**`body > main > section#home > h1`**), `simLCP = 1,091 ms`, `obsLCP = 1,881 ms` (`obsFCP = 1,881 ms`, `gap = 0 ms`; `+105 ms` vs `dc0c262`'s `1,776 ms`, `-39 ms` vs `5b9f142`'s `1,920 ms`), `TBT = 1,511 ms`, `CLS = 0`.
+- **Captured Screenshots (`C:\Users\Lenovo\.gemini\antigravity\brain\44d40d08-9a97-4d2b-9fce-2ae1fc596168\`):**
+  - `wheel-01-desktop-dark-idx0.png`, `wheel-02-desktop-light-idx0.png`, `wheel-03-desktop-dark-idx4.png`, `wheel-04-desktop-dark-mid-rotation.png`, `wheel-05-desktop-dark-focus-ring.png`, `wheel-06-desktop-dark-hover-inactive.png`, `wheel-07a-stage-before.png`, `wheel-07b-wheel-after.png`, `wheel-08-mobile-2tabs.png`, `wheel-09-reduced-motion-2tabs.png`, `wheel-10-a11y-devtools.png`.
