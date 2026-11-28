@@ -46,35 +46,43 @@
 @source not "../components/ui/tooltip.tsx";
 
 :root {
-  --background: #F5F1E8;
-  --foreground: #3D4135;
-  --card: #EDE8DC;
-  --card-foreground: #3D4135;
-  --primary: #55632E;
-  --primary-foreground: #F5F1E8;
-  --secondary: #E8E2D0;
-  --secondary-foreground: #3D4135;
-  --muted: #E8E2D0;
-  --muted-foreground: #595548;
-  --border: #3D4135;
-  --input: #3D4135;
-  --ring: #55632E;
+  --background: #FAFAF8;
+  --foreground: #0F0F0E;
+  --card: #FFFFFF;
+  --card-foreground: #0F0F0E;
+  --primary: #0F0F0E;
+  --primary-foreground: #FAFAF8;
+  --secondary: #F0F0EC;
+  --secondary-foreground: #0F0F0E;
+  --muted: #F0F0EC;
+  --muted-foreground: #595956;
+  --accent: #F0F0EC;
+  --accent-foreground: #0F0F0E;
+  --border: #D8D8D4;
+  --input: #D8D8D4;
+  --ring: #0F0F0E;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F0F0E;
 }
 
 .dark {
-  --background: #0f0f0e;
-  --foreground: #E8E2D0;
-  --card: #1a1a18;
-  --card-foreground: #E8E2D0;
-  --primary: #8FA856;
-  --primary-foreground: #0f0f0e;
-  --secondary: #1a1a18;
-  --secondary-foreground: #E8E2D0;
-  --muted: #1a1a18;
-  --muted-foreground: #A4AB97;
-  --border: #E8E2D0;
-  --input: #E8E2D0;
-  --ring: #8FA856;
+  --background: #0A0A0A;
+  --foreground: #F5F5F2;
+  --card: #161616;
+  --card-foreground: #F5F5F2;
+  --primary: #F5F5F2;
+  --primary-foreground: #0A0A0A;
+  --secondary: #1E1E1D;
+  --secondary-foreground: #F5F5F2;
+  --muted: #1E1E1D;
+  --muted-foreground: #A5A5A0;
+  --accent: #1E1E1D;
+  --accent-foreground: #F5F5F2;
+  --border: #2A2A28;
+  --input: #2A2A28;
+  --ring: #F5F5F2;
+  --popover: #141414;
+  --popover-foreground: #F5F5F2;
 }
 
 @layer base {
@@ -120,13 +128,13 @@
   color: var(--foreground); width: 100%; appearance: none; cursor: pointer;
 }
 .dotted-select option {
-  padding: 16px; color: #3D4135; background: #F5F1E8;
+  padding: 16px; color: var(--foreground); background: var(--background);
 }
 .dark .dotted-select {
-  color: #E8E2D0;
+  color: var(--foreground);
 }
 .dark .dotted-select option {
-  color: #E8E2D0; background: #1a1a18;
+  color: var(--foreground); background: var(--card);
 }
 
 .top-nav {
@@ -294,15 +302,15 @@
 
 .dark .lp-footer-section .label {
   opacity: 0.85;
-  color: #E8E2D0;
+  color: var(--foreground);
 }
 
 .dark .lp-footer-section {
-  color: #B8B0A0;
+  color: var(--muted-foreground);
 }
 
 .dark .lp-footer-section a {
-  color: #8FA856;
+  color: var(--primary);
 }
 .lp-footer-section a {
   color: var(--primary); text-decoration: underline;
@@ -510,7 +518,7 @@ body::before {
   width: 232px;
   opacity: 1;
   transform: translate(-50%, -50%) scale(1);
-  border: 1px dashed var(--border);
+  border: 1px dashed var(--primary);
   border-radius: 4px;
   background-color: var(--card);
   overflow: hidden;
@@ -559,7 +567,7 @@ body::before {
 .project-wheel-content.is-inactive {
   width: 132px;
   padding: 8px 10px;
-  border: 1px dashed color-mix(in srgb, var(--border) 35%, transparent);
+  border: 1px dashed var(--border);
   border-radius: 4px;
   background-color: color-mix(in srgb, var(--card) 55%, transparent);
   text-align: center;
@@ -568,7 +576,7 @@ body::before {
 }
 
 .dark .project-wheel-content.is-inactive {
-  opacity: 0.6;
+  opacity: 0.65;
 }
 
 .project-wheel-chip-title {

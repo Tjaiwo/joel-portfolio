@@ -54,7 +54,7 @@ export default function AboutPage() {
       <section className="lp-content mb-20 max-w-[1200px]">
         <h1 className="lp-heading" style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", lineHeight: "1.2", letterSpacing: "0", marginTop: "2rem" }}>
           I am more than a freelance web developer. I operate as a full-service 
-          <span className="inline-flex items-center justify-center mx-3 px-5 py-1 rounded-full bg-primary text-primary-foreground text-[clamp(1.2rem,3vw,2.2rem)] align-middle -translate-y-1 shadow-sm font-medium">
+          <span className="inline-flex items-center justify-center mx-3 px-5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[clamp(1.2rem,3vw,2.2rem)] align-middle -translate-y-1 shadow-sm font-medium">
             digital studio
           </span>
           building fast, reliable websites for growing brands.
@@ -78,17 +78,6 @@ export default function AboutPage() {
                 priority
                 fetchPriority="high"
                 className="w-full h-auto object-cover"
-                style={{
-                  filter: "grayscale(100%) sepia(100%) hue-rotate(50deg) saturate(0.8) brightness(0.9)",
-                }}
-              />
-              {/* Subtle olive green overlay */}
-              <div
-                className="absolute inset-0 pointer-events-none"
-                style={{
-                  background: "rgba(107, 122, 61, 0.15)",
-                  mixBlendMode: "multiply",
-                }}
               />
             </div>
           </div>

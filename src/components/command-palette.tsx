@@ -217,7 +217,7 @@ export default function CommandPalette({
 
               <Command.Item
                 value="Toggle theme"
-                keywords={["dark", "light", "mode", "coffee"]}
+                keywords={["dark", "light", "mode", "ink"]}
                 onSelect={handleToggleTheme}
                 className={ITEM_CLASS}
               >

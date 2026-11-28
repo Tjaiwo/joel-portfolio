@@ -88,7 +88,7 @@ function readPaperToneVec3(): [number, number, number] {
     ];
   }
 
-  return isDark ? [15 / 255, 15 / 255, 14 / 255] : [245 / 255, 241 / 255, 232 / 255];
+  return isDark ? [10 / 255, 10 / 255, 10 / 255] : [250 / 255, 250 / 255, 248 / 255];
 }
 
 function clamp01(v: number): number {

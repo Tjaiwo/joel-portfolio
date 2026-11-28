@@ -223,8 +223,8 @@ export default function ContactPage() {
                       disabled={status === "submitting"}
                       className={
                         isSelected
-                          ? "px-5 py-3 text-sm font-mono font-bold uppercase tracking-wider bg-primary text-primary-foreground border border-primary transition-all"
-                          : "px-5 py-3 text-sm font-mono uppercase tracking-wider bg-transparent text-primary border border-dashed border-primary hover:bg-primary/5 hover:border-solid transition-all"
+                          ? "px-5 py-3 text-sm font-mono font-bold uppercase tracking-wider bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--primary)] transition-all"
+                          : "px-5 py-3 text-sm font-mono uppercase tracking-wider bg-transparent text-[var(--primary)] border border-dashed border-[var(--primary)] hover:bg-[var(--secondary)] hover:border-solid transition-all"
                       }
                     >
                       {type}
@@ -248,8 +248,8 @@ export default function ContactPage() {
                       disabled={status === "submitting"}
                       className={
                         isSelected
-                          ? "px-5 py-3 text-sm font-mono font-bold uppercase tracking-wider bg-primary text-primary-foreground border border-primary transition-all"
-                          : "px-5 py-3 text-sm font-mono uppercase tracking-wider bg-transparent text-primary border border-dashed border-primary hover:bg-primary/5 hover:border-solid transition-all"
+                          ? "px-5 py-3 text-sm font-mono font-bold uppercase tracking-wider bg-[var(--primary)] text-[var(--primary-foreground)] border border-[var(--primary)] transition-all"
+                          : "px-5 py-3 text-sm font-mono uppercase tracking-wider bg-transparent text-[var(--primary)] border border-dashed border-[var(--primary)] hover:bg-[var(--secondary)] hover:border-solid transition-all"
                       }
                     >
                       {type}
