@@ -208,7 +208,7 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
             className="fixed inset-0 z-[100] md:hidden flex flex-col"
-            style={{ backgroundColor: "#0f0f0e", color: "#E8E2D0" }}
+            style={{ backgroundColor: "#0A0A0A", color: "#F5F5F2" }}
           >
             <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
               <Link
@@ -218,11 +218,11 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 <span className="text-white">&lt;</span>
-                <span style={{ color: "#8FA856" }}>JA</span>
+                <span style={{ color: "#F5F5F2" }}>JA</span>
                 <span className="text-white">/&gt;</span>
               </Link>
               <div className="flex items-center gap-2">
-                <CoffeeToggle className="border-[#E8E2D0]/60 text-[#E8E2D0]" />
+                <CoffeeToggle className="border-[#F5F5F2]/40 text-[#F5F5F2]" />
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
@@ -248,7 +248,7 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
                       href={item.href}
                       onClick={() => setOpen(false)}
                       className={`block py-4 text-2xl font-medium uppercase tracking-[0.04em] transition-colors ${
-                        isActive ? "text-[#8FA856]" : "text-white/85 hover:text-white"
+                        isActive ? "text-white underline decoration-dashed underline-offset-8" : "text-white/75 hover:text-white"
                       }`}
                       style={{ fontFamily: "var(--font-mono)" }}
                     >
@@ -261,7 +261,7 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
               <button
                 type="button"
                 onClick={openFromMobileDrawer}
-                className="mt-4 inline-flex items-center gap-3 min-h-[44px] py-3 px-4 border border-dashed border-[#E8E2D0]/40 text-left text-sm uppercase tracking-[0.06em] text-[#E8E2D0] hover:border-[#8FA856] transition-colors"
+                className="mt-4 inline-flex items-center gap-3 min-h-[44px] py-3 px-4 border border-dashed border-[#F5F5F2]/35 text-left text-sm uppercase tracking-[0.06em] text-[#F5F5F2] hover:border-white transition-colors"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 <Search size={16} aria-hidden="true" />

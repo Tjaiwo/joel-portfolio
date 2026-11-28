@@ -57,14 +57,14 @@ export function BackToTop() {
           {/* Outer glow on hover */}
           <div
             className="absolute -inset-2 rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500 blur-sm"
-            style={{ background: "radial-gradient(circle, rgba(143, 168, 86, 0.2) 0%, transparent 70%)" }}
+            style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--foreground) 15%, transparent) 0%, transparent 70%)" }}
           />
 
           {/* Main circle */}
-          <div className="relative w-[52px] h-[52px] rounded-full border border-border bg-background/85 backdrop-blur-md flex items-center justify-center transition-all duration-300 group-hover:border-primary/50 group-hover:bg-background/95 group-hover:shadow-[0_0_20px_rgba(143,168,86,0.15)]">
+          <div className="relative w-[52px] h-[52px] rounded-full border border-border bg-background/85 backdrop-blur-md flex items-center justify-center transition-all duration-300 group-hover:border-primary/50 group-hover:bg-background/95 group-hover:shadow-[0_0_20px_rgba(0,0,0,0.18)]">
             {/* SVG progress ring */}
             <svg className="absolute inset-0 w-full h-full -rotate-90" viewBox="0 0 52 52" aria-hidden="true">
-              <circle cx="26" cy="26" r={radius} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth="2" />
+              <circle cx="26" cy="26" r={radius} fill="none" stroke="var(--border)" strokeWidth="2" />
               <m.circle
                 cx="26" cy="26" r={radius}
                 fill="none"

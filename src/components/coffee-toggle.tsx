@@ -30,42 +30,42 @@ export function CoffeeToggle({ className = "" }: { className?: string }) {
   const updateTheme = (dark: boolean) => {
     if (dark) {
       document.documentElement.classList.add("dark");
-      document.documentElement.style.setProperty("--background", "#0f0f0e");
-      document.documentElement.style.setProperty("--foreground", "#E8E2D0");
-      document.documentElement.style.setProperty("--card", "#1a1a18");
-      document.documentElement.style.setProperty("--card-foreground", "#E8E2D0");
-      document.documentElement.style.setProperty("--primary", "#8FA856");
-      document.documentElement.style.setProperty("--primary-foreground", "#0f0f0e");
-      document.documentElement.style.setProperty("--muted", "#1a1a18");
-      document.documentElement.style.setProperty("--muted-foreground", "#A4AB97");
-      document.documentElement.style.setProperty("--secondary", "#1a1a18");
-      document.documentElement.style.setProperty("--secondary-foreground", "#E8E2D0");
-      document.documentElement.style.setProperty("--accent", "#1a1a18");
-      document.documentElement.style.setProperty("--accent-foreground", "#E8E2D0");
-      document.documentElement.style.setProperty("--border", "#E8E2D0");
-      document.documentElement.style.setProperty("--input", "#E8E2D0");
-      document.documentElement.style.setProperty("--ring", "#8FA856");
-      document.documentElement.style.setProperty("--popover", "#0f0f0e");
-      document.documentElement.style.setProperty("--popover-foreground", "#E8E2D0");
+      document.documentElement.style.setProperty("--background", "#0A0A0A");
+      document.documentElement.style.setProperty("--foreground", "#F5F5F2");
+      document.documentElement.style.setProperty("--card", "#161616");
+      document.documentElement.style.setProperty("--card-foreground", "#F5F5F2");
+      document.documentElement.style.setProperty("--primary", "#F5F5F2");
+      document.documentElement.style.setProperty("--primary-foreground", "#0A0A0A");
+      document.documentElement.style.setProperty("--muted", "#1E1E1D");
+      document.documentElement.style.setProperty("--muted-foreground", "#A5A5A0");
+      document.documentElement.style.setProperty("--secondary", "#1E1E1D");
+      document.documentElement.style.setProperty("--secondary-foreground", "#F5F5F2");
+      document.documentElement.style.setProperty("--accent", "#1E1E1D");
+      document.documentElement.style.setProperty("--accent-foreground", "#F5F5F2");
+      document.documentElement.style.setProperty("--border", "#2A2A28");
+      document.documentElement.style.setProperty("--input", "#2A2A28");
+      document.documentElement.style.setProperty("--ring", "#F5F5F2");
+      document.documentElement.style.setProperty("--popover", "#141414");
+      document.documentElement.style.setProperty("--popover-foreground", "#F5F5F2");
     } else {
       document.documentElement.classList.remove("dark");
-      document.documentElement.style.setProperty("--background", "#F5F1E8");
-      document.documentElement.style.setProperty("--foreground", "#3D4135");
-      document.documentElement.style.setProperty("--card", "#EDE8DC");
-      document.documentElement.style.setProperty("--card-foreground", "#3D4135");
-      document.documentElement.style.setProperty("--primary", "#55632E");
-      document.documentElement.style.setProperty("--primary-foreground", "#F5F1E8");
-      document.documentElement.style.setProperty("--muted", "#E8E2D0");
-      document.documentElement.style.setProperty("--muted-foreground", "#595548");
-      document.documentElement.style.setProperty("--secondary", "#E8E2D0");
-      document.documentElement.style.setProperty("--secondary-foreground", "#3D4135");
-      document.documentElement.style.setProperty("--accent", "#E8E2D0");
-      document.documentElement.style.setProperty("--accent-foreground", "#3D4135");
-      document.documentElement.style.setProperty("--border", "#3D4135");
-      document.documentElement.style.setProperty("--input", "#3D4135");
-      document.documentElement.style.setProperty("--ring", "#55632E");
-      document.documentElement.style.setProperty("--popover", "#F5F1E8");
-      document.documentElement.style.setProperty("--popover-foreground", "#3D4135");
+      document.documentElement.style.setProperty("--background", "#FAFAF8");
+      document.documentElement.style.setProperty("--foreground", "#0F0F0E");
+      document.documentElement.style.setProperty("--card", "#FFFFFF");
+      document.documentElement.style.setProperty("--card-foreground", "#0F0F0E");
+      document.documentElement.style.setProperty("--primary", "#0F0F0E");
+      document.documentElement.style.setProperty("--primary-foreground", "#FAFAF8");
+      document.documentElement.style.setProperty("--muted", "#F0F0EC");
+      document.documentElement.style.setProperty("--muted-foreground", "#595956");
+      document.documentElement.style.setProperty("--secondary", "#F0F0EC");
+      document.documentElement.style.setProperty("--secondary-foreground", "#0F0F0E");
+      document.documentElement.style.setProperty("--accent", "#F0F0EC");
+      document.documentElement.style.setProperty("--accent-foreground", "#0F0F0E");
+      document.documentElement.style.setProperty("--border", "#D8D8D4");
+      document.documentElement.style.setProperty("--input", "#D8D8D4");
+      document.documentElement.style.setProperty("--ring", "#0F0F0E");
+      document.documentElement.style.setProperty("--popover", "#FFFFFF");
+      document.documentElement.style.setProperty("--popover-foreground", "#0F0F0E");
     }
   };
 
@@ -84,7 +84,7 @@ export function CoffeeToggle({ className = "" }: { className?: string }) {
       onClick={toggle}
       className={`relative inline-flex h-11 w-11 min-w-[44px] min-h-[44px] items-center justify-center rounded-full border border-dotted border-border text-foreground transition-all hover:bg-secondary ${className}`}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      title={isDark ? "Coffee's done" : "Coffee's brewing"}
+      title={isDark ? "Ink settled" : "Fresh ink"}
     >
       {/* Coffee cup SVG */}
       <svg
