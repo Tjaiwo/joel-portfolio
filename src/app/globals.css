@@ -486,6 +486,28 @@ body::before {
   transform-style: preserve-3d;
 }
 
+.route-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 110;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--background);
+  color: var(--foreground);
+  pointer-events: none;
+}
+
+.route-curtain-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: clamp(0.875rem, 1.4vw, 1.125rem);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 @media (max-width: 767px) {
   .drum-section {
     height: calc(100svh + 1500px);
@@ -563,6 +585,10 @@ body::before {
     display: inline;
     transform: none !important;
     transition: none !important;
+  }
+
+  .route-curtain {
+    display: none !important;
   }
 
   *, *::before, *::after {

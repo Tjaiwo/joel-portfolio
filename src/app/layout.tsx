@@ -9,6 +9,7 @@ import { BackToTop } from "@/components/back-to-top";
 import { TopNav } from "@/components/top-nav";
 import { EditorialFooter } from "@/components/editorial-footer";
 import { MotionProvider } from "@/components/motion-provider";
+import { RouteCurtain } from "@/components/route-curtain";
 import { CASE_STUDIES } from "@/data/case-studies";
 import { motionCssVars } from "@/motion/tokens";
 
@@ -90,6 +91,10 @@ export default function RootLayout({
     services: cs.meta.services,
   }));
 
+  const projectTitles: Record<string, string> = Object.fromEntries(
+    CASE_STUDIES.map((cs) => [cs.slug, cs.title])
+  );
+
   return (
     <html
       lang="en"
@@ -105,6 +110,7 @@ export default function RootLayout({
           <SpeedInsights />
           <BackToTop />
           <EditorialFooter />
+          <RouteCurtain projectTitles={projectTitles} />
         </MotionProvider>
             <script
         type="application/ld+json"
