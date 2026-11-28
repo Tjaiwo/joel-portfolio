@@ -457,6 +457,25 @@ body::before {
   justify-content: center;
   align-items: center;
   outline: none;
+  cursor: grab;
+  transform-origin: center center;
+}
+
+.project-wheel[data-dragging="true"] {
+  cursor: grabbing;
+}
+
+@keyframes wheel-settle-pulse {
+  0% {
+    transform: scale(1.016);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.project-wheel[data-settle="true"] {
+  animation: wheel-settle-pulse 400ms var(--ease-editorial) forwards;
 }
 
 .project-wheel:focus-visible {
