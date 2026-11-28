@@ -167,3 +167,41 @@ Because neither Candidate 1 nor Candidate 2 cleared the `≥ 150 ms` `p75` reduc
 - Quantify host CPU drift within the same session (e.g., canonical reference run before and after the A/B block); discard the session if reference drift exceeds `20%`.
 - Alternatively, adopt a fixed-CPU-profile CI runner or WebPageTest with pinned origin/device; unpinned laptop Lighthouse runs are insufficient for A/B TBT gates.
 - Until this methodology is in place, record TBT per-run and per-session with session context, but do not use it as a merge/revert gate.
+
+---
+
+## Tier A visual/craft pass — close-out
+
+Completed across 8 sequentially shipped and verified branches (`ad81c5f` → `e0bfce7`), closing visual and motion gaps against our editorial benchmarks with **0 new npm dependencies** and **`+4,913 B` gz** total initial JS delta on `/` (limit: `≤ +12 KB` gz).
+
+### 8-Item Ship & Bundle Delta Table (`/` Initial JS via `.next/server/app/index.html`)
+
+| Step | Branch (`head` → `main` merge) | `/` Raw JS | `/` Gzip JS | Step Delta | Cumulative vs `9b4ddb6` | Routes / Scope |
+|---|---|---:|---:|---:|---:|---|
+| Baseline | `main` @ `9b4ddb6` (`12` chunks) | `701,519 B` | `220,419 B` | — | `0 B` | Pre-Tier A RSC baseline |
+| Item 1 | `design/curate-nine` (`85437b7` → `ad81c5f`) | `701,669 B` | `220,939 B` | `+520 B` | `+520 B` | `/`, `/archive`, `CASE_STUDIES` curation, 16-item palette |
+| Item 2 | `design/case-study-header` (`04d8570` → `ce4b4fd`) | `700,391 B` | `220,411 B` | `−528 B` | `−8 B` | `/projects/[slug]` 60/40 split header; deleted `hero-parallax-bg.tsx` |
+| Item 3 | `design/next-project-rail` (`4be659e` → `da0713d`) | `700,391 B` | `220,396 B` | `−15 B` | `−23 B` | `/projects/[slug]` inverted next-project preview rail / `/archive` exit |
+| Item 4 | `design/motion-tokens` (`928ae03` → `4d9c8d4`) | `704,365 B` | `221,669 B` | `+1,273 B` | `+1,250 B` | `src/motion/tokens.ts`, CSS `getClientRects()` `RevealText`, `layout.tsx`, `/`, `/about`, `/projects/[slug]` |
+| Item 5 | `design/stage-grid-index` (`6a725f3` → `73079a2`) | `706,452 B` | `222,412 B` | `+743 B` | `+1,993 B` | `/` WAI-ARIA `STAGE` / `GRID` / `INDEX` switcher (`ja:project-view`) |
+| Item 6 | `design/hover-preview` (`adf1b7c` → `0e32047`) | `709,298 B` | `223,266 B` | `+854 B` | `+2,847 B` | `/` STAGE-only clamped `rAF` lerp hover preview (`ProjectHoverPreview`) |
+| Item 7 | `design/drumroll` (`85e8851` → `ee75a86`) | `712,644 B` | `224,384 B` | `+1,118 B` | `+3,965 B` | `/` scroll-coupled 3D "How I work." drum (`r = 240/175`, `STEP_ANGLE = 52`, `inert` inactive faces) |
+| Item 8 | `design/route-transition` (`d5f305a` → `e0bfce7`) | `714,629 B` | `225,332 B` | `+948 B` | **`+4,913 B`** | Global `[JA] / [DESTINATION]` Framer Motion curtain (`layout.tsx`), cold load `absent` |
+
+### New LCP Element Baseline (`/` Mobile)
+- **Previous baseline (`9cb7adc` / `0b8f141`):** `img.lp-card-image` (`~1.52–1.88 s` observed, `~1.9–2.7 s` simulated).
+- **Post-Tier-A baseline (`ee75a86` / `e0bfce7`):** **`body > main > section#home > h1`** (`WEB DEVELOPMENT & DESIGN FOR HUMANS WHO SHIP*`).
+- **Why it changed:** Item 7 (`design/drumroll`) inserted the pinned `<HowIWorkDrum />` methodology band between `<EditorialHero />` and Selected Work, pushing Card 0 below the initial fold. Rendering plain hero display typography (`h1`) instead of a network-bound WebP screenshot as LCP eliminated the image transfer dependency; in 1× mobile Lighthouse runs on live `https://www.joelakinlosotu.xyz/`, observed trace LCP improved from **`2,032 ms`** (Item 7) to **`1,776 ms`** (Item 8) with `CLS` unchanged at `0.000787`. **Future performance work on `/` must baseline LCP against `section#home > h1`, not `img.lp-card-image`.**
+
+### Final Route Structure, Palette & Preserved Guarantees (`main` @ `e0bfce7`)
+- **Routes:**
+  - `/` (RSC + focused islands): Editorial hero, scroll-coupled 3D `<HowIWorkDrum />`, 9 curated featured projects across `STAGE` / `GRID` (3×3 `≤ 280×180`) / `INDEX` (9 rows, 0 images), `STAGE`-only floating hover preview, testimonials, CTA.
+  - `/archive` (RSC): Minimal 11-row zero-image project index covering all 9 featured + 2 archived case studies (`alukayode`, `diamond-source`).
+  - `/projects/[slug]` (RSC): Asymmetric 60/40 split header + pinned `.cs-hero-frame`, unified `CaseStudyIntro`, narrative/stat/quote blocks, and inverted `NextProject` preview rail (featured slugs wrap modularly; archived slugs route to `Back to archive →`).
+  - `/about` (RSC) & `/contact`: Preserved RSC/inline-validation architecture, enhanced with `RevealText` and global `[JA]` route transitions.
+- **Command Palette (`Cmd/Ctrl+K`):** **`16` items** (`4` Pages including `/archive` + `9` Featured Projects + `3` Actions), `Copy email` toast + `Toggle theme` sync intact.
+- **Consolidated Smoke & Accessibility (`rsc-safety-net.mjs` on live `https://www.joelakinlosotu.xyz`):** Passed `100%` across landmarks (`1/1/1`), Scroll reveals, View Switcher persistence & keyboard wrap, Hover preview (desktop STAGE vs touch/GRID/reduced-motion absence), Drum fractional math/sticky/mobile/reduced-motion parity, Route curtain cold-load/Slow 3G/skip/reduced-motion checks, and **`axe-core` `0` violations** across all `16` sweeps (`6` routes × `dark`/`light` + drum `p = 0` desktop/mobile × `dark`/`light`).
+
+### Branch Hygiene Record
+- **Deleted obsolete unmerged layout candidates (local + remote):** `perf/layout-back-to-top` (`799e8b9`) and `perf/layout-mobile-drawer` (`125bca6`). Both were left unmerged from an invalid pre-correction TBT gate and can be re-derived cleanly from the `RootLayout` Audit Table above if performance work resumes under the interleaved methodology.
+- **Preserved history branches:** `feat/telemetry-rail-cmdk`, `perf/prod-tbt-diagnosis`, `perf/rsc-case-studies`, `perf/rsc-home`, `perf/rsc-about`, `design/curate-nine`, `design/case-study-header`, `design/next-project-rail`, `design/motion-tokens`, `design/stage-grid-index`, `design/hover-preview`, `design/drumroll`, `design/route-transition`.
