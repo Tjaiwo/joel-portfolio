@@ -5,11 +5,11 @@ import {
   useEffect,
   useRef,
   useState,
+  type CSSProperties,
   type KeyboardEvent,
   type PointerEvent as ReactPointerEvent,
 } from "react";
 import { useRouter } from "next/navigation";
-import { easings } from "@/motion/tokens";
 
 export type WheelProject = {
   slug: string;
@@ -21,8 +21,8 @@ export type WheelProject = {
   cardHeight: number;
 };
 
-const RADIUS = 280;
-const ENTRY_START_ANGLE = -40;
+const RADIUS = 340;
+const ENTRY_START_ANGLE = -180;
 const ENTRY_DURATION_MS = 600;
 const LERP_DECAY_RATE = 13.8; // Exponential decay so 40deg reaches ~37.5deg at 200ms and <0.5deg by ~317ms
 const SETTLE_PULSE_THRESHOLD_DEG = 0.5;
@@ -31,29 +31,17 @@ const SETTLE_PULSE_MS = 420;
 const CLICK_NAV_DELAY_MS = 300;
 const WHEEL_THROTTLE_MS = 100;
 const CENTER_DRAG_RADIUS_PX = 36;
+const HINT_STORAGE_KEY = "ja:wheel-hint-dismissed";
+const BLANK_IMG =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 function clamp01(v: number): number {
   return Math.max(0, Math.min(1, v));
 }
 
-function sampleBezierComponent(t: number, p1: number, p2: number): number {
-  const u = 1 - t;
-  return 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t;
-}
-
-function easeEditorial(x: number): number {
-  const clamped = clamp01(x);
-  if (clamped === 0 || clamped === 1) return clamped;
-  const [x1, y1, x2, y2] = easings.editorial;
-  let lo = 0;
-  let hi = 1;
-  let s = clamped;
-  for (let i = 0; i < 8; i++) {
-    s = (lo + hi) * 0.5;
-    if (sampleBezierComponent(s, x1, x2) < clamped) lo = s;
-    else hi = s;
-  }
-  return sampleBezierComponent(s, y1, y2);
+function circularSlotDistance(a: number, b: number, total: number): number {
+  const d = Math.abs(a - b);
+  return Math.min(d, total - d);
 }
 
 /**
@@ -70,11 +58,27 @@ export function ProjectWheel({ projects }: { projects: WheelProject[] }) {
   const [ariaActiveIndex, setAriaActiveIndex] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [settlePulse, setSettlePulse] = useState(false);
+  const [hintDismissed] = useState<boolean>(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      return window.sessionStorage.getItem(HINT_STORAGE_KEY) === "1";
+    } catch {
+      return false;
+    }
+  });
+  const [hasDragged, setHasDragged] = useState(false);
+  const [loadedIndices, setLoadedIndices] = useState<Set<number>>(() => {
+    const init = new Set<number>();
+    for (let i = 0; i < count; i++) {
+      if (circularSlotDistance(i, 0, count) <= 2) init.add(i);
+    }
+    return init;
+  });
 
   const currentAngleRef = useRef(ENTRY_START_ANGLE);
   const targetAngleRef = useRef(0);
   const isEntryRef = useRef(true);
-  const entryStartRef = useRef<number | null>(null);
+  const entryElapsedRef = useRef(0);
   const isDraggingRef = useRef(false);
   const settleFiredRef = useRef(true);
   const settleTimerRef = useRef<number | null>(null);
@@ -114,7 +118,7 @@ export function ProjectWheel({ projects }: { projects: WheelProject[] }) {
 
   const beginUserRotation = useCallback(() => {
     isEntryRef.current = false;
-    entryStartRef.current = null;
+    entryElapsedRef.current = 0;
     settleFiredRef.current = false;
     if (settleTimerRef.current !== null) {
       window.clearTimeout(settleTimerRef.current);
@@ -137,10 +141,23 @@ export function ProjectWheel({ projects }: { projects: WheelProject[] }) {
   );
 
   useEffect(() => {
+    setLoadedIndices((prev) => {
+      let next: Set<number> | null = null;
+      for (let i = 0; i < count; i++) {
+        if (circularSlotDistance(i, ariaActiveIndex, count) <= 2 && !prev.has(i)) {
+          if (!next) next = new Set(prev);
+          next.add(i);
+        }
+      }
+      return next ?? prev;
+    });
+  }, [ariaActiveIndex, count]);
+
+  useEffect(() => {
     currentAngleRef.current = ENTRY_START_ANGLE;
     targetAngleRef.current = 0;
     isEntryRef.current = true;
-    entryStartRef.current = null;
+    entryElapsedRef.current = 0;
     settleFiredRef.current = true;
 
     let rafId = 0;
@@ -155,12 +172,9 @@ export function ProjectWheel({ projects }: { projects: WheelProject[] }) {
       if (isDraggingRef.current) {
         next = targetAngleRef.current;
       } else if (isEntryRef.current) {
-        if (entryStartRef.current === null) {
-          entryStartRef.current = now;
-        }
-        const elapsed = now - entryStartRef.current;
-        const progress = clamp01(elapsed / ENTRY_DURATION_MS);
-        const eased = easeEditorial(progress);
+        entryElapsedRef.current += dt * 1000;
+        const progress = clamp01(entryElapsedRef.current / ENTRY_DURATION_MS);
+        const eased = 1 - Math.pow(1 - progress, 2.5);
         next = ENTRY_START_ANGLE + (0 - ENTRY_START_ANGLE) * eased;
         if (progress >= 1) {
           next = 0;
@@ -241,7 +255,7 @@ export function ProjectWheel({ projects }: { projects: WheelProject[] }) {
     }
 
     isEntryRef.current = false;
-    entryStartRef.current = null;
+    entryElapsedRef.current = 0;
     settleFiredRef.current = true;
     if (settleTimerRef.current !== null) {
       window.clearTimeout(settleTimerRef.current);
@@ -270,6 +284,14 @@ export function ProjectWheel({ projects }: { projects: WheelProject[] }) {
 
     isDraggingRef.current = true;
     setIsDragging(true);
+    if (!hasDragged) {
+      setHasDragged(true);
+      try {
+        window.sessionStorage.setItem(HINT_STORAGE_KEY, "1");
+      } catch {
+        // Ignore storage errors in restricted contexts
+      }
+    }
   };
 
   const handlePointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -429,10 +451,40 @@ export function ProjectWheel({ projects }: { projects: WheelProject[] }) {
         onPointerCancel={finishDrag}
       >
         <div role="presentation" className="project-wheel-stage">
+          <div className="project-wheel-track" aria-hidden="true">
+            <div className="project-wheel-ticks" aria-hidden="true">
+              {projects.map((project, i) => (
+                <span
+                  key={project.slug}
+                  className={`project-wheel-tick${i === 0 ? " is-top" : ""}`}
+                  style={{ transform: `rotate(${i * angleStep}deg) translateY(-${RADIUS}px)` }}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="project-wheel-center" aria-hidden="true">
+            <span className="project-wheel-index">
+              {String(ariaActiveIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
+            </span>
+            <span className="project-wheel-current">
+              {projects[ariaActiveIndex]?.title ?? ""}
+            </span>
+          </div>
+
           {projects.map((project, i) => {
             const isVisualActive = i === visualActiveIndex;
             const isAriaSelected = i === ariaActiveIndex;
             const itemAngle = i * angleStep - currentAngle;
+            const signedAngle = (((itemAngle % 360) + 540) % 360) - 180;
+            const absAngle = Math.abs(signedAngle);
+            const scale = Math.max(0.42, 1 - (absAngle / 40) * 0.28);
+            const opacity = Math.max(0.12, 1 - (absAngle / 40) * 0.32);
+            const sign = signedAngle > 0 ? 1 : signedAngle < 0 ? -1 : 0;
+            const rotateY = Math.min(60, absAngle * 0.6) * sign;
+            const slotDist = circularSlotDistance(i, ariaActiveIndex, count);
+            const isPriority = slotDist <= 1;
+            const shouldLoad = loadedIndices.has(i);
 
             return (
               <div
@@ -441,11 +493,18 @@ export function ProjectWheel({ projects }: { projects: WheelProject[] }) {
                 role="option"
                 aria-selected={isAriaSelected}
                 aria-label={`${project.title} — ${project.industry}`}
+                data-angle={signedAngle.toFixed(2)}
+                data-scale={scale.toFixed(3)}
+                data-opacity={opacity.toFixed(3)}
+                data-rotate-y={rotateY.toFixed(2)}
                 className={`project-wheel-item${isVisualActive ? " is-active" : ""}`}
-                style={{
-                  zIndex: isVisualActive ? 20 : 10,
-                  transform: `rotate(${itemAngle}deg)`,
-                }}
+                style={
+                  {
+                    "--angle-abs": absAngle.toFixed(2),
+                    zIndex: 100 - Math.round(absAngle),
+                    transform: `rotate(${itemAngle}deg)`,
+                  } as CSSProperties
+                }
                 onClick={() => handleItemClick(i, project.slug)}
               >
                 <div
@@ -457,32 +516,35 @@ export function ProjectWheel({ projects }: { projects: WheelProject[] }) {
                     style={{ transform: `rotate(${-itemAngle}deg)` }}
                   >
                     <div
-                      className={`project-wheel-content${isVisualActive ? " is-active" : " is-inactive"}`}
+                      className="project-wheel-content"
+                      style={{
+                        opacity,
+                        transform: `translate(-50%, -50%) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(4)})`,
+                      }}
                     >
-                      {isVisualActive ? (
-                        <>
-                          <div className="project-wheel-thumb-wrap">
-                            <img
-                              src={project.cardImage}
-                              alt=""
-                              width={project.cardWidth}
-                              height={project.cardHeight}
-                              loading="eager"
-                              decoding="async"
-                              draggable={false}
-                              className="project-wheel-thumb"
-                            />
-                          </div>
-                          <div className="project-wheel-meta">
-                            <span className="project-wheel-title">{project.title}</span>
-                            <span className="project-wheel-label">
-                              {project.industry} · {project.year}
-                            </span>
-                          </div>
-                        </>
-                      ) : (
-                        <span className="project-wheel-chip-title">{project.title}</span>
-                      )}
+                      <div className="project-wheel-card">
+                        <div className="project-wheel-thumb">
+                          <img
+                            src={shouldLoad ? project.cardImage : BLANK_IMG}
+                            alt=""
+                            width={project.cardWidth}
+                            height={project.cardHeight}
+                            loading={isPriority ? "eager" : "lazy"}
+                            fetchPriority={isPriority ? "high" : "auto"}
+                            decoding="async"
+                            draggable={false}
+                          />
+                        </div>
+                        <div
+                          className="project-wheel-info"
+                          data-info-hidden={absAngle >= 60 ? "true" : undefined}
+                        >
+                          <span className="project-wheel-title">{project.title}</span>
+                          <span className="project-wheel-meta">
+                            {project.industry} · {project.year}
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -491,6 +553,16 @@ export function ProjectWheel({ projects }: { projects: WheelProject[] }) {
           })}
         </div>
       </div>
+
+      {!hintDismissed && (
+        <p
+          className="project-wheel-hint"
+          aria-hidden="true"
+          data-hidden={hasDragged ? "true" : undefined}
+        >
+          drag to spin · arrows to step · ↵ to open
+        </p>
+      )}
 
       {/* Sibling hidden anchor lets RouteCurtain intercept programmatic wheel navigation */}
       <a

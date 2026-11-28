@@ -445,10 +445,10 @@ body::before {
 .project-wheel {
   position: relative;
   width: 100%;
-  max-width: 800px;
-  min-height: 760px;
-  padding-top: 44px;
-  padding-bottom: 12px;
+  max-width: 900px;
+  min-height: 820px;
+  padding-top: 16px;
+  padding-bottom: 0;
   margin: 0 auto;
   overflow: visible;
   touch-action: none;
@@ -459,6 +459,8 @@ body::before {
   outline: none;
   cursor: grab;
   transform-origin: center center;
+  perspective: 1400px;
+  perspective-origin: 50% 50%;
 }
 
 .project-wheel[data-dragging="true"] {
@@ -467,7 +469,10 @@ body::before {
 
 @keyframes wheel-settle-pulse {
   0% {
-    transform: scale(1.016);
+    transform: scale(1.035);
+  }
+  15% {
+    transform: scale(1.035);
   }
   100% {
     transform: scale(1);
@@ -487,18 +492,95 @@ body::before {
 .project-wheel-stage {
   position: relative;
   width: 100%;
-  height: 700px;
+  height: 796px;
   overflow: visible;
+  transform-style: preserve-3d;
+}
+
+.project-wheel-track {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: 680px;
+  height: 680px;
+  transform: translate(-50%, -50%);
+  border: 1px dashed var(--border);
+  border-radius: 50%;
+  opacity: 0.5;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.project-wheel-ticks {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.project-wheel-tick {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2px;
+  height: 2px;
+  margin-left: -1px;
+  margin-top: -1px;
+  border-radius: 50%;
+  background-color: var(--border);
+}
+
+.project-wheel-tick.is-top {
+  width: 3px;
+  height: 3px;
+  margin-left: -1.5px;
+  margin-top: -1.5px;
+  background-color: var(--foreground);
+}
+
+.project-wheel-center {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.project-wheel-index {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.2;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.project-wheel-current {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 14px;
+  line-height: 1.3;
+  max-width: 180px;
+  color: var(--foreground);
 }
 
 .project-wheel-item {
   position: absolute;
-  top: 50%;
+  top: 54%;
   left: 50%;
   width: 0;
   height: 0;
   transform-origin: 0 0;
-  will-change: transform;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
   cursor: pointer;
 }
 
@@ -508,6 +590,7 @@ body::before {
   left: 0;
   width: 0;
   height: 0;
+  transform-style: preserve-3d;
 }
 
 .project-wheel-counter {
@@ -517,40 +600,41 @@ body::before {
   width: 0;
   height: 0;
   transform-origin: 0 0;
-  will-change: transform;
+  transform-style: preserve-3d;
 }
 
 .project-wheel-content {
   position: absolute;
   top: 0;
   left: 0;
-  transform: translate(-50%, -50%);
-  transition: width 0.4s var(--ease-editorial),
-    opacity 0.4s var(--ease-editorial),
-    transform 0.25s var(--ease-editorial),
-    border-color 0.25s var(--ease-editorial),
-    background-color 0.25s var(--ease-editorial);
+  transform-style: preserve-3d;
+  backface-visibility: visible;
   user-select: none;
 }
 
-.project-wheel-content.is-active {
-  width: 232px;
-  opacity: 1;
-  transform: translate(-50%, -50%) scale(1);
-  border: 1px dashed var(--primary);
+.project-wheel-card {
+  width: 240px;
+  border: 1px solid var(--border);
   border-radius: 4px;
   background-color: var(--card);
   overflow: hidden;
+  box-shadow: none;
+  transition: border-color 0.25s var(--ease-editorial);
 }
 
-.project-wheel-thumb-wrap {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-bottom: 1px dashed var(--border);
+.project-wheel-item.is-active .project-wheel-card {
+  border-color: var(--primary);
 }
 
 .project-wheel-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  background-color: var(--muted);
+}
+
+.project-wheel-thumb img {
   display: block;
   width: 100%;
   height: 100%;
@@ -558,12 +642,18 @@ body::before {
   object-position: top;
 }
 
-.project-wheel-meta {
+.project-wheel-info {
   padding: 10px 12px;
   display: flex;
   flex-direction: column;
   gap: 2px;
   text-align: left;
+  transition: opacity 0.2s var(--ease-editorial);
+}
+
+.project-wheel-info[data-info-hidden="true"] {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .project-wheel-title {
@@ -574,49 +664,40 @@ body::before {
   color: var(--foreground);
 }
 
-.project-wheel-label {
+.project-wheel-meta {
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.3;
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  color: var(--foreground);
+}
+
+.project-wheel-item.is-active .project-wheel-meta {
   color: var(--muted-foreground);
 }
 
-.project-wheel-content.is-inactive {
-  width: 132px;
-  padding: 8px 10px;
-  border: 1px dashed var(--border);
-  border-radius: 4px;
-  background-color: color-mix(in srgb, var(--card) 55%, transparent);
-  text-align: center;
-  transform: translate(-50%, -50%) scale(0.85);
-  opacity: 0.78;
-}
-
-.dark .project-wheel-content.is-inactive {
-  opacity: 0.65;
-}
-
-.project-wheel-chip-title {
-  font-family: var(--font-sans);
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.25;
+.project-wheel-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
   color: var(--foreground);
-  display: block;
+  opacity: 0.6;
+  text-align: center;
+  margin-top: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: opacity 0.4s var(--ease-editorial);
 }
 
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project-wheel-item:not(.is-active):hover .project-wheel-content.is-inactive {
-    transform: translate(-50%, -50%) scale(0.92);
-    opacity: 0.92;
-    border-color: var(--primary);
-  }
+.project-wheel-hint[data-hidden="true"] {
+  opacity: 0;
+  pointer-events: none;
 }
 
 @media (max-width: 767px) {
-  .project-wheel {
+  .project-wheel,
+  .project-wheel-hint {
     display: none !important;
   }
 }
@@ -750,7 +831,8 @@ body::before {
     pointer-events: none !important;
     transition: none !important;
   }
-  .project-wheel {
+  .project-wheel,
+  .project-wheel-hint {
     display: none !important;
   }
   .project-view-panel {
