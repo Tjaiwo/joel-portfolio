@@ -355,3 +355,33 @@ Coordinated refinement on `design/drum-spacing-index-hover` (`ee0c584`) merged `
   - `verify-b2b.mjs`: PASS (`axe` `0` dark + light with INDEX panel visible, touch `0`, reduced-motion `0` opacity, overlap checks clear).
   - `verify-wheel-v3.mjs` (`20/20` `axe` `0`), `verify-b1.mjs` (`p95: 16.7 ms`, `wheelPanelOpacity: "0"`, `axe` `0`), and `rsc-safety-net.mjs` (`16` `axe` sweeps `0`) all PASS live.
   - **Screenshots (`C:\Users\Lenovo\.gemini\antigravity\brain\44d40d08-9a97-4d2b-9fce-2ae1fc596168\`):** `b2b-before-drum-p1*.png`, `b2b-after-drum-p1*.png`, `b2b-index-hover-{dark,light}.png`, `b2b-index-rapid-crossfade.png`.
+
+
+---
+
+## Tier B3 — SEO + agentic optimization
+
+Comprehensive traditional SEO and LLM/agent optimization on `seo-and-agentic` (`0f652c7`) merged `--no-ff` into `main` at **`f9f0147`** (Vercel preview `DEP 8145309473` at `https://joel-portfolio-rm9bps6sy-tjaiwos-projects.vercel.app`, Vercel production `DEP 8145325232` at `https://joel-portfolio-n0yxeaoac-tjaiwos-projects.vercel.app`; `seo-and-agentic` preserved).
+
+- **Structured Data (`JSON-LD` via [json-ld.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/json-ld.tsx) & [seo.ts](file:///C:/Users/Lenovo/Desktop/portfolio/src/lib/seo.ts)):**
+  - Root (`layout.tsx`): `Person` (`@id: https://www.joelakinlosotu.xyz/#person`, `worksFor: Joel Akinlosotu Studio`, `addressCountry: NG`, `image: /joel-photo.jpg`, `sameAs` HTTPS social links) + `WebSite` (`@id: https://www.joelakinlosotu.xyz/#website`, `inLanguage: en`, linked `@id` author/publisher, fake `SearchAction` removed).
+  - `/`: `ItemList` of all 9 featured `CreativeWork` case studies.
+  - `/about`: `ProfilePage` + 2-level `BreadcrumbList` (`Home -> About`).
+  - `/archive`: `CollectionPage` (`ItemList` of all 11 projects) + 2-level `BreadcrumbList` (`Home -> Archive`).
+  - `/contact` ([contact/layout.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/contact/layout.tsx)): SSR `ContactPage` + 2-level `BreadcrumbList` (`Home -> Contact`), removing the inline client `<script>` from `contact/page.tsx`.
+  - `/projects/[slug]`: `CreativeWork` (ISO `YYYY-MM-DD` `datePublished`, `@id` `creator`/`author`/`isPartOf`, `<article>` semantic wrapper inside `<main>`) + 3-level `BreadcrumbList` (`Home -> Projects -> {Title}`).
+- **Per-Route Metadata & Static OG Assets:**
+  - Unique `50–60` char `<title>`, `150–160` char `<meta name="description">`, explicit `canonical`, `<meta name="author">`, Open Graph, and `twitter:card="summary_large_image"` verified across all 15 routes (`/` = `T:51 D:156`, `/about` = `T:54 D:156`, `/archive` = `T:53 D:157`, `/contact` = `T:53 D:154`, all 11 case studies `T:50–60 D:150–159`).
+  - Generated 4 `1200×630` PNG OG images at `public/og/{home,about,archive,contact}.png` (`40,329` / `39,439` / `40,586` / `38,673` B); case studies use `cardImage`.
+- **Agentic Discovery & Sitemap ([llms.txt](file:///C:/Users/Lenovo/Desktop/portfolio/public/llms.txt), [robots.ts](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/robots.ts), [sitemap.ts](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/sitemap.ts)):**
+  - `public/llms.txt` rewritten to `llmstxt.org` Markdown spec (`# Joel Akinlosotu`, `>` blockquote, canonical `https://www.joelakinlosotu.xyz` links for all pages and 11 case studies). Live header check: HTTP `200`, `text/plain; charset=utf-8`, `Content-Length: 3276`.
+  - `robots.ts`: allows `*` (disallow `/api/`, `/admin/`, `/_next/`), `Claude-Web`, plus all 9 required AI crawlers (`GPTBot`, `ChatGPT-User`, `ClaudeBot`, `anthropic-ai`, `PerplexityBot`, `Google-Extended`, `CCBot`, `Bytespider`, `Applebot-Extended`).
+  - `sitemap.ts`: git commit timestamp (`lastmod`) with `new Date()` fallback + project `YYYY-MM-DD` dates across all 15 routes (`/` `weekly 1.0`, `/archive` & `/contact` `monthly 0.9`, 11 case studies `monthly 0.8`, `/about` `yearly 0.5`).
+- **Bundle & HTML Byte Impact vs `effc090` (`231,069 B` gz):**
+  - Client JS bundle (`/`): **`231,069 B` gz** (`733,029 B` raw across `13` chunks) = **`0 B` delta**.
+  - SSR HTML deltas (`.next/server/app/*.html`): `index.html +3,971 B`, `about.html +2,566 B`, `archive.html +4,996 B`, `contact.html +1,901 B`, `projects/elin-group.html +2,174 B`, `projects/alukayode.html +2,406 B` (all `< 5 KB`).
+- **Live Verification (`https://www.joelakinlosotu.xyz/`):**
+  - `verify-seo.mjs`: PASS across `/llms.txt`, `/robots.txt`, `/sitemap.xml` (15 URLs), `/og/*.png`, all 15 route metadata/JSON-LD checks, `<main><article>`, and `axe-core` **`0`** violations + `0` console/page errors across 6 core routes × 2 themes (`12 / 12`).
+  - Lighthouse SEO CLI (`--only-categories=seo`): `/` = **`100`**, `/about` = **`100`**, `/projects/elin-group` = **`100`** (`failedAudits: []`). (`/about` resolved from baseline `92` -> `100` via explicit canonical + metadata.)
+  - `validator.schema.org/validate` POST checks: HTTP `200`, **`0 errors, 0 warnings`** on `/`, `/about`, `/archive`, `/contact`, `/projects/elin-group`.
+  - Regressions on live prod: `verify-b2b.mjs`, `verify-wheel-v3.mjs`, `verify-b1.mjs`, and `rsc-safety-net.mjs` all PASS (`verify-b1` passed on standalone rerun after initial fixed-delay `0.99` progress flake).
