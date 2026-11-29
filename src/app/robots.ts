@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/api/", "/admin/", "/_next/"],
+        disallow: ["/api/", "/admin/", "/_next/static/"],
       },
       // Explicitly allow AI crawlers
       {
@@ -23,10 +23,6 @@ export default function robots(): MetadataRoute.Robots {
       },
       {
         userAgent: "anthropic-ai",
-        allow: "/",
-      },
-      {
-        userAgent: "Claude-Web",
         allow: "/",
       },
       {
