@@ -15,6 +15,7 @@ const INDUSTRIES = [
   "Construction",
   "Luxury Goods",
   "Corporate",
+  "Law",
 ];
 
 export function IndustriesMarquee() {
