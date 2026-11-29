@@ -12,6 +12,15 @@ import { MotionProvider } from "@/components/motion-provider";
 import { RouteCurtain } from "@/components/route-curtain";
 import { CASE_STUDIES } from "@/data/case-studies";
 import { motionCssVars } from "@/motion/tokens";
+import { JsonLd } from "@/components/json-ld";
+import {
+  AUTHOR_NAME,
+  PERSON_ID,
+  SAME_AS,
+  SITE_URL,
+  STUDIO_NAME,
+  WEBSITE_ID,
+} from "@/lib/seo";
 
 const interTight = Inter_Tight({
   variable: "--font-sans",
@@ -34,37 +43,52 @@ const fraunces = Fraunces({
   display: "swap",
 });
 
+const rootTitle = "Joel Akinlosotu — Web Developer & Designer in Lagos";
+const rootDescription =
+  "Lagos-based web developer and designer building fast Next.js, WordPress, and headless CMS sites with motion and design systems. Explore 9 live case studies.";
+
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.joelakinlosotu.xyz"),
+  metadataBase: new URL(SITE_URL),
   icons: {
     icon: "/icon.svg",
     apple: "/apple-icon.svg",
   },
-  title: "Joel Akinlosotu — Web Developer",
-  description:
-    "WordPress and Next.js developer based in Lagos. Nine live projects across aviation, industrial, media, e-commerce, and architecture.",
+  title: rootTitle,
+  description: rootDescription,
   keywords: [
     "Joel Akinlosotu",
     "WordPress Developer",
+    "Next.js Developer",
     "Web Developer",
     "Lagos",
     "Nigeria",
     "Freelance",
     "Web Development",
     "Elementor",
+    "WooCommerce",
     "SEO",
   ],
-  authors: [{ name: "Joel Akinlosotu" }],
+  authors: [{ name: AUTHOR_NAME, url: SITE_URL }],
   openGraph: {
-    title: "Joel Akinlosotu — Web Developer",
-    description:
-      "WordPress and Next.js developer based in Lagos. Nine live projects shipped.",
-    images: [{ url: "https://www.joelakinlosotu.xyz/screenshots/elingroup.webp", width: 1200, height: 630, alt: "Joel Akinlosotu - Web Developer" }],
+    title: rootTitle,
+    description: rootDescription,
+    url: SITE_URL,
+    siteName: STUDIO_NAME,
+    images: [
+      {
+        url: `${SITE_URL}/og/home.png`,
+        width: 1200,
+        height: 630,
+        alt: rootTitle,
+      },
+    ],
     type: "website",
   },
-
-  alternates: {
-    canonical: "https://www.joelakinlosotu.xyz",
+  twitter: {
+    card: "summary_large_image",
+    title: rootTitle,
+    description: rootDescription,
+    images: [`${SITE_URL}/og/home.png`],
   },
   robots: {
     index: true,
@@ -112,44 +136,53 @@ export default function RootLayout({
           <EditorialFooter />
           <RouteCurtain projectTitles={projectTitles} />
         </MotionProvider>
-            <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Person",
-            name: "Joel Akinlosotu",
-            jobTitle: "Web Developer",
-            description: "WordPress and Next.js developer with 10 years of shipping. 50+ projects across aviation, industrial, media, e-commerce, and architecture.",
-            url: "https://www.joelakinlosotu.xyz",
-            email: "joelakinlosotu@gmail.com",
-            knowsAbout: ["WordPress", "Next.js", "WooCommerce", "Elementor", "SEO", "Web Performance", "Custom Post Types", "Schema Markup", "PHP", "TypeScript", "Tailwind CSS"],
-            sameAs: [
-              "https://linkedin.com/in/joelakinlosotu",
-              "https://github.com/Tjaiwo",
-              "https://instagram.com/joelakinlosotu"
-            ],
-            worksFor: { "@type": "Organization", name: "Freelance" },
-            address: { "@type": "PostalAddress", addressLocality: "Lagos", addressCountry: "Nigeria" }
-          })
+      <JsonLd
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "@id": PERSON_ID,
+          name: AUTHOR_NAME,
+          jobTitle: "Web Developer & Designer",
+          description: rootDescription,
+          url: SITE_URL,
+          image: `${SITE_URL}/joel-photo.jpg`,
+          email: "joelakinlosotu@gmail.com",
+          knowsAbout: [
+            "WordPress",
+            "Next.js",
+            "WooCommerce",
+            "Elementor",
+            "SEO",
+            "Web Performance",
+            "Custom Post Types",
+            "Schema Markup",
+            "PHP",
+            "TypeScript",
+            "Tailwind CSS",
+          ],
+          sameAs: SAME_AS,
+          worksFor: {
+            "@type": "Organization",
+            name: STUDIO_NAME,
+            url: SITE_URL,
+          },
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Lagos",
+            addressCountry: "NG",
+          },
         }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebSite",
-            name: "Joel Akinlosotu",
-            url: "https://www.joelakinlosotu.xyz",
-            description: "WordPress and Next.js developer with 10 years of shipping. 50+ projects across aviation, industrial, media, e-commerce, and architecture.",
-            author: { "@type": "Person", name: "Joel Akinlosotu" },
-            potentialAction: {
-              "@type": "SearchAction",
-              target: "https://www.joelakinlosotu.xyz?q={search_term_string}",
-              "query-input": "required name=search_term_string"
-            }
-          })
+      <JsonLd
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": WEBSITE_ID,
+          name: STUDIO_NAME,
+          url: SITE_URL,
+          inLanguage: "en",
+          author: { "@id": PERSON_ID },
+          publisher: { "@id": PERSON_ID },
         }}
       />
 

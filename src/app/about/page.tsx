@@ -1,7 +1,66 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { RevealText } from "@/components/reveal-text";
 import { IndustriesMarquee } from "@/components/industries-marquee";
+import { JsonLd } from "@/components/json-ld";
+import {
+  AUTHOR_NAME,
+  PERSON_ID,
+  SITE_URL,
+  buildBreadcrumb,
+} from "@/lib/seo";
+
+const aboutTitle = "About Joel Akinlosotu — Web Developer & Digital Studio";
+const aboutDescription =
+  "Meet Joel Akinlosotu, a Lagos-based web developer and designer with 10 years of experience and 50+ shipped WordPress and Next.js sites. Read bio and skills.";
+
+export const metadata: Metadata = {
+  title: aboutTitle,
+  description: aboutDescription,
+  authors: [{ name: AUTHOR_NAME, url: SITE_URL }],
+  alternates: {
+    canonical: `${SITE_URL}/about`,
+  },
+  openGraph: {
+    title: aboutTitle,
+    description: aboutDescription,
+    url: `${SITE_URL}/about`,
+    type: "profile",
+    images: [
+      {
+        url: `${SITE_URL}/og/about.png`,
+        width: 1200,
+        height: 630,
+        alt: "About Joel Akinlosotu — Web Developer & Digital Studio",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: aboutTitle,
+    description: aboutDescription,
+    images: [`${SITE_URL}/og/about.png`],
+  },
+};
+
+const profilePageSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": `${SITE_URL}/about#profilepage`,
+  url: `${SITE_URL}/about`,
+  name: aboutTitle,
+  description: aboutDescription,
+  inLanguage: "en",
+  mainEntity: {
+    "@id": PERSON_ID,
+  },
+};
+
+const aboutBreadcrumbSchema = buildBreadcrumb([
+  { name: "Home", path: "/" },
+  { name: "About", path: "/about" },
+]);
 
 const EXPERIENCE = [
   {
@@ -50,6 +109,8 @@ const SKILLS = {
 export default function AboutPage() {
   return (
     <main style={{ paddingTop: "6rem", paddingBottom: "4rem" }}>
+      <JsonLd schema={profilePageSchema} />
+      <JsonLd schema={aboutBreadcrumbSchema} />
       {/* Hero */}
       <section className="lp-content mb-20 max-w-[1200px]">
         <h1 className="lp-heading" style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", lineHeight: "1.2", letterSpacing: "0", marginTop: "2rem" }}>
