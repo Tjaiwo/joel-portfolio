@@ -82,9 +82,9 @@ function ProjectCard({ project, index }: { project: CaseStudy; index: number }) 
 
 function ProjectDenseIndex({ projects }: { projects: CaseStudy[] }) {
   return (
-    <div>
+    <div className="index-table-wrap">
       <div
-        className="hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)_72px_minmax(0,2fr)_32px] gap-4 pb-3 border-b border-dashed border-[var(--primary)] text-[11px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]"
+        className="hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_56px_minmax(0,1.8fr)_24px] gap-4 pb-3 border-b border-dashed border-[var(--primary)] text-[11px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]"
         aria-hidden="true"
       >
         <span>Project</span>
@@ -94,12 +94,14 @@ function ProjectDenseIndex({ projects }: { projects: CaseStudy[] }) {
         <span className="text-right">→</span>
       </div>
 
-      <ul>
+      <ul data-index-rows="">
         {projects.map((cs) => (
           <li key={cs.slug}>
             <Link
               href={`/projects/${cs.slug}`}
-              className="group grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)_72px_minmax(0,2fr)_32px] items-center gap-x-4 gap-y-1 py-3.5 min-h-[48px] border-b border-dashed border-[var(--border)]/50 hover:bg-[var(--secondary)]/60 transition-colors px-2 -mx-2"
+              data-index-row=""
+              data-preview={cs.cardImage}
+              className="group grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_56px_minmax(0,1.8fr)_24px] items-center gap-x-4 gap-y-1 py-3.5 min-h-[48px] border-b border-dashed border-[var(--border)]/50 hover:bg-[var(--secondary)]/60 transition-colors px-2 -mx-2"
             >
               <span className="font-sans text-base font-medium text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
                 {cs.title}
@@ -141,14 +143,11 @@ export default function Page() {
   }));
 
   const stageSlot = (
-    <>
-      <div data-stage-grid="" className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {featuredProjects.map((project, i) => (
-          <ProjectCard key={project.slug} project={project} index={i} />
-        ))}
-      </div>
-      <ProjectHoverPreview />
-    </>
+    <div data-stage-grid="" className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      {featuredProjects.map((project, i) => (
+        <ProjectCard key={project.slug} project={project} index={i} />
+      ))}
+    </div>
   );
 
   return (
@@ -175,6 +174,7 @@ export default function Page() {
           wheel={<ProjectWheel projects={featuredWheelData} />}
           index={<ProjectDenseIndex projects={featuredProjects} />}
         />
+        <ProjectHoverPreview />
       </section>
 
       <Testimonials />

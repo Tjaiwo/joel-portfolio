@@ -437,6 +437,12 @@ body::before {
   }
 }
 
+@media (min-width: 768px) {
+  .index-table-wrap {
+    padding-right: clamp(344px, 30vw, 448px);
+  }
+}
+
 /* Wheel view */
 .project-wheel-wrap {
   width: 100%;
@@ -713,20 +719,20 @@ body::before {
 
 .drum-section {
   position: relative;
-  height: calc(100svh + 2100px);
+  height: calc(min(680px, 100svh) + 2100px);
   overflow: visible;
 }
 
 .drum-sticky {
   position: sticky;
   top: 0;
-  height: 100svh;
+  height: min(680px, 100svh);
   overflow: clip;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-top: 76px;
-  padding-bottom: 24px;
+  padding-top: 84px;
+  padding-bottom: 16px;
 }
 
 .drum-stage {
@@ -779,10 +785,12 @@ body::before {
 
 @media (max-width: 767px) {
   .drum-section {
-    height: calc(100svh + 1500px);
+    height: calc(min(520px, 100svh) + 1500px);
   }
   .drum-sticky {
+    height: min(520px, 100svh);
     padding-top: 68px;
+    padding-bottom: 16px;
   }
   .drum-stage {
     height: 340px;
