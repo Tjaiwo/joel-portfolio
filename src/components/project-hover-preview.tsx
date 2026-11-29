@@ -180,8 +180,10 @@ export function ProjectHoverPreview() {
     if (!canMountPanel) return;
 
     const panelEl = panelRef.current;
-    const stageGrid = document.querySelector<HTMLElement>("[data-stage-grid]");
-    if (!panelEl || !stageGrid) return;
+    const containers = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-stage-grid], [data-index-rows]")
+    );
+    if (!panelEl || containers.length === 0) return;
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (prefersReduced) {
@@ -238,6 +240,32 @@ export function ProjectHoverPreview() {
       );
     };
 
+    const resolveHoverTarget = (
+      e: PointerEvent
+    ): { target: HTMLElement; previewSrc: string } | null => {
+      if (e.pointerType === "touch" || window.innerWidth < 768) return null;
+      const el = e.target as Element | null;
+      const container = containers.find((c) => c.contains(el));
+      if (!container || container.closest("[hidden]")) return null;
+
+      const target = el?.closest<HTMLElement>(".lp-card, [data-index-row]");
+      if (!target || !container.contains(target)) return null;
+
+      const previewSrc =
+        target.dataset.preview ??
+        target.querySelector<HTMLElement>("[data-preview]")?.dataset.preview;
+      if (!previewSrc) return null;
+      return { target, previewSrc };
+    };
+
+    const observedPanels = Array.from(
+      new Set(
+        containers
+          .map((c) => c.closest<HTMLElement>(".project-view-panel"))
+          .filter((p): p is HTMLElement => p !== null)
+      )
+    );
+
     // =========================================================
     // Branch B (Mandatory Fallback): Item 6 CSS clip-path <img>
     // =========================================================
@@ -248,18 +276,11 @@ export function ProjectHoverPreview() {
       let openRafId: number | null = null;
 
       const onPointerOver = (e: PointerEvent) => {
-        if (e.pointerType === "touch") return;
-        if (window.innerWidth < 768) return;
-        if (stageGrid.closest("[hidden]")) return;
+        const hit = resolveHoverTarget(e);
+        if (!hit) return;
+        const { target, previewSrc } = hit;
 
-        const card = (e.target as Element | null)?.closest<HTMLElement>(".lp-card");
-        if (!card || !stageGrid.contains(card)) return;
-
-        const previewEl = card.querySelector<HTMLElement>("[data-preview]");
-        const previewSrc = previewEl?.dataset.preview;
-        if (!previewSrc) return;
-
-        const clampedY = computeClampedY(card);
+        const clampedY = computeClampedY(target);
 
         if (!isOpen) {
           isOpen = true;
@@ -324,24 +345,33 @@ export function ProjectHoverPreview() {
         }
       };
 
-      const stagePanel = stageGrid.closest(".project-view-panel");
-      const stagePanelObserver = stagePanel
-        ? new MutationObserver(() => {
-            if (stagePanel.hasAttribute("hidden")) closePanel();
-          })
-        : null;
-      stagePanelObserver?.observe(stagePanel!, { attributes: true, attributeFilter: ["hidden"] });
+      const panelObserver = new MutationObserver(() => {
+        if (!containers.some((c) => !c.closest("[hidden]")) || observedPanels.some((p) => p.hasAttribute("hidden"))) {
+          closePanel();
+          panelEl.style.transition = "none";
+          panelEl.style.opacity = "0";
+          void panelEl.offsetWidth;
+          panelEl.style.transition = "";
+        }
+      });
+      observedPanels.forEach((p) =>
+        panelObserver.observe(p, { attributes: true, attributeFilter: ["hidden"] })
+      );
 
-      stageGrid.addEventListener("pointerover", onPointerOver);
-      stageGrid.addEventListener("pointerleave", closePanel);
+      containers.forEach((c) => {
+        c.addEventListener("pointerover", onPointerOver);
+        c.addEventListener("pointerleave", closePanel);
+      });
       window.addEventListener("resize", onResize);
 
       return () => {
         stopLerp();
         if (openRafId !== null) cancelAnimationFrame(openRafId);
-        stagePanelObserver?.disconnect();
-        stageGrid.removeEventListener("pointerover", onPointerOver);
-        stageGrid.removeEventListener("pointerleave", closePanel);
+        panelObserver.disconnect();
+        containers.forEach((c) => {
+          c.removeEventListener("pointerover", onPointerOver);
+          c.removeEventListener("pointerleave", closePanel);
+        });
         window.removeEventListener("resize", onResize);
       };
     }
@@ -674,19 +704,12 @@ export function ProjectHoverPreview() {
     };
 
     const onPointerOver = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
-      if (window.innerWidth < 768) return;
-      if (stageGrid.closest("[hidden]")) return;
+      const hit = resolveHoverTarget(e);
+      if (!hit) return;
+      const { target, previewSrc } = hit;
 
-      const card = (e.target as Element | null)?.closest<HTMLElement>(".lp-card");
-      if (!card || !stageGrid.contains(card)) return;
-
-      const previewEl = card.querySelector<HTMLElement>("[data-preview]");
-      const previewSrc = previewEl?.dataset.preview;
-      if (!previewSrc) return;
-
-      activeCardEl = card;
-      const clampedY = computeClampedY(card);
+      activeCardEl = target;
+      const clampedY = computeClampedY(target);
       isClosing = false;
 
       if (!isOpen) {
@@ -796,27 +819,32 @@ export function ProjectHoverPreview() {
       attributeFilter: ["class", "style"],
     });
 
-    const stagePanel = stageGrid.closest(".project-view-panel");
-    const stagePanelObserver = stagePanel
-      ? new MutationObserver(() => {
-          if (stagePanel.hasAttribute("hidden")) {
-            clearDipTimer();
-            dipActive = false;
-            isClosing = false;
-            isOpen = false;
-            currentProgress = 0;
-            stopLerp();
-            stopGlLoop();
-            panelEl.style.opacity = "0";
-          }
-        })
-      : null;
-    stagePanelObserver?.observe(stagePanel!, { attributes: true, attributeFilter: ["hidden"] });
+    const panelObserver = new MutationObserver(() => {
+      if (activeCardEl?.closest("[hidden]") || observedPanels.some((p) => p.hasAttribute("hidden"))) {
+        clearDipTimer();
+        dipActive = false;
+        isClosing = false;
+        isOpen = false;
+        currentProgress = 0;
+        activeCardEl = null;
+        stopLerp();
+        stopGlLoop();
+        panelEl.style.transition = "none";
+        panelEl.style.opacity = "0";
+        void panelEl.offsetWidth;
+        panelEl.style.transition = "";
+      }
+    });
+    observedPanels.forEach((p) =>
+      panelObserver.observe(p, { attributes: true, attributeFilter: ["hidden"] })
+    );
 
     resizeObserver.observe(panelEl);
-    stageGrid.addEventListener("pointerover", onPointerOver);
-    stageGrid.addEventListener("pointermove", onPointerMove);
-    stageGrid.addEventListener("pointerleave", closePanel);
+    containers.forEach((c) => {
+      c.addEventListener("pointerover", onPointerOver);
+      c.addEventListener("pointermove", onPointerMove);
+      c.addEventListener("pointerleave", closePanel);
+    });
     window.addEventListener(THEME_CHANGE_EVENT, onThemeChange);
     document.addEventListener("visibilitychange", onVisibilityChange);
     canvasEl.addEventListener("webglcontextlost", onContextLost);
@@ -829,11 +857,13 @@ export function ProjectHoverPreview() {
       clearDipTimer();
       if (activeAbort) activeAbort.abort();
       themeObserver.disconnect();
-      stagePanelObserver?.disconnect();
+      panelObserver.disconnect();
       resizeObserver.disconnect();
-      stageGrid.removeEventListener("pointerover", onPointerOver);
-      stageGrid.removeEventListener("pointermove", onPointerMove);
-      stageGrid.removeEventListener("pointerleave", closePanel);
+      containers.forEach((c) => {
+        c.removeEventListener("pointerover", onPointerOver);
+        c.removeEventListener("pointermove", onPointerMove);
+        c.removeEventListener("pointerleave", closePanel);
+      });
       window.removeEventListener(THEME_CHANGE_EVENT, onThemeChange);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       canvasEl.removeEventListener("webglcontextlost", onContextLost);
