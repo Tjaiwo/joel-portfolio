@@ -334,3 +334,24 @@ Visual redesign of [project-wheel.tsx](file:///C:/Users/Lenovo/Desktop/portfolio
   - `/about` initial JS delta: **`+4 B` gz** (`223,209 B → 223,213 B` gz; `707,946 B → 707,952 B` raw).
   - Live verification (`verify-industries.mjs`): `axe-core` **`0`** violations dark + light, `header: 1, main: 1, h1: 1`, reduced-motion animation stopped (`1e-05 s`, iteration `1`), `0` console errors.
   - **Screenshots:** `b2b-before-about-marquee-{dark,light}.png`, `b2b-after-about-marquee-{dark,light,seam}.png`.
+
+---
+
+## Tier B2b — Drum spacing + INDEX hover
+
+Coordinated refinement on `design/drum-spacing-index-hover` (`ee0c584`) merged `--no-ff` into `main` at **`3c932fa`** (Vercel production `7rG6m2b2ynkoGc54eDfP55uKeYPT`; `design/drum-spacing-index-hover` preserved).
+
+- **Drum Bottom Space Fix ([globals.css](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/globals.css#L720-L799)):**
+  - **Root cause:** Leaving `.drum-sticky` at `100svh` (`900 px` desktop / `844 px` mobile) created `220 px`–`324 px` of empty trailer below the `440 px` (`340 px` mobile) stage, while shrinking `.drum-section` alone would unpin `.drum-sticky` before `p = 1.0`.
+  - **Before (`a6742f6`):** Desktop `.drum-section` `3,000 px` / `.drum-sticky` `900 px`, `excess = 900 px` (`100.0vh`); mobile `.drum-section` `2,344 px` / `.drum-sticky` `844 px`, `excess = 844 px` (`100.0vh`).
+  - **After (`3c932fa`):** `.drum-sticky` compact `height: min(680px, 100svh)` (`padding-top: 84px; padding-bottom: 16px;`) desktop / `height: min(520px, 100svh)` mobile; `.drum-section` `height: calc(min(680px, 100svh) + 2100px)` = `2,780 px` desktop (`excess = 680 px`, `75.6vh`, **`-220 px`**) / `2,020 px` mobile (`excess = 520 px`, `61.6vh`, **`-324 px`**).
+  - **Drum Math Preserved:** Runway (`2100`/`1500`) untouched; `stickyTop` at `p = 0.5` = `0 px` (`1` / `0` / `0` / `0` / `-1` across `{0, 0.25, 0.5, 0.75, 1.0}`, `-101 px` at `+100 px`); `rotateX` bit-for-bit unchanged (`[0, -52, -104, -156]` → `[156, 104, 52, 0]`); reduced-motion `height: 632 px` static 2×2 grid unchanged.
+- **INDEX Hover Preview ([page.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/page.tsx#L83-L176), [project-hover-preview.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/project-hover-preview.tsx#L182-L865), [globals.css](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/globals.css#L440-L444)):**
+  - Moved `<ProjectHoverPreview />` outside `stageSlot` as a sibling after `<ProjectViewSwitcher />`; delegated `resolveHoverTarget()` across `[data-stage-grid], [data-index-rows]`; added `data-index-row=""` + `data-preview={cs.cardImage}` per row; snapped panel `opacity` via `panelObserver` when any `.project-view-panel` transitions to `[hidden]`.
+  - **Panel Positioning:** Fixed right-rail pattern preserved (`right: 24px; width: clamp(320px, 28vw, 420px)`) paired with desktop `.index-table-wrap { padding-right: clamp(344px, 30vw, 448px); }`. At `1440×900`, `.preview-panel` (`left: 1,013 px`) sits `+65 px` clear of the rightmost row arrow (`948 px`) and `+105 px` clear of text (`908 px`), tracking row centers smoothly (`row0` `214 px` → `row4` `417 px`).
+- **Bundle Delta vs `a6742f6` (`230,970 B` gz):**
+  - Post-B2b (`b2b-local` matching `3c932fa`): **`231,069 B` gz** (`733,029 B` raw across `13` chunks) = **`+99 B` gz** (`≤ +300 B` ceiling).
+- **Live Verification (`https://www.joelakinlosotu.xyz/`):**
+  - `verify-b2b.mjs`: PASS (`axe` `0` dark + light with INDEX panel visible, touch `0`, reduced-motion `0` opacity, overlap checks clear).
+  - `verify-wheel-v3.mjs` (`20/20` `axe` `0`), `verify-b1.mjs` (`p95: 16.7 ms`, `wheelPanelOpacity: "0"`, `axe` `0`), and `rsc-safety-net.mjs` (`16` `axe` sweeps `0`) all PASS live.
+  - **Screenshots (`C:\Users\Lenovo\.gemini\antigravity\brain\44d40d08-9a97-4d2b-9fce-2ae1fc596168\`):** `b2b-before-drum-p1*.png`, `b2b-after-drum-p1*.png`, `b2b-index-hover-{dark,light}.png`, `b2b-index-rapid-crossfade.png`.
