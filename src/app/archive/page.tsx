@@ -2,13 +2,69 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { CASE_STUDIES } from "@/data/case-studies";
+import { JsonLd } from "@/components/json-ld";
+import {
+  AUTHOR_NAME,
+  PERSON_ID,
+  SITE_URL,
+  buildBreadcrumb,
+} from "@/lib/seo";
+
+const archiveTitle = "Project Archive — 11 Shipped Sites by Joel Akinlosotu";
+const archiveDescription =
+  "Browse the complete archive of 11 shipped web projects by Joel Akinlosotu across industrial, aviation, e-commerce, architecture, and media. View every build.";
 
 export const metadata: Metadata = {
-  title: "Archive — Joel Akinlosotu",
-  description:
-    "Complete index of shipped WordPress, WooCommerce, and headless web projects.",
-  alternates: { canonical: "https://www.joelakinlosotu.xyz/archive" },
+  title: archiveTitle,
+  description: archiveDescription,
+  authors: [{ name: AUTHOR_NAME, url: SITE_URL }],
+  alternates: { canonical: `${SITE_URL}/archive` },
+  openGraph: {
+    title: archiveTitle,
+    description: archiveDescription,
+    url: `${SITE_URL}/archive`,
+    type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/og/archive.png`,
+        width: 1200,
+        height: 630,
+        alt: archiveTitle,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: archiveTitle,
+    description: archiveDescription,
+    images: [`${SITE_URL}/og/archive.png`],
+  },
 };
+
+const archiveCollectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  url: `${SITE_URL}/archive`,
+  name: "Project Archive",
+  creator: {
+    "@id": PERSON_ID,
+  },
+  mainEntity: {
+    "@type": "ItemList",
+    numberOfItems: CASE_STUDIES.length,
+    itemListElement: CASE_STUDIES.map((cs, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      url: `${SITE_URL}/projects/${cs.slug}`,
+      name: cs.title,
+    })),
+  },
+};
+
+const archiveBreadcrumbSchema = buildBreadcrumb([
+  { name: "Home", path: "/" },
+  { name: "Archive", path: "/archive" },
+]);
 
 function extractYear(date: string): string {
   return date.match(/\d{4}/)?.[0] ?? date;
@@ -17,6 +73,8 @@ function extractYear(date: string): string {
 export default function ArchivePage() {
   return (
     <main style={{ paddingTop: "6rem", paddingBottom: "4rem" }}>
+      <JsonLd schema={archiveCollectionSchema} />
+      <JsonLd schema={archiveBreadcrumbSchema} />
       <section className="lp-content pt-8 pb-10">
         <p className="lp-section-label">Index</p>
         <h1 className="lp-heading mb-4">

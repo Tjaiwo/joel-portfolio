@@ -1,0 +1,129 @@
+import type { CaseStudy } from "@/data/case-studies";
+
+export const SITE_URL = "https://www.joelakinlosotu.xyz";
+export const AUTHOR_NAME = "Joel Akinlosotu";
+export const STUDIO_NAME = "Joel Akinlosotu Studio";
+export const PERSON_ID = `${SITE_URL}/#person`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+
+export const SAME_AS = [
+  "https://linkedin.com/in/joelakinlosotu",
+  "https://instagram.com/joelakinlosotu",
+  "https://github.com/Tjaiwo",
+];
+
+const MONTHS: Record<string, string> = {
+  january: "01",
+  february: "02",
+  march: "03",
+  april: "04",
+  may: "05",
+  june: "06",
+  july: "07",
+  august: "08",
+  september: "09",
+  october: "10",
+  november: "11",
+  december: "12",
+};
+
+export function toIsoMonthDate(dateStr: string): string {
+  const parts = dateStr.trim().split(/\s+/);
+  if (parts.length === 2) {
+    const month = MONTHS[parts[0].toLowerCase()];
+    const year = parts[1];
+    if (month && /^\d{4}$/.test(year)) {
+      return `${year}-${month}-01`;
+    }
+  }
+  return "2024-01-01";
+}
+
+export function buildBreadcrumb(
+  items: Array<{ name: string; path: string }>
+): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: items.map((item, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      name: item.name,
+      item: item.path === "/" ? SITE_URL : `${SITE_URL}${item.path}`,
+    })),
+  };
+}
+
+const TITLE_OVERRIDES: Record<string, string> = {
+  atomdsn: "Atom — Creative Agency Case Study by Joel Akinlosotu",
+  "cedar-rush": "Cedar Rush — Web Case Study by Joel Akinlosotu Studio",
+};
+
+const DESC_OVERRIDES: Record<string, string> = {
+  alukayode:
+    "Digital portfolio for an experiential and brand creative director. Minimal, high-contrast WordPress build focused on editorial photography and clarity.",
+  livewithlatasha:
+    "Building a high-performance digital platform for a leading media strategist. Headless WordPress powered by an Astro frontend crafted by Joel Akinlosotu.",
+  "elin-group":
+    "Branding and digital architecture for a diversified African industrial conglomerate. WordPress engineering and information design built by Joel Akinlosotu.",
+  mediapool:
+    "Building a digital storefront for a leading Nigerian media buying agency. Bespoke WordPress architecture, UX structure, and motion by Joel Akinlosotu.",
+  "clayton-prints":
+    "Building a WooCommerce store for printing equipment with 150+ SKUs across 8 categories. High-speed storefront engineering delivered by Joel Akinlosotu.",
+  "evan-micky":
+    "Building a documentary-style wedding photography portfolio with immersive galleries. High-speed WordPress craft and art direction built by Joel Akinlosotu.",
+  atomdsn:
+    "Building a digital front door for an experiential design agency. Custom WordPress build, refined typography, and subtle motion crafted by Joel Akinlosotu.",
+  "diamond-source":
+    "Contributing to a custom jewelry e-commerce experience for engagement rings and wedding bands. Structured WordPress catalog architecture by Joel Akinlosotu.",
+  "designed-spaces":
+    "Building a portfolio-driven website for an architecture firm delivering end-to-end spaces. Editorial layout and WordPress engineering by Joel Akinlosotu.",
+  "cedar-rush":
+    "Building a digital presence for Nigeria's leading creative production and media company. Bespoke WordPress build and project showcase by Joel Akinlosotu.",
+};
+
+export function buildCaseStudyTitle(cs: CaseStudy): string {
+  if (TITLE_OVERRIDES[cs.slug]) {
+    return TITLE_OVERRIDES[cs.slug];
+  }
+
+  const shortIndustry = cs.meta.industry.split("/")[0].trim();
+  const candidates = [
+    `${cs.title} — ${cs.meta.industry} Case Study | Joel Akinlosotu`,
+    `${cs.title} — ${shortIndustry} Case Study | Joel Akinlosotu`,
+    `${cs.title} — Web Case Study by Joel Akinlosotu`,
+    `${cs.title} Case Study | Joel Akinlosotu Portfolio`,
+    `${cs.title} (${shortIndustry}) Case Study | Joel`,
+    `${cs.title} — ${shortIndustry} Case Study by Joel`,
+  ];
+
+  for (const c of candidates) {
+    if (c.length >= 50 && c.length <= 60) return c;
+  }
+
+  const base = `${cs.title} — Web Design Case Study by Joel Akinlosotu`;
+  if (base.length >= 50 && base.length <= 60) return base;
+  return base.slice(0, 60);
+}
+
+export function buildCaseStudyDescription(cs: CaseStudy): string {
+  if (DESC_OVERRIDES[cs.slug]) {
+    return DESC_OVERRIDES[cs.slug];
+  }
+
+  const cleanTagline = cs.tagline.trim().replace(/\.+$/, "");
+  const cleanResults = cs.cardResults.trim().replace(/\.+$/, "");
+  const firstTwoServices = cs.meta.services.slice(0, 2).join(" & ");
+
+  const candidates = [
+    `${cleanTagline}. Built by Joel Akinlosotu using ${cs.meta.services.slice(0, 3).join(", ")}.`,
+    `${cleanTagline}. ${cleanResults}. Built by Joel Akinlosotu using ${firstTwoServices}.`,
+    `${cleanTagline}. Custom ${firstTwoServices} solution crafted by Lagos web developer Joel Akinlosotu.`,
+  ];
+
+  for (const c of candidates) {
+    if (c.length >= 150 && c.length <= 160) return c;
+  }
+
+  return candidates[0].slice(0, 159).replace(/\s+\S*$/, "") + ".";
+}

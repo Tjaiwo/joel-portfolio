@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { EditorialHero } from "@/components/editorial-hero";
@@ -8,8 +9,43 @@ import { ProjectViewSwitcher } from "@/components/project-view-switcher";
 import { ProjectHoverPreview } from "@/components/project-hover-preview";
 import { ProjectWheel, type WheelProject } from "@/components/project-wheel";
 import { HowIWorkDrum } from "@/components/how-i-work-drum";
+import { JsonLd } from "@/components/json-ld";
+import { AUTHOR_NAME, SITE_URL } from "@/lib/seo";
 import { getFeaturedCaseStudies, type CaseStudy } from "@/data/case-studies";
 import { ArrowUpRight, ExternalLink, ArrowRight } from "lucide-react";
+
+const homeTitle = "Joel Akinlosotu — Web Developer & Designer in Lagos";
+const homeDescription =
+  "Lagos-based web developer and designer building fast Next.js, WordPress, and headless CMS sites with motion and design systems. Explore 9 live case studies.";
+
+export const metadata: Metadata = {
+  title: homeTitle,
+  description: homeDescription,
+  authors: [{ name: AUTHOR_NAME, url: SITE_URL }],
+  alternates: {
+    canonical: SITE_URL,
+  },
+  openGraph: {
+    title: homeTitle,
+    description: homeDescription,
+    url: SITE_URL,
+    type: "website",
+    images: [
+      {
+        url: `${SITE_URL}/og/home.png`,
+        width: 1200,
+        height: 630,
+        alt: homeTitle,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: homeTitle,
+    description: homeDescription,
+    images: [`${SITE_URL}/og/home.png`],
+  },
+};
 
 const DESIGNER = { name: "Mayowa Oduntan", url: "https://thisismayor.webflow.io/" };
 
@@ -150,8 +186,26 @@ export default function Page() {
     </div>
   );
 
+  const homeItemListSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${SITE_URL}/#featured-work`,
+    name: "Featured Projects by Joel Akinlosotu",
+    numberOfItems: featuredProjects.length,
+    itemListElement: featuredProjects.map((project, idx) => ({
+      "@type": "ListItem",
+      position: idx + 1,
+      item: {
+        "@type": "CreativeWork",
+        name: project.title,
+        url: `${SITE_URL}/projects/${project.slug}`,
+      },
+    })),
+  };
+
   return (
     <main>
+      <JsonLd schema={homeItemListSchema} />
       <EditorialHero />
 
       <HowIWorkDrum />

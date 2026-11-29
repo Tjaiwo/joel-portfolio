@@ -1,9 +1,21 @@
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { getCaseStudyBySlug, getAllCaseStudySlugs, getNextFeaturedCaseStudy } from "@/data/case-studies";
 import { CaseStudyHero } from "@/components/case-study/hero";
 import { CaseStudyIntro } from "@/components/case-study/intro";
 import { BlockRenderer } from "@/components/case-study/blocks";
 import { NextProject } from "@/components/case-study/next-project";
+import { JsonLd } from "@/components/json-ld";
+import {
+  AUTHOR_NAME,
+  PERSON_ID,
+  SITE_URL,
+  WEBSITE_ID,
+  buildBreadcrumb,
+  buildCaseStudyDescription,
+  buildCaseStudyTitle,
+  toIsoMonthDate,
+} from "@/lib/seo";
 
 type Params = { slug: string };
 
@@ -11,25 +23,46 @@ export function generateStaticParams() {
   return getAllCaseStudySlugs().map((slug) => ({ slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<Params> }) {
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
   const { slug } = await params;
   const cs = getCaseStudyBySlug(slug);
   if (!cs) return {};
+
+  const title = buildCaseStudyTitle(cs);
+  const description = buildCaseStudyDescription(cs);
+  const canonicalUrl = `${SITE_URL}/projects/${slug}`;
+  const ogImage = cs.cardImage.startsWith("http")
+    ? cs.cardImage
+    : `${SITE_URL}${cs.cardImage}`;
+
   return {
-    title: `${cs.title} - Case Study - Joel Akinlosotu`,
-    description: cs.tagline,
-    alternates: { canonical: `https://www.joelakinlosotu.xyz/projects/${slug}` },
+    title,
+    description,
+    authors: [{ name: AUTHOR_NAME, url: SITE_URL }],
+    alternates: { canonical: canonicalUrl },
     openGraph: {
-      title: `${cs.title} - Case Study`,
-      description: cs.tagline,
-      images: [{ url: cs.heroImage }],
+      title,
+      description,
+      url: canonicalUrl,
+      images: [
+        {
+          url: ogImage,
+          width: cs.cardWidth,
+          height: cs.cardHeight,
+          alt: `${cs.title} — ${cs.meta.industry}`,
+        },
+      ],
       type: "article",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${cs.title} - Case Study`,
-      description: cs.tagline,
-      images: [cs.heroImage],
+      title,
+      description,
+      images: [ogImage],
     },
   };
 }
@@ -40,44 +73,53 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
   if (!cs) notFound();
 
   const next = cs.featured ? getNextFeaturedCaseStudy(cs.slug) : undefined;
+  const canonicalUrl = `${SITE_URL}/projects/${slug}`;
+  const ogImage = cs.cardImage.startsWith("http")
+    ? cs.cardImage
+    : `${SITE_URL}${cs.cardImage}`;
+  const description = buildCaseStudyDescription(cs);
 
   const creativeWorkSchema = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
+    "@id": `${canonicalUrl}#work`,
     name: cs.title,
-    description: cs.tagline,
-    url: cs.liveUrl,
-    image: cs.heroImage,
-    dateCreated: cs.meta.date,
-    creator: { "@type": "Person", name: "Joel Akinlosotu", url: "https://www.joelakinlosotu.xyz" },
+    headline: buildCaseStudyTitle(cs),
+    description,
+    url: canonicalUrl,
+    sameAs: cs.liveUrl,
+    image: ogImage,
+    datePublished: toIsoMonthDate(cs.meta.date),
+    inLanguage: "en",
+    creator: { "@id": PERSON_ID },
+    author: { "@id": PERSON_ID },
     about: cs.intro.join(" "),
     keywords: cs.meta.services.join(", "),
-    isPartOf: { "@type": "CreativeWorkSeries", name: "Joel Akinlosotu - Case Studies", url: "https://www.joelakinlosotu.xyz" },
+    isPartOf: { "@id": WEBSITE_ID },
   };
 
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Work", item: "https://www.joelakinlosotu.xyz" },
-      { "@type": "ListItem", position: 2, name: cs.title, item: `https://www.joelakinlosotu.xyz/projects/${slug}` }
-    ]
-  };
+  const breadcrumbSchema = buildBreadcrumb([
+    { name: "Home", path: "/" },
+    { name: "Projects", path: "/archive" },
+    { name: cs.title, path: `/projects/${slug}` },
+  ]);
 
   return (
     <main className="min-h-screen bg-background text-foreground">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(creativeWorkSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <JsonLd schema={creativeWorkSchema} />
+      <JsonLd schema={breadcrumbSchema} />
 
-      <CaseStudyHero cs={cs} />
+      <article>
+        <CaseStudyHero cs={cs} />
 
-      <CaseStudyIntro cs={cs} />
+        <CaseStudyIntro cs={cs} />
 
-      {cs.blocks.map((block, i) => (
-        <BlockRenderer key={block.id} block={block} index={i} />
-      ))}
+        {cs.blocks.map((block, i) => (
+          <BlockRenderer key={block.id} block={block} index={i} />
+        ))}
 
-      <NextProject next={next} isArchived={!cs.featured} />
+        <NextProject next={next} isArchived={!cs.featured} />
+      </article>
 
       <nav aria-label="Case study navigation" className="border-t border-dotted border-border">
         <div className="mx-auto max-w-5xl px-6 py-8 lg:px-12">

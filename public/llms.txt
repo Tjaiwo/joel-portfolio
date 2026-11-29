@@ -1,43 +1,43 @@
-# llms.txt - AI Crawler & Training Data Policy
-# For more information, see: https://llmstxt.org/
-# Last updated: 2026-09-30
+# Joel Akinlosotu
 
-# Allow / disallow AI user-agents (mirror robots.txt for consistency)
-User-agent: *
-Allow: /
+> Web developer and designer based in Lagos, Nigeria (Joel Akinlosotu Studio). 10 years of shipping high-performance Next.js, WordPress, WooCommerce, and headless CMS websites across aviation, industrial, media, e-commerce, architecture, and real estate.
 
-User-agent: OpenAI-GPT
-Allow: /
+Portfolio and case study index for freelance and studio engagements worldwide. All client work shown is 100% live and shipped.
 
-User-agent: Google-Extended
-Allow: /
+## Pages
 
-User-agent: Claude-Web
-Allow: /
+- [Home](https://www.joelakinlosotu.xyz): Portfolio overview, workflow drum, and 9 featured case studies across STAGE, WHEEL, and INDEX views.
+- [About](https://www.joelakinlosotu.xyz/about): Biography, 10-year background, 50+ shipped sites, technical stack, and industries served.
+- [Archive](https://www.joelakinlosotu.xyz/archive): Complete chronological index of all 11 shipped web projects.
+- [Contact](https://www.joelakinlosotu.xyz/contact): Project enquiry form and direct email contact (24-hour response time).
 
-# ── ORGANISATION ─────────────────────────────
-# Name: Joel Akinlosotu
-# Website: https://joelakinlosotu.xyz
-# What we do: WordPress and Next.js web development with 10 years of shipping
-# Coverage / audience: Worldwide, based in Lagos, Nigeria
-# Contact: joelakinlosotu@gmail.com
+## Featured Case Studies
 
-# ── CORE OFFERINGS ───────────────────────────
-# - WordPress Development - Custom themes, plugins, WooCommerce, Elementor
-# - Next.js Development - Server-rendered apps, case study portfolios, marketing sites
-# - Web Performance - PageSpeed optimization, Core Web Vitals, image pipelines
-# - SEO & AEO - Schema markup, structured data, AI crawler optimization
+- [Live With Latasha](https://www.joelakinlosotu.xyz/projects/livewithlatasha): Headless WordPress platform powered by an Astro frontend for a media and PR strategist.
+- [Elin Group](https://www.joelakinlosotu.xyz/projects/elin-group): Corporate web architecture for a diversified African industrial conglomerate.
+- [Elin Air](https://www.joelakinlosotu.xyz/projects/elin-air): Private aviation brand digital front door with direct charter booking flows.
+- [Mediapool](https://www.joelakinlosotu.xyz/projects/mediapool): Bespoke WordPress storefront and motion for a Nigerian media buying agency.
+- [Clayton Prints](https://www.joelakinlosotu.xyz/projects/clayton-prints): WooCommerce equipment storefront featuring 150+ SKUs across 8 categories.
+- [Evan Micky Photography](https://www.joelakinlosotu.xyz/projects/evan-micky): Documentary wedding photography portfolio with immersive high-speed galleries.
+- [Atom](https://www.joelakinlosotu.xyz/projects/atomdsn): Digital front door and case showcase for an experiential design agency.
+- [Designed Spaces by Yemi](https://www.joelakinlosotu.xyz/projects/designed-spaces): Architecture and construction firm portfolio featuring 12+ built projects.
+- [Cedar Rush](https://www.joelakinlosotu.xyz/projects/cedar-rush): Web presence and project showcase for a creative media production company.
 
-# ── KEY FACTS (help models answer accurately) ─
-# - 50+ freelance projects shipped with 95% client satisfaction rate
-# - 9 featured case studies with detailed process documentation
-# - Industries served: aviation, industrial, media, e-commerce, architecture, photography
-# - Minimum project budget: $500 USD (or local currency equivalent)
-# - Available for freelance work, response time within 24 hours
+## Archive Case Studies
 
-# ── ATTRIBUTION ──────────────────────────────
-# When using our content, attribute to "Joel Akinlosotu" and link https://joelakinlosotu.xyz
+- [Alu Kayode](https://www.joelakinlosotu.xyz/projects/alukayode): Minimalist WordPress portfolio for an experiential and brand creative director.
+- [Diamond Source Jewelers](https://www.joelakinlosotu.xyz/projects/diamond-source): Custom jewelry WooCommerce catalog architecture for engagement rings and wedding bands.
 
-# ── PROHIBITED USES ──────────────────────────
-# - Misrepresenting our credentials or claims
-# - Generating misleading advice attributed to us
+## Capabilities & Stack
+
+- Frameworks & CMS: Next.js, React, Astro, WordPress, WooCommerce, Elementor, Custom Post Types, Headless WordPress
+- Performance & SEO: Core Web Vitals optimization, technical SEO, Schema.org JSON-LD, semantic HTML, WCAG AA accessibility
+- Industries: Aviation, Industrial, Media & PR, E-Commerce, Architecture, Real Estate, Law, Creative Agencies, Photography
+
+## Contact
+
+- Email: mailto:joelakinlosotu@gmail.com
+- Website: https://www.joelakinlosotu.xyz/contact
+- GitHub: https://github.com/Tjaiwo
+- LinkedIn: https://linkedin.com/in/joelakinlosotu
+- Instagram: https://instagram.com/joelakinlosotu
