@@ -323,3 +323,14 @@ Visual redesign of [project-wheel.tsx](file:///C:/Users/Lenovo/Desktop/portfolio
   - `verify-wheel-v3.mjs`: All assertions passed (`20 / 20` `axe-core` passes = `0` violations across routes, drum, WHEEL dark+light, and STAGE hover; `0` console/hydration errors; landmarks `header: 1, main: 1, h1: 1`).
   - `verify-b1.mjs` (`p95: 16.8 ms`, `axe` `0` dark+light) and `rsc-safety-net.mjs` (`16` `axe` sweeps `0` violations, all prior items intact) passed live.
   - **Screenshots (`C:\Users\Lenovo\.gemini\antigravity\brain\44d40d08-9a97-4d2b-9fce-2ae1fc596168\`):** `wheel3-01`..`wheel3-09`.
+
+---
+
+## Content updates
+
+- **Industries Marquee (`/about` — `content/industries-add-realestate-law` `4e97461` → `main` `ac34486`, prod `AHu2pUx9LX3xdRLd3n8U7zTzUbqw`):**
+  - Audited [industries-marquee.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/industries-marquee.tsx#L5-L18): `"Real Estate"` was already present at index `6` (`L12`), so appended `"Law"` after `"Corporate"` without duplication (**`12 → 13`** unique items; `26` spans across `N = 2` copies).
+  - Marquee constant speed (`30 px/s` via `ResizeObserver`) preserved cleanly: `trackWidth` `3,881.53 px → 4,088.41 px`, `animationDuration` `64.4255 s → 67.8734 s` (`linear`), continuous scroll `+92.35 px` over `3 s`, `0 px` seam delta (`Law✦` → `Aviation✦`).
+  - `/about` initial JS delta: **`+4 B` gz** (`223,209 B → 223,213 B` gz; `707,946 B → 707,952 B` raw).
+  - Live verification (`verify-industries.mjs`): `axe-core` **`0`** violations dark + light, `header: 1, main: 1, h1: 1`, reduced-motion animation stopped (`1e-05 s`, iteration `1`), `0` console errors.
+  - **Screenshots:** `b2b-before-about-marquee-{dark,light}.png`, `b2b-after-about-marquee-{dark,light,seam}.png`.
