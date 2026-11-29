@@ -1,6 +1,7 @@
 import type { CaseStudy } from "@/data/case-studies";
 
 export const SITE_URL = "https://www.joelakinlosotu.xyz";
+export const SITE_LAST_UPDATE = "2026-11-29";
 export const AUTHOR_NAME = "Joel Akinlosotu";
 export const STUDIO_NAME = "Joel Akinlosotu Studio";
 export const PERSON_ID = `${SITE_URL}/#person`;
