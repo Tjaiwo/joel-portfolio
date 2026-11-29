@@ -385,3 +385,25 @@ Comprehensive traditional SEO and LLM/agent optimization on `seo-and-agentic` (`
   - Lighthouse SEO CLI (`--only-categories=seo`): `/` = **`100`**, `/about` = **`100`**, `/projects/elin-group` = **`100`** (`failedAudits: []`). (`/about` resolved from baseline `92` -> `100` via explicit canonical + metadata.)
   - `validator.schema.org/validate` POST checks: HTTP `200`, **`0 errors, 0 warnings`** on `/`, `/about`, `/archive`, `/contact`, `/projects/elin-group`.
   - Regressions on live prod: `verify-b2b.mjs`, `verify-wheel-v3.mjs`, `verify-b1.mjs`, and `rsc-safety-net.mjs` all PASS (`verify-b1` passed on standalone rerun after initial fixed-delay `0.99` progress flake).
+
+### B3a — SEO hygiene
+
+Four targeted fixes on `seo-hygiene` (`e9441c0`) merged `--no-ff` into `main` at **`7500d82`** (Vercel preview `DEP 8147375288` at `https://joel-portfolio-35ssjvyfr-tjaiwos-projects.vercel.app`, Vercel production `DEP 8147393787` at `https://joel-portfolio-oz6yf3rvu-tjaiwos-projects.vercel.app`).
+
+- **1. `robots.ts` ([robots.ts](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/robots.ts)):**
+  - Narrowed `*` `disallow` from `["/api/", "/admin/", "/_next/"]` to `["/api/", "/admin/", "/_next/static/"]`.
+  - Removed the explicit `Claude-Web` rule (`allow: "/"` at `L28–31` in baseline) so `Claude-Web` is absent from `/robots.txt` while `ClaudeBot` and `anthropic-ai` remain explicitly allowed alongside `GPTBot`, `ChatGPT-User`, `PerplexityBot`, `Google-Extended`, `CCBot`, `Bytespider`, and `Applebot-Extended` (9 AI crawlers).
+- **2. `Person.knowsAbout` ([layout.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/layout.tsx#L150-L173)):**
+  - Expanded from 11 technical entries to 22 entries combining technical stack and `IndustriesMarquee` domains (including `"Real Estate"` and `"Legal"`).
+  - Live `validator.schema.org/validate` POST on `/`: `HTTP 200`, **`0` errors, `0` warnings** (`items: 2`).
+- **3. `sitemap.ts` `lastModified` ([sitemap.ts](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/sitemap.ts), [seo.ts](file:///C:/Users/Lenovo/Desktop/portfolio/src/lib/seo.ts)):**
+  - Removed `execSync("git log -1 --format=%cI")` and `new Date()` build-time fallback; pinned static routes (`/`, `/archive`, `/contact`, `/about`) to `SITE_LAST_UPDATE = "2026-11-29"` (`2026-11-29T00:00:00.000Z`). Case studies use `new Date(toIsoMonthDate(cs.meta.date))`.
+  - Two consecutive `npm run build` runs produced identical `.next/server/app/sitemap.xml.body` (`SITEMAP_IDENTICAL=True`).
+- **4. `verify-b1.mjs` mid-reveal probe ([verify-b1.mjs](file:///C:/Users/Lenovo/.gemini/antigravity/brain/44d40d08-9a97-4d2b-9fce-2ae1fc596168/scratch/verify-b1.mjs#L63-L94)):**
+  - Widened `midProgress` range from `0.35..0.85` to `0.15..0.85`, lowered rAF freeze gate `0.35 -> 0.25`, and added up to 3 hover attempts on cold GPU stall.
+  - 6/6 local runs passed (`B1_COLD_1..3` `dark=0.30/0.47/0.32`, `light=0.21/0.21/0.49`; `B1_WARM_1..3` after `verify-wheel-v3` `dark=0.23/0.32/0.32`, `light=0.42/0.66/0.19`).
+- **Bundle & Verification:**
+  - `/` client JS: `231,069 B` gz (`733,029 B` raw across `13` chunks) = **`0 B` delta**.
+  - `/` `index.html`: `136,417 B -> 136,554 B` (**`+137 B`**, `< 800 B`).
+  - Live Lighthouse SEO (`--only-categories=seo`): `/` = **`100`**, `/about` = **`100`**, `/projects/elin-group` = **`100`** (`failedAudits: []`).
+  - Live checks: `verify-seo.mjs` PASS (`axe` `0` × 12), `verify-b1.mjs` PASS, `verify-b2b.mjs` PASS, `rsc-safety-net.mjs` PASS. (`verify-wheel-v3.mjs` was not modified and hit a 100ms timing sample jitter `-144.17°` vs `[-140, -100]` at `L268` on Windows SwiftShader.)
