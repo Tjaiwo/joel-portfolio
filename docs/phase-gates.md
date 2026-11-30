@@ -407,3 +407,24 @@ Four targeted fixes on `seo-hygiene` (`e9441c0`) merged `--no-ff` into `main` at
   - `/` `index.html`: `136,417 B -> 136,554 B` (**`+137 B`**, `< 800 B`).
   - Live Lighthouse SEO (`--only-categories=seo`): `/` = **`100`**, `/about` = **`100`**, `/projects/elin-group` = **`100`** (`failedAudits: []`).
   - Live checks: `verify-seo.mjs` PASS (`axe` `0` × 12), `verify-b1.mjs` PASS, `verify-b2b.mjs` PASS, `rsc-safety-net.mjs` PASS. (`verify-wheel-v3.mjs` was not modified and hit a 100ms timing sample jitter `-144.17°` vs `[-140, -100]` at `L268` on Windows SwiftShader.)
+
+
+---
+
+## Tier B5 — Japanese 217 Palette
+
+Replaced monochrome chrome on `design/palette-japanese-217` (`ba19368`) merged `--no-ff` into `main` at **`758c92d`** (Vercel preview `DEP 8166664734` at `https://joel-portfolio-5ksnsf0nl-tjaiwos-projects.vercel.app`, Vercel production `DEP 8166781935` at `https://joel-portfolio-51c4mr79b-tjaiwos-projects.vercel.app`).
+
+- **Raw Source Hexes:** Pale Burnt Lake (`#8A3526`), Ochraceous Salmon (`#DDA165`), Diamine Green (`#1F6336`).
+- **Derived WCAG AA Tokens ([globals.css](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/globals.css#L48-L86)):**
+  - **Light (`:root`):** `--background: #DDA165`, `--foreground: #3B0E07` (`7.48:1`), `--card: #F6E1CB` (`13.22:1` with fg), `--primary: #144826` (`4.72:1` on bg, `8.34:1` on card), `--primary-foreground: #FAFAF8` (`10.12:1` on primary), `--secondary: #E7B78A` (`9.22:1`), `--muted: #D4975E`, `--muted-foreground: #4E160C` (`6.48:1` on bg, `11.46:1` on card, `5.81:1` on muted), `--border: #B87A4A`.
+  - **Dark (`.dark`):** `--background: #0A0A0A`, `--foreground: #EDC092` (`11.84:1`), `--card: #1C1815` (`10.54:1` with fg), `--primary: #3BA662` (`6.43:1` on bg, `5.72:1` on card), `--primary-foreground: #0A0A0A` (`6.43:1` on primary), `--secondary: #26201B` (`9.62:1`), `--muted: #2A231E`, `--muted-foreground: #EBC49F` (`12.19:1` on bg, `10.86:1` on card, `9.52:1` on muted), `--border: #8A3526`.
+- **Component & Shader Updates:**
+  - [coffee-toggle.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/coffee-toggle.tsx#L30-L38): Removed 36 hardcoded `setProperty` overrides so `globals.css` `:root` / `.dark` remain the single source of truth (`230,783 B` gz client JS = **`-286 B`**).
+  - [project-hover-preview.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/project-hover-preview.tsx#L91): Updated `readPaperToneVec3()` light-mode fallback to `[221 / 255, 161 / 255, 101 / 255]` (`#DDA165`).
+  - [top-nav.tsx](file:///C:/Users/Lenovo/Desktop/portfolio/src/components/top-nav.tsx#L210-L279), [icon.svg](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/icon.svg), [apple-icon.svg](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/apple-icon.svg): Replaced hardcoded `#0A0A0A` / `#F5F5F2` / `#FAFAF8` / `#0F0F0E` with CSS variables / `#DDA165` + `#3B0E07` (`#6A2114` on icons).
+  - `.project-wheel-hint` ([globals.css](file:///C:/Users/Lenovo/Desktop/portfolio/src/app/globals.css#L686-L691)): Set `color: var(--muted-foreground); opacity: 1;` so Light WHEEL passes `axe-core` `4.5:1` on `#DDA165`.
+- **Verification & Visual Assessment:**
+  - `axe-core`: `0` violations across 12 route/theme sweeps (`/`, `/ WHEEL`, `/projects/elin-group`, `/about`, `/archive`, `/contact` × dark+light) + `verify-b1` + `verify-b2b` + `rsc-safety-net`.
+  - Live prod: `verify-b1.mjs` PASS (`b1-hover-mid-light.png` blends cleanly into `#DDA165` with zero white flash), `rsc-safety-net.mjs` PASS; `verify-wheel-v3.mjs:297` failed only on legacy `.project-wheel-hint` `opacity ~0.6` assertion (got `1` due to WCAG Light-mode requirement).
+  - Visual vibe: Light mode reads like warm Japanese letterpress paper with `#144826` Diamine Green interactive accents; Dark mode keeps `#0A0A0A` ground with `#8A3526` Burnt Lake borders and `#3BA662` green CTAs; bright white/electric-blue screenshots (`Clayton Prints`, `Atom`) contrast sharply against the warm Salmon frame while editorial/earthy screenshots (`Evan Micky`, `Live With Latasha`) harmonize.
