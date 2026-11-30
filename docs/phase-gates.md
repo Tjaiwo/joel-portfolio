@@ -428,3 +428,26 @@ Replaced monochrome chrome on `design/palette-japanese-217` (`ba19368`) merged `
   - `axe-core`: `0` violations across 12 route/theme sweeps (`/`, `/ WHEEL`, `/projects/elin-group`, `/about`, `/archive`, `/contact` × dark+light) + `verify-b1` + `verify-b2b` + `rsc-safety-net`.
   - Live prod: `verify-b1.mjs` PASS (`b1-hover-mid-light.png` blends cleanly into `#DDA165` with zero white flash), `rsc-safety-net.mjs` PASS; `verify-wheel-v3.mjs:297` failed only on legacy `.project-wheel-hint` `opacity ~0.6` assertion (got `1` due to WCAG Light-mode requirement).
   - Visual vibe: Light mode reads like warm Japanese letterpress paper with `#144826` Diamine Green interactive accents; Dark mode keeps `#0A0A0A` ground with `#8A3526` Burnt Lake borders and `#3BA662` green CTAs; bright white/electric-blue screenshots (`Clayton Prints`, `Atom`) contrast sharply against the warm Salmon frame while editorial/earthy screenshots (`Evan Micky`, `Live With Latasha`) harmonize.
+
+---
+
+## Tier B6a — Manga Foundation
+
+Branch `design/manga-foundation` (`16fc4e2`) merged `--no-ff` into `main` at **`89d6601`** (Vercel Production `DEP 8168072969`).
+
+- **Typography Stack:**
+  - `Bangers` → `--font-manga-heading` (preloaded): all `h1, h2, h3`, `.editorial-hero h1`, `.lp-heading`, `.lp-card-title`, `.project-wheel-title`, drum `h3`, and case-study `h1`/`h2`.
+  - `Comic Neue` (`400`, `700`) → `--font-manga-body` (`swap`): `body, p, li, input, textarea` at `16px` / `1.6` line-height (removed `-2px` prose tracking).
+  - `Noto Sans JP` (`700`) → `--font-manga-jp` (`swap`): `.jp-accent` utility.
+  - Retained: `Inter Tight` (`--font-sans`) for nav, buttons, UI labels, and wheel meta; `PT Mono` (`--font-mono`) for telemetry rail; `Fraunces` (`--font-serif`) for case-study blockquotes.
+- **Japanese 217 Print & Night Manga Palette (WCAG AA Verified):**
+  - **Light (`:root`):** `--background: #F2D0A4`, `--foreground: #1A1A1A` (`11.88:1`), `--card: #F7DFBF` (`13.68:1`), `--primary: #9A3221` (`5.03:1` on bg, `6.24:1` on secondary), `--primary-foreground: #F2D0A4` (`5.03:1`), `--secondary: #FBEAD2`, `--muted: #E3B884`, `--muted-foreground: #5E3A2E` (`6.76:1` on bg), `--accent: #1E5C34` (`5.44:1` on bg), `--border: #1A1A1A`.
+  - **Dark (`.dark`):** `--background: #121212`, `--foreground: #F2D0A4` (`12.79:1`), `--card: #1C1815` (`11.66:1`), `--primary: #DE6852` (`5.54:1` on bg, `4.76:1` on secondary), `--primary-foreground: #121212` (`5.54:1`), `--secondary: #26201B`, `--muted: #221D19`, `--muted-foreground: #A68A75` (`5.81:1` on bg), `--accent: #3A9E5C` (`5.55:1` on bg), `--border: #F2D0A4`.
+- **Panel Utilities & Shader Update:**
+  - Added CSS-only `.manga-panel`, `.manga-speech-bubble`, and `.screentone` utilities in `src/app/globals.css` (unapplied to markup until Phase 2).
+  - Updated `readPaperToneVec3()` fallbacks in `src/components/project-hover-preview.tsx` to `[242/255, 208/255, 164/255]` (`#F2D0A4`) for light and `[18/255, 18/255, 18/255]` (`#121212`) for dark.
+- **Verification:**
+  - `tsc --noEmit` PASS; `npm run build` PASS (`21/21` static pages, `230,770 B` gz client JS).
+  - Computed typography verified via Playwright (`h1=Bangers`, `p=Comic Neue`, `navLink=Inter Tight`, `clock=PT Mono`, `quote=Fraunces`).
+  - `axe-core`: `0` violations across `6` routes × `2` themes (`12` sweeps) locally.
+  - Regressions: `verify-seo.mjs` PASS (local + live `15` routes); `verify-b1.mjs`, `verify-wheel-v3.mjs`, and `rsc-safety-net.mjs` PASS locally (live `verify-b1` / `verify-wheel-v3` timed out on cold CDN image/WebGL wait).
