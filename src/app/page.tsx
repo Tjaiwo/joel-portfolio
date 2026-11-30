@@ -53,10 +53,27 @@ function extractYear(date: string): string {
   return date.match(/\d{4}/)?.[0] ?? date;
 }
 
+const MOSAIC_SPANS = [
+  "md:col-span-2",
+  "md:col-span-1",
+  "md:col-span-1",
+  "md:col-span-1",
+  "md:col-span-2",
+  "md:col-span-1",
+  "md:col-span-1",
+  "md:col-span-1",
+  "md:col-span-2",
+] as const;
+
+const SFX_LABELS = ["ドン！", "バン！", "ゴゴ！"] as const;
+
 function ProjectCard({ project, index }: { project: CaseStudy; index: number }) {
-  const sfxLabel = index % 2 === 0 ? "ドン！" : "バン！";
+  const sfxLabel = SFX_LABELS[index % SFX_LABELS.length];
+  const spanClass = MOSAIC_SPANS[index] ?? "md:col-span-2";
   const cardContent = (
     <>
+      <span className="lp-card-halftone" aria-hidden="true" />
+      <span className="lp-card-burst" aria-hidden="true" />
       <span className="lp-card-sfx jp-accent" aria-hidden="true">
         {sfxLabel}
       </span>
@@ -107,13 +124,13 @@ function ProjectCard({ project, index }: { project: CaseStudy; index: number }) 
   );
 
   if (index < 3) {
-    return <div className="lp-card group">{cardContent}</div>;
+    return <div className={`lp-card group flex flex-col justify-between ${spanClass}`}>{cardContent}</div>;
   }
 
   return (
     <RevealOnScroll
       delayMs={40 * Math.min(index, 6)}
-      className="lp-card group"
+      className={`lp-card group flex flex-col justify-between ${spanClass}`}
     >
       {cardContent}
     </RevealOnScroll>
@@ -122,7 +139,7 @@ function ProjectCard({ project, index }: { project: CaseStudy; index: number }) 
 
 function ProjectDenseIndex({ projects }: { projects: CaseStudy[] }) {
   return (
-    <div className="manga-panel">
+    <div className="manga-gutter p-5 md:p-8">
       <div className="index-table-wrap">
       <div
         className="hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_56px_minmax(0,1.8fr)_24px] gap-4 pb-3 border-b border-dashed border-[var(--primary)] text-[11px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]"
@@ -185,12 +202,10 @@ export default function Page() {
   }));
 
   const stageSlot = (
-    <div className="manga-panel">
-      <div data-stage-grid="" className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {featuredProjects.map((project, i) => (
-          <ProjectCard key={project.slug} project={project} index={i} />
-        ))}
-      </div>
+    <div data-stage-grid="" className="grid grid-cols-1 md:grid-cols-4 gap-6">
+      {featuredProjects.map((project, i) => (
+        <ProjectCard key={project.slug} project={project} index={i} />
+      ))}
     </div>
   );
 
@@ -220,11 +235,11 @@ export default function Page() {
 
       <section className="lp-section !pt-[100px] lg:!pt-[180px]">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-          <div className="flex items-baseline gap-2">
-            <RevealText as="h2" className="lp-section-label mb-0">
+          <div className="flex items-baseline gap-3">
+            <RevealText as="h2" className="lp-heading !mb-0">
               Selected work: 100% shipped by Joel
             </RevealText>
-            <span className="jp-accent text-xs text-primary" aria-hidden="true">
+            <span className="jp-accent text-sm font-black text-primary" aria-hidden="true">
               実績
             </span>
           </div>

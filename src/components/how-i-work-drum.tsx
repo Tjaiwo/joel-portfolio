@@ -98,51 +98,50 @@ export function HowIWorkDrum() {
   return (
     <section
       ref={sectionRef}
-      className="drum-section border-t border-b border-dashed border-[var(--primary)]"
+      className="drum-section"
       aria-labelledby="how-i-work-heading"
     >
       <div className="drum-sticky">
-        <div className="mx-auto w-full max-w-[1400px] px-4 md:px-10">
-          <div className="manga-panel drum-flashback-panel flex w-full flex-col">
-            <div className="mb-2 flex items-center justify-between gap-4 border-b border-dashed border-[var(--border)]/40 pb-2 font-mono text-xs uppercase tracking-[0.08em]">
-              <span className="text-[var(--muted-foreground)]">
-                Process{" "}
-                <span className="jp-accent ml-2 text-[var(--primary)]" aria-hidden="true">
-                  工程
-                </span>
+        <div className="drum-speedlines" aria-hidden="true" />
+        <div className="relative z-10 mx-auto flex w-full flex-col px-5 md:px-12">
+          <div className="mb-3 flex items-center justify-between gap-4 border-b-2 border-[var(--border)] pb-2.5 font-mono text-xs uppercase tracking-[0.12em]">
+            <span className="text-[var(--muted-foreground)]">
+              CH.02 // PROCESS{" "}
+              <span className="jp-accent ml-2 font-black text-[var(--primary)]" aria-hidden="true">
+                工程
               </span>
-              <span ref={counterRef} className="text-[var(--primary)] tabular-nums">
-                {HOW_I_WORK_STEPS[0].code}
-              </span>
-            </div>
+            </span>
+            <span ref={counterRef} className="text-[var(--primary)] font-bold tabular-nums">
+              {HOW_I_WORK_STEPS[0].code}
+            </span>
+          </div>
 
-            <h2 id="how-i-work-heading" className="lp-heading !mb-3 text-center">
-              How I <em>work.</em>
-            </h2>
+          <h2 id="how-i-work-heading" className="lp-heading !mb-3 text-center">
+            How I <em>work.</em>
+          </h2>
 
-            <div className="drum-stage">
-              {HOW_I_WORK_STEPS.map((step, i) => (
-                <article
-                  key={step.number}
-                  ref={(el) => {
-                    cardRefs.current[i] = el;
-                  }}
-                  className="drum-card"
+          <div className="drum-stage">
+            {HOW_I_WORK_STEPS.map((step, i) => (
+              <article
+                key={step.number}
+                ref={(el) => {
+                  cardRefs.current[i] = el;
+                }}
+                className="drum-card"
+              >
+                <p className="mb-2 font-mono text-[22px] leading-none text-[var(--primary)] tabular-nums">
+                  {step.number}
+                </p>
+                <h3
+                  className="text-[28px] font-normal leading-[1.06] uppercase tracking-[0.04em] text-[var(--foreground)] sm:text-[40px] lg:text-[48px]"
                 >
-                  <p className="mb-2 font-mono text-[22px] leading-none text-[var(--primary)] tabular-nums">
-                    {step.number}
-                  </p>
-                  <h3
-                    className="text-[28px] font-normal leading-[1.06] uppercase tracking-[0.05em] text-[var(--foreground)] sm:text-[40px] lg:text-[48px]"
-                  >
-                    {step.title}
-                  </h3>
-                  <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
-                    {step.body}
-                  </p>
-                </article>
-              ))}
-            </div>
+                  {step.title}
+                </h3>
+                <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--muted-foreground)] sm:text-base">
+                  {step.body}
+                </p>
+              </article>
+            ))}
           </div>
         </div>
       </div>

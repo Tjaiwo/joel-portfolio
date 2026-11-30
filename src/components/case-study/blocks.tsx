@@ -2,26 +2,42 @@ import type { CaseStudyBlock } from "@/data/case-studies";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { RevealText } from "@/components/reveal-text";
 
-export function BlockRenderer({ block }: { block: CaseStudyBlock; index: number }) {
+function panelAlign(index: number): string {
+  return index % 2 === 0 ? "lg:mr-auto lg:w-[82%]" : "lg:ml-auto lg:w-[82%]";
+}
+
+function PanelCounter({ index }: { index: number }) {
+  return (
+    <span
+      className="mb-3 inline-block font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--primary)]"
+      aria-hidden="true"
+    >
+      PANEL {String(index + 1).padStart(2, "0")}
+    </span>
+  );
+}
+
+export function BlockRenderer({ block, index }: { block: CaseStudyBlock; index: number }) {
   switch (block.type) {
-    case "text": return <TextBlock block={block} />;
-    case "text-image": return <TextImageBlock block={block} />;
-    case "image": return <ImageBlock block={block} />;
-    case "gallery": return <GalleryBlock block={block} />;
-    case "quote": return <QuoteBlock block={block} />;
-    case "stats": return <StatsBlock block={block} />;
+    case "text": return <TextBlock block={block} index={index} />;
+    case "text-image": return <TextImageBlock block={block} index={index} />;
+    case "image": return <ImageBlock block={block} index={index} />;
+    case "gallery": return <GalleryBlock block={block} index={index} />;
+    case "quote": return <QuoteBlock block={block} index={index} />;
+    case "stats": return <StatsBlock block={block} index={index} />;
     default: return null;
   }
 }
 
-function TextBlock({ block }: { block: Extract<CaseStudyBlock, { type: "text" }> }) {
+function TextBlock({ block, index }: { block: Extract<CaseStudyBlock, { type: "text" }>; index: number }) {
   return (
-    <section id={block.id} className="manga-panel w-full scroll-mt-20 p-6 sm:p-10">
-      <RevealText as="h2" className="text-3xl font-normal uppercase tracking-[0.05em] sm:text-4xl mb-6">
+    <section id={block.id} className={`manga-gutter w-full scroll-mt-20 p-6 sm:p-10 ${panelAlign(index)}`}>
+      <PanelCounter index={index} />
+      <RevealText as="h2" className="text-3xl font-normal uppercase tracking-[0.02em] sm:text-5xl mb-6">
         {block.heading}
       </RevealText>
       <RevealOnScroll>
-        <div className="space-y-6 text-base lg:text-[22px] leading-relaxed text-muted-foreground">
+        <div className="space-y-6 text-base lg:text-[20px] leading-relaxed text-muted-foreground">
           {block.body.map((para, i) => (<p key={i}>{para}</p>))}
         </div>
       </RevealOnScroll>
@@ -29,65 +45,67 @@ function TextBlock({ block }: { block: Extract<CaseStudyBlock, { type: "text" }>
   );
 }
 
-function TextImageBlock({ block }: { block: Extract<CaseStudyBlock, { type: "text-image" }> }) {
+function TextImageBlock({ block, index }: { block: Extract<CaseStudyBlock, { type: "text-image" }>; index: number }) {
   return (
-    <section id={block.id} className="manga-panel w-full scroll-mt-20 space-y-8 p-6 sm:p-10">
+    <section id={block.id} className={`manga-gutter w-full scroll-mt-20 space-y-8 p-6 sm:p-10 ${panelAlign(index)}`}>
       <div>
-        <RevealText as="h2" className="text-3xl font-normal uppercase tracking-[0.05em] sm:text-4xl mb-6">
+        <PanelCounter index={index} />
+        <RevealText as="h2" className="text-3xl font-normal uppercase tracking-[0.02em] sm:text-5xl mb-6">
           {block.heading}
         </RevealText>
         <RevealOnScroll>
-          <div className="space-y-6 text-base lg:text-[22px] leading-relaxed text-muted-foreground">
+          <div className="space-y-6 text-base lg:text-[20px] leading-relaxed text-muted-foreground">
             {block.body.map((para, i) => (<p key={i}>{para}</p>))}
           </div>
         </RevealOnScroll>
       </div>
-      <RevealOnScroll as="figure" className="overflow-hidden border-2 border-border">
+      <RevealOnScroll as="figure" className="overflow-hidden border-4 border-border">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={block.image.src} alt={block.image.alt} className="w-full h-auto object-cover" loading="lazy" />
         </div>
         {block.image.caption && (
-          <figcaption className="border-t-2 border-border px-4 py-3 text-sm text-muted-foreground">{block.image.caption}</figcaption>
+          <figcaption className="border-t-4 border-border px-4 py-3 text-sm text-muted-foreground">{block.image.caption}</figcaption>
         )}
       </RevealOnScroll>
     </section>
   );
 }
 
-function ImageBlock({ block }: { block: Extract<CaseStudyBlock, { type: "image" }> }) {
+function ImageBlock({ block, index }: { block: Extract<CaseStudyBlock, { type: "image" }>; index: number }) {
   return (
-    <section className="manga-panel w-full !p-3 sm:!p-4">
-      <RevealOnScroll as="figure" className="relative overflow-hidden border border-border">
+    <section className={`manga-gutter w-full !p-3 sm:!p-4 ${panelAlign(index)}`}>
+      <RevealOnScroll as="figure" className="relative overflow-hidden border-2 border-border">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={block.src} alt={block.alt} className="w-full h-auto object-cover" loading="lazy" />
         {block.caption && (
-          <figcaption className="border-t border-border px-4 py-3 text-sm text-muted-foreground">{block.caption}</figcaption>
+          <figcaption className="border-t-2 border-border px-4 py-3 text-sm text-muted-foreground">{block.caption}</figcaption>
         )}
       </RevealOnScroll>
     </section>
   );
 }
 
-function GalleryBlock({ block }: { block: Extract<CaseStudyBlock, { type: "gallery" }> }) {
+function GalleryBlock({ block, index }: { block: Extract<CaseStudyBlock, { type: "gallery" }>; index: number }) {
   const cols = block.columns || 3;
   const colClass = cols === 2 ? "sm:grid-cols-2" : "sm:grid-cols-2 lg:grid-cols-3";
   return (
-    <section id={block.id} className="manga-panel w-full scroll-mt-20 p-6 sm:p-10">
+    <section id={block.id} className={`manga-gutter w-full scroll-mt-20 p-6 sm:p-10 ${panelAlign(index)}`}>
+      <PanelCounter index={index} />
       <div className={"grid gap-5 " + colClass}>
         {block.images.map((img, i) => (
           <RevealOnScroll
             key={img.src}
             as="figure"
             delayMs={100 * i}
-            className="border-2 border-border overflow-hidden"
+            className="border-4 border-border overflow-hidden"
           >
             <div className="overflow-hidden">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={img.src} alt={img.alt} className="w-full h-auto object-cover" loading="lazy" />
             </div>
             {img.caption && (
-              <figcaption className="px-4 py-3 text-xs text-muted-foreground border-t-2 border-border">
+              <figcaption className="px-4 py-3 text-xs text-muted-foreground border-t-4 border-border">
                 {img.caption}
               </figcaption>
             )}
@@ -98,11 +116,12 @@ function GalleryBlock({ block }: { block: Extract<CaseStudyBlock, { type: "galle
   );
 }
 
-function QuoteBlock({ block }: { block: Extract<CaseStudyBlock, { type: "quote" }> }) {
+function QuoteBlock({ block, index }: { block: Extract<CaseStudyBlock, { type: "quote" }>; index: number }) {
   return (
-    <section className="manga-panel relative w-full overflow-hidden scroll-mt-20 p-6 sm:p-10">
-      <div className="screentone" aria-hidden="true" />
+    <section className={`manga-gutter relative w-full overflow-hidden scroll-mt-20 p-6 sm:p-10 ${panelAlign(index)}`}>
+      <div className="halftone" aria-hidden="true" />
       <div className="relative z-10">
+        <PanelCounter index={index} />
         <RevealOnScroll
           as="blockquote"
           className="text-2xl font-medium leading-snug sm:text-3xl lg:text-[32px] italic"
@@ -116,11 +135,12 @@ function QuoteBlock({ block }: { block: Extract<CaseStudyBlock, { type: "quote" 
   );
 }
 
-function StatsBlock({ block }: { block: Extract<CaseStudyBlock, { type: "stats" }> }) {
+function StatsBlock({ block, index }: { block: Extract<CaseStudyBlock, { type: "stats" }>; index: number }) {
   return (
-    <section id={block.id} className="manga-panel w-full scroll-mt-20 p-6 sm:p-10">
+    <section id={block.id} className={`manga-gutter w-full scroll-mt-20 p-6 sm:p-10 ${panelAlign(index)}`}>
+      <PanelCounter index={index} />
       {block.heading && (
-        <RevealText as="h2" className="text-3xl font-normal uppercase tracking-[0.05em] sm:text-4xl mb-8">
+        <RevealText as="h2" className="text-3xl font-normal uppercase tracking-[0.02em] sm:text-5xl mb-8">
           {block.heading}
         </RevealText>
       )}
@@ -129,7 +149,7 @@ function StatsBlock({ block }: { block: Extract<CaseStudyBlock, { type: "stats" 
           <RevealOnScroll
             key={stat.label}
             delayMs={100 * i}
-            className="border-2 border-border p-5 sm:p-6"
+            className="border-4 border-border p-5 sm:p-6 bg-background"
           >
             <div className="text-3xl font-bold tracking-tight tabular-nums sm:text-4xl" style={{ fontFamily: "var(--font-sans)" }}>
               {stat.value}

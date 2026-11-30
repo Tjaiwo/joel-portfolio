@@ -112,25 +112,25 @@ export default function AboutPage() {
       <JsonLd schema={profilePageSchema} />
       <JsonLd schema={aboutBreadcrumbSchema} />
       {/* Hero */}
-      <section className="lp-content mb-20 max-w-[1200px]">
-        <h1 className="lp-heading" style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)", lineHeight: "1.2", letterSpacing: "0", marginTop: "2rem" }}>
-          I am more than a freelance web developer. I operate as a full-service 
-          <span className="inline-flex items-center justify-center mx-3 px-5 py-1 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-[clamp(1.2rem,3vw,2.2rem)] align-middle -translate-y-1 shadow-sm font-medium">
+      <section className="lp-content mb-20">
+        <h1 className="lp-heading" style={{ fontSize: "clamp(2.25rem, 5.2vw, 4.25rem)", lineHeight: "1.06", letterSpacing: "0.01em", marginTop: "2rem" }}>
+          I am more than a freelance web developer. I operate as a full-service{" "}
+          <span className="inline-flex items-center justify-center mx-2 px-4 py-1 border-2 border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] text-[clamp(1.2rem,3vw,2.2rem)] align-middle -translate-y-1 shadow-[4px_4px_0_var(--border)] font-normal">
             digital studio
-          </span>
+          </span>{" "}
           building fast, reliable websites for growing brands.
         </h1>
-        <a href="/contact" className="inline-flex items-center gap-2 mt-8 text-primary underline decoration-dotted underline-offset-4 text-lg">
+        <a href="/contact" className="inline-flex items-center gap-2 mt-8 text-primary underline decoration-dotted underline-offset-4 text-lg font-medium">
           Work with me →
         </a>
       </section>
 
       {/* Founder Profile */}
-      <section className="lp-content mb-32 pt-8">
-        <div className="grid md:grid-cols-12 gap-12 items-start">
-          <div className="md:col-span-5">
+      <section className="lp-content mb-28 pt-4">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-0 items-start">
+          <div className="md:col-start-1 md:col-span-5 md:row-start-1 relative z-20 md:mt-6">
             <div
-              className="manga-panel relative overflow-hidden bg-card !p-2"
+              className="manga-gutter relative overflow-hidden bg-card !p-2"
               style={{ boxShadow: "10px 10px 0px var(--border)" }}
             >
               <Image
@@ -146,22 +146,24 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="md:col-span-7 manga-panel space-y-6 text-lg text-muted-foreground leading-relaxed">
-            <RevealText as="h2" className="text-4xl md:text-6xl text-foreground mb-8">
-              Hey! I&apos;m Joel.
-            </RevealText>
-            <p>
-              I'm a web developer based in Lagos, Nigeria. For the past 10 years I've been building custom WordPress and Next.js websites for clients across e-commerce, education, real estate, media, and personal branding.
-            </p>
-            <p>
-              My work is about <em>clarity over cleverness</em>. The fastest path to a happy client isn't a fancier design, it's a clearer one. Every decision I make is measured against the business goal: reducing reliance on brokers, enabling direct customer acquisition, making the work visible.
-            </p>
-            <p>
-              I've shipped 50+ freelance projects with a 95% client satisfaction rate. Nine of those are featured on this site as full case studies. Each one shipped, measured, and documented.
-            </p>
-            <p>
-              When I'm not coding, I'm reading, walking, or scheming about the next project. Let's build something useful.
-            </p>
+          <div className="md:col-start-5 md:col-span-8 md:row-start-1 relative z-10 manga-panel text-lg text-muted-foreground leading-relaxed">
+            <div className="md:pl-36 lg:pl-44 xl:pl-52 space-y-6">
+              <RevealText as="h2" className="text-4xl md:text-6xl text-foreground mb-8">
+                Hey! I&apos;m Joel.
+              </RevealText>
+              <p>
+                I'm a web developer based in Lagos, Nigeria. For the past 10 years I've been building custom WordPress and Next.js websites for clients across e-commerce, education, real estate, media, and personal branding.
+              </p>
+              <p>
+                My work is about <em>clarity over cleverness</em>. The fastest path to a happy client isn't a fancier design, it's a clearer one. Every decision I make is measured against the business goal: reducing reliance on brokers, enabling direct customer acquisition, making the work visible.
+              </p>
+              <p>
+                I've shipped 50+ freelance projects with a 95% client satisfaction rate. Nine of those are featured on this site as full case studies. Each one shipped, measured, and documented.
+              </p>
+              <p>
+                When I'm not coding, I'm reading, walking, or scheming about the next project. Let's build something useful.
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -170,10 +172,16 @@ export default function AboutPage() {
       <IndustriesMarquee />
 
       {/* Services */}
-      <section className="lp-section border-t border-dashed border-primary bg-card/20">
+      <section className="lp-section relative overflow-hidden border-t-4 border-[var(--border)] bg-card/30">
+        <span
+          className="jp-accent pointer-events-none select-none absolute right-6 top-4 text-[7rem] md:text-[11rem] font-black leading-none text-foreground opacity-[0.06]"
+          aria-hidden="true"
+        >
+          能
+        </span>
         <p className="lp-section-label">
           Capabilities{" "}
-          <span className="jp-accent ml-2 text-primary" aria-hidden="true">能力</span>
+          <span className="jp-accent ml-2 font-black text-primary" aria-hidden="true">能力</span>
         </p>
         <RevealText as="h2" className="lp-heading">What I can do for you.</RevealText>
         
@@ -197,10 +205,16 @@ export default function AboutPage() {
       </section>
 
       {/* Experience */}
-      <section className="lp-section border-t border-dashed border-primary">
+      <section className="lp-section relative overflow-hidden border-t-4 border-[var(--border)]">
+        <span
+          className="jp-accent pointer-events-none select-none absolute right-6 top-4 text-[7rem] md:text-[11rem] font-black leading-none text-foreground opacity-[0.06]"
+          aria-hidden="true"
+        >
+          経
+        </span>
         <p className="lp-section-label">
           Experience{" "}
-          <span className="jp-accent ml-2 text-primary" aria-hidden="true">経歴</span>
+          <span className="jp-accent ml-2 font-black text-primary" aria-hidden="true">経歴</span>
         </p>
         <RevealText as="h2" className="lp-heading">Where I&apos;ve worked.</RevealText>
 
@@ -236,10 +250,16 @@ export default function AboutPage() {
       </section>
 
       {/* Education */}
-      <section className="lp-section border-t border-dashed border-primary">
+      <section className="lp-section relative overflow-hidden border-t-4 border-[var(--border)]">
+        <span
+          className="jp-accent pointer-events-none select-none absolute right-6 top-4 text-[7rem] md:text-[11rem] font-black leading-none text-foreground opacity-[0.06]"
+          aria-hidden="true"
+        >
+          学
+        </span>
         <p className="lp-section-label">
           Education{" "}
-          <span className="jp-accent ml-2 text-primary" aria-hidden="true">学歴</span>
+          <span className="jp-accent ml-2 font-black text-primary" aria-hidden="true">学歴</span>
         </p>
         <RevealText as="h2" className="lp-heading">Where I studied.</RevealText>
         <div className="grid md:grid-cols-4 gap-4 mt-8">
@@ -252,10 +272,16 @@ export default function AboutPage() {
       </section>
 
       {/* Skills */}
-      <section className="lp-section border-t border-dashed border-primary">
+      <section className="lp-section relative overflow-hidden border-t-4 border-[var(--border)]">
+        <span
+          className="jp-accent pointer-events-none select-none absolute right-6 top-4 text-[7rem] md:text-[11rem] font-black leading-none text-foreground opacity-[0.06]"
+          aria-hidden="true"
+        >
+          技
+        </span>
         <p className="lp-section-label">
           Skills{" "}
-          <span className="jp-accent ml-2 text-primary" aria-hidden="true">技術</span>
+          <span className="jp-accent ml-2 font-black text-primary" aria-hidden="true">技術</span>
         </p>
         <RevealText as="h2" className="lp-heading">What I work with.</RevealText>
 

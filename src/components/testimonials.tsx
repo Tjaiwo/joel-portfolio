@@ -21,10 +21,10 @@ const TESTIMONIALS = [
 
 export function Testimonials() {
   return (
-    <section className="lp-section border-t border-dashed border-primary">
+    <section className="lp-section border-t-4 border-[var(--border)]">
       <p className="lp-section-label">
-        People talk*{" "}
-        <span className="jp-accent ml-2 text-primary" aria-hidden="true">
+        CH.04 // PEOPLE TALK*{" "}
+        <span className="jp-accent ml-2 font-black text-primary" aria-hidden="true">
           評価
         </span>
       </p>
@@ -33,17 +33,19 @@ export function Testimonials() {
         <em>client collaborations.</em>
       </RevealText>
 
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-3 gap-8">
         {TESTIMONIALS.map((t, i) => (
           <RevealOnScroll
             key={t.name}
             delayMs={100 * i}
-            className="manga-speech-bubble"
+            className="manga-shout-wrap"
           >
-            <p className="lp-testimonial-quote">&ldquo;{t.quote}&rdquo;</p>
-            <div className="lp-testimonial-attribution">
-              <span className="lp-testimonial-name">{t.name}</span>
-              <span className="lp-testimonial-role">{t.role}</span>
+            <div className="manga-shout-bubble">
+              <p className="lp-testimonial-quote">&ldquo;{t.quote}&rdquo;</p>
+              <div className="lp-testimonial-attribution">
+                <span className="lp-testimonial-name">{t.name}</span>
+                <span className="lp-testimonial-role">{t.role}</span>
+              </div>
             </div>
           </RevealOnScroll>
         ))}
