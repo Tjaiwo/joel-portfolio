@@ -472,3 +472,27 @@ Branch `design/manga-phase-2` (`dec7d5f`) merged `--no-ff` into `main` at **`e62
   - `tsc --noEmit` & `npm run build` PASS (`21/21` static pages).
   - `verify-b6b.mjs` PASS (`0` overflow at `1440×900` and `390×844` on `/`, `/about`, `/projects/elin-group`; `0` axe violations on dark + light; all Phase 1 & Phase 2 checks verified).
   - Regressions (local): `verify-seo.mjs` PASS (`15` routes), `verify-wheel-v3.mjs` PASS (`20` axe sweeps + drag/entry/falloff/wrap), `rsc-safety-net.mjs` PASS (`16` axe sweeps + drum + reduced-motion), `verify-b1.mjs` PASS.
+
+---
+
+## Tier B7 — Total Structural Manga Redesign
+
+Branch `design/structural-manga` (`c29fa7f`) merged `--no-ff` into `main` at **`43cab23`** (Vercel Production `DEP 8177726592`).
+
+- **Typography & Global Canvas:**
+  - Replaced `Bangers` and `Comic Neue` with **`Anton`** (`--font-manga-heading`) and **`Inter Tight`** (`--font-sans`) body text, plus **`Noto Sans JP`** (`700`, `900`) in `src/app/layout.tsx#L3-L37`.
+  - High-contrast manga palette (`:root` `#FAFAF8` / `#0A0A0A`, `--primary: #9A3221`, `--accent: #1E5C34`; `.dark` `#0A0A0A` / `#FAFAF8`, `--primary: #E06B56`, `--accent: #3BA662`), sharp `.manga-gutter`, `.halftone`, zero soft shadows / zero rounded corners (`src/app/globals.css#L48-L120`, `#L1041-L1078`).
+  - Updated WebGL `paperTone` fallbacks in `src/components/project-hover-preview.tsx#L91` (`#FAFAF8` / `#0A0A0A`) and favicons (`src/app/icon.svg`, `src/app/apple-icon.svg`).
+- **Homepage Asymmetric Manga Panelling:**
+  - **Hero:** Full-bleed diagonal split (`clip-path: polygon(...)`) with horizontal `Anton` display left and overlapping `#0A0A0A` halftone `[JA]` / `設計と実装` monogram right (`src/components/editorial-hero.tsx#L1-L58`).
+  - **Drum:** Full-bleed `#0A0A0A` action panel with diagonal `.drum-speedlines` backdrop and intact 3D drum math (`src/components/how-i-work-drum.tsx#L98-L149`, `src/app/globals.css#L834-L876`).
+  - **Projects Mosaic:** Full-bleed 4-column comic grid (`2+1+1 / 1+2+1 / 1+1+2`) with `.manga-gutter`, `.lp-card-halftone` inactive overlay, radial speed-line hover burst (`.lp-card-burst`), and weight-900 JP SFX (`ドン！`, `バン！`, `ゴゴ！`) (`src/app/page.tsx#L56-L138`, `#L204-L210`).
+  - **Testimonials:** Jagged polygonal `.manga-shout-wrap` / `.manga-shout-bubble` containers (`src/components/testimonials.tsx#L36-L50`, `src/app/globals.css#L1080-L1148`).
+- **Case Studies, About & Route Curtain HUD:**
+  - Case study diagonal split hero (`src/components/case-study/hero.tsx#L19-L108`) and alternating left/right comic blocks with `PANEL 01..` counters (`src/components/case-study/blocks.tsx#L5-L157`, `src/app/projects/[slug]/page.tsx#L117`).
+  - `/about` overlapping portrait-over-bio panels (`src/app/about/page.tsx#L129-L168`) and faint Kanji section backdrops `能`, `経`, `学`, `技` (`L175-L290`).
+  - Hard diagonal `clipPath` page-turn swipe on `RouteCurtain` with `[JA]` and `Anton` destination display (`src/components/route-curtain.tsx#L160-L197`, `src/app/globals.css#L909-L929`).
+- **Verification:**
+  - `tsc --noEmit` & `npm run build` PASS (`21/21` static pages).
+  - `verify-b7.mjs` PASS (`Anton` `h1`, `Inter Tight` body, `#FAFAF8`/`#0A0A0A`, `polygon` clip-path, 4-col mosaic, `borderRadius: 0px`, 0 horizontal overflow on desktop & `390×844` mobile, 0 axe violations across dark + light).
+  - Regressions (local `127.0.0.1:3099`): `verify-wheel-v3.mjs` PASS (`20` axe sweeps + entry/drag/falloff/wrap), `verify-seo.mjs` PASS (`15` routes + `12` axe sweeps), `rsc-safety-net.mjs` PASS (`16` axe sweeps + drum + reduced-motion), `verify-b1.mjs` PASS (WebGL shader + warp + AbortController + fallback).
