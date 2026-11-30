@@ -164,7 +164,8 @@ export function ProjectWheel({ projects }: { projects: WheelProject[] }) {
     let prevNow = performance.now();
 
     const tick = (now: number) => {
-      const dt = Math.min(0.05, Math.max(0.001, (now - prevNow) / 1000));
+      const rawDtMs = now - prevNow;
+      const dt = Math.min(0.05, Math.max(0.001, rawDtMs / 1000));
       prevNow = now;
 
       let next = currentAngleRef.current;
@@ -172,7 +173,7 @@ export function ProjectWheel({ projects }: { projects: WheelProject[] }) {
       if (isDraggingRef.current) {
         next = targetAngleRef.current;
       } else if (isEntryRef.current) {
-        entryElapsedRef.current += dt * 1000;
+        entryElapsedRef.current += Math.min(200, Math.max(1, rawDtMs));
         const progress = clamp01(entryElapsedRef.current / ENTRY_DURATION_MS);
         const eased = 1 - Math.pow(1 - progress, 2.5);
         next = ENTRY_START_ANGLE + (0 - ENTRY_START_ANGLE) * eased;

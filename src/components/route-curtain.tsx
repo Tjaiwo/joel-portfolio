@@ -163,31 +163,33 @@ export function RouteCurtain({
           role="presentation"
           aria-hidden="true"
           data-visible="true"
-          initial={{ opacity: 0 }}
+          initial={{ opacity: 1, clipPath: "polygon(0 0, 0 0, -20% 100%, -20% 100%)" }}
           animate={{
             opacity: 1,
+            clipPath: "polygon(0 0, 120% 0, 100% 100%, -20% 100%)",
             transition: { duration: IN_DURATION, ease: easings.editorial },
           }}
           exit={{
-            opacity: 0,
+            opacity: 1,
+            clipPath: "polygon(120% 0, 120% 0, 100% 100%, 100% 100%)",
             transition: { duration: OUT_DURATION, ease: easings.editorial },
           }}
         >
           <m.span
             className="route-curtain-label"
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, x: -24 }}
             animate={{
               opacity: 1,
-              y: 0,
+              x: 0,
               transition: { duration: IN_DURATION, ease: easings.editorial },
             }}
             exit={{
               opacity: 0,
-              y: -6,
-              transition: { duration: 0.2, ease: easings.editorial },
+              x: 24,
+              transition: { duration: 0.18, ease: easings.editorial },
             }}
           >
-            <span className="text-[var(--primary)]">[JA]</span>
+            <span className="text-[#E06B56]">[JA]</span>
             <span className="opacity-40">/</span>
             <span>{curtain.label}</span>
           </m.span>
