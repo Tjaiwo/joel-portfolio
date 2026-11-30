@@ -144,7 +144,7 @@ export default function AboutPage() {
           </div>
 
           <div className="md:col-span-7 space-y-6 text-lg text-muted-foreground leading-relaxed pt-4 md:pt-12">
-            <RevealText as="h2" className="text-4xl md:text-6xl text-foreground mb-10" style={{ fontFamily: "var(--font-serif)", fontStyle: "italic" }}>
+            <RevealText as="h2" className="text-4xl md:text-6xl text-foreground mb-10">
               Hey! I&apos;m Joel.
             </RevealText>
             <p>

@@ -127,8 +127,7 @@ export function HowIWorkDrum() {
                   {step.number}
                 </p>
                 <h3
-                  className="font-sans text-[28px] font-medium leading-[1.06] tracking-tight text-[var(--foreground)] sm:text-[40px] lg:text-[48px]"
-                  style={{ fontFamily: "var(--font-sans)" }}
+                  className="text-[28px] font-normal leading-[1.06] uppercase tracking-[0.05em] text-[var(--foreground)] sm:text-[40px] lg:text-[48px]"
                 >
                   {step.title}
                 </h3>

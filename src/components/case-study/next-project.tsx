@@ -28,8 +28,7 @@ export function NextProject({
                   <span>Archived case study</span>
                 </p>
                 <h2
-                  className="flex items-center gap-3 font-sans text-[28px] font-medium leading-[1.08] tracking-tight sm:text-[40px] lg:text-[48px]"
-                  style={{ fontFamily: "var(--font-sans)" }}
+                  className="flex items-center gap-3 text-[28px] font-normal uppercase leading-[1.06] tracking-[0.05em] sm:text-[40px] lg:text-[48px]"
                 >
                   <span>Back to archive</span>
                   <span className="next-project-arrow inline-flex items-center" aria-hidden="true">
@@ -65,8 +64,7 @@ export function NextProject({
                 </span>
               </p>
               <h2
-                className="font-sans text-[28px] font-medium leading-[1.08] tracking-tight sm:text-[40px] lg:text-[48px]"
-                style={{ fontFamily: "var(--font-sans)" }}
+                className="text-[28px] font-normal uppercase leading-[1.06] tracking-[0.05em] sm:text-[40px] lg:text-[48px]"
               >
                 {next.title}
               </h2>

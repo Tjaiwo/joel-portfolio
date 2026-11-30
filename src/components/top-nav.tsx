@@ -139,7 +139,7 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
                       ? "text-primary"
                       : "text-muted-foreground hover:text-foreground"
                   }`}
-                  style={{ fontFamily: "var(--font-mono)" }}
+                  style={{ fontFamily: "var(--font-sans)" }}
                 >
                   {item.label}
                 </Link>
@@ -249,7 +249,7 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
                       className={`block py-4 text-2xl font-medium uppercase tracking-[0.04em] transition-colors ${
                         isActive ? "text-[var(--primary)] underline decoration-dashed underline-offset-8" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                       }`}
-                      style={{ fontFamily: "var(--font-mono)" }}
+                      style={{ fontFamily: "var(--font-sans)" }}
                     >
                       {item.label}
                     </Link>

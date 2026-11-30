@@ -22,8 +22,7 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
           <div className="min-w-0">
             <p className="lp-section-label mb-3">Case Study</p>
             <h1
-              className="font-sans text-4xl font-medium tracking-tight leading-[1.06] text-[var(--foreground)] sm:text-5xl lg:text-6xl"
-              style={{ fontFamily: "var(--font-sans)" }}
+              className="text-4xl font-normal uppercase tracking-[0.05em] leading-[1.02] text-[var(--foreground)] sm:text-5xl lg:text-6xl"
             >
               {cs.title}
             </h1>
