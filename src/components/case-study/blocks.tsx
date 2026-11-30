@@ -17,11 +17,11 @@ export function BlockRenderer({ block }: { block: CaseStudyBlock; index: number 
 function TextBlock({ block }: { block: Extract<CaseStudyBlock, { type: "text" }> }) {
   return (
     <section id={block.id} className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-12 scroll-mt-20">
-      <RevealText as="h2" className="text-3xl font-medium tracking-tight sm:text-4xl mb-8" style={{ fontFamily: "var(--font-sans)" }}>
+      <RevealText as="h2" className="text-3xl font-normal uppercase tracking-[0.05em] sm:text-4xl mb-8">
         {block.heading}
       </RevealText>
       <RevealOnScroll>
-        <div className="space-y-6 text-base lg:text-[24px] leading-relaxed text-muted-foreground" style={{ letterSpacing: "-2px", wordSpacing: "-2px" }}>
+        <div className="space-y-6 text-base lg:text-[22px] leading-relaxed text-muted-foreground">
           {block.body.map((para, i) => (<p key={i}>{para}</p>))}
         </div>
       </RevealOnScroll>
@@ -33,11 +33,11 @@ function TextImageBlock({ block }: { block: Extract<CaseStudyBlock, { type: "tex
   return (
     <section id={block.id} className="scroll-mt-20">
       <div className="mx-auto max-w-6xl px-6 py-16 sm:py-20 lg:px-12">
-        <RevealText as="h2" className="text-3xl font-medium tracking-tight sm:text-4xl mb-8" style={{ fontFamily: "var(--font-sans)" }}>
+        <RevealText as="h2" className="text-3xl font-normal uppercase tracking-[0.05em] sm:text-4xl mb-8">
           {block.heading}
         </RevealText>
         <RevealOnScroll>
-          <div className="space-y-6 text-base lg:text-[24px] leading-relaxed text-muted-foreground mb-12" style={{ letterSpacing: "-2px", wordSpacing: "-2px" }}>
+          <div className="space-y-6 text-base lg:text-[22px] leading-relaxed text-muted-foreground mb-12">
             {block.body.map((para, i) => (<p key={i}>{para}</p>))}
           </div>
         </RevealOnScroll>
@@ -122,7 +122,7 @@ function StatsBlock({ block }: { block: Extract<CaseStudyBlock, { type: "stats" 
     <section id={block.id} className="border-t border-dashed border-primary scroll-mt-20">
       <div className="mx-auto max-w-5xl px-6 py-16 sm:py-20 lg:px-12">
         {block.heading && (
-          <RevealText as="h2" className="text-3xl font-medium tracking-tight sm:text-4xl mb-10" style={{ fontFamily: "var(--font-sans)" }}>
+          <RevealText as="h2" className="text-3xl font-normal uppercase tracking-[0.05em] sm:text-4xl mb-10">
             {block.heading}
           </RevealText>
         )}

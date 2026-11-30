@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { PT_Mono, Inter_Tight, Fraunces } from "next/font/google";
+import { Bangers, Comic_Neue, Noto_Sans_JP, PT_Mono, Inter_Tight, Fraunces } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -21,6 +21,28 @@ import {
   STUDIO_NAME,
   WEBSITE_ID,
 } from "@/lib/seo";
+
+const bangers = Bangers({
+  variable: "--font-manga-heading",
+  subsets: ["latin"],
+  weight: ["400"],
+});
+
+const comicNeue = Comic_Neue({
+  variable: "--font-manga-body",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  preload: false,
+  display: "swap",
+});
+
+const notoSansJp = Noto_Sans_JP({
+  variable: "--font-manga-jp",
+  subsets: ["latin"],
+  weight: ["700"],
+  preload: false,
+  display: "swap",
+});
 
 const interTight = Inter_Tight({
   variable: "--font-sans",
@@ -122,7 +144,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${interTight.variable} ${ptMono.variable} ${fraunces.variable}`}
+      className={`${bangers.variable} ${comicNeue.variable} ${notoSansJp.variable} ${interTight.variable} ${ptMono.variable} ${fraunces.variable}`}
       style={motionCssVars as CSSProperties}
       suppressHydrationWarning
     >

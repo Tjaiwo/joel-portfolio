@@ -46,56 +46,74 @@
 @source not "../components/ui/tooltip.tsx";
 
 :root {
-  --background: #DDA165;
-  --foreground: #3B0E07;
-  --card: #F6E1CB;
-  --card-foreground: #3B0E07;
-  --primary: #144826;
-  --primary-foreground: #FAFAF8;
-  --secondary: #E7B78A;
-  --secondary-foreground: #3B0E07;
-  --muted: #D4975E;
-  --muted-foreground: #4E160C;
-  --accent: #E7B78A;
-  --accent-foreground: #3B0E07;
-  --border: #B87A4A;
-  --input: #B87A4A;
-  --ring: #144826;
-  --popover: #F6E1CB;
-  --popover-foreground: #3B0E07;
+  --background: #F2D0A4;
+  --foreground: #1A1A1A;
+  --card: #F7DFBF;
+  --card-foreground: #1A1A1A;
+  --primary: #9A3221;
+  --primary-foreground: #F2D0A4;
+  --secondary: #FBEAD2;
+  --secondary-foreground: #1A1A1A;
+  --muted: #E3B884;
+  --muted-foreground: #5E3A2E;
+  --accent: #1E5C34;
+  --accent-foreground: #F2D0A4;
+  --border: #1A1A1A;
+  --input: #1A1A1A;
+  --ring: #9A3221;
+  --popover: #F7DFBF;
+  --popover-foreground: #1A1A1A;
 }
 
 .dark {
-  --background: #0A0A0A;
-  --foreground: #EDC092;
+  --background: #121212;
+  --foreground: #F2D0A4;
   --card: #1C1815;
-  --card-foreground: #EDC092;
-  --primary: #3BA662;
-  --primary-foreground: #0A0A0A;
+  --card-foreground: #F2D0A4;
+  --primary: #DE6852;
+  --primary-foreground: #121212;
   --secondary: #26201B;
-  --secondary-foreground: #EDC092;
-  --muted: #2A231E;
-  --muted-foreground: #EBC49F;
-  --accent: #26201B;
-  --accent-foreground: #EDC092;
-  --border: #8A3526;
-  --input: #8A3526;
-  --ring: #EDC092;
+  --secondary-foreground: #F2D0A4;
+  --muted: #221D19;
+  --muted-foreground: #A68A75;
+  --accent: #3A9E5C;
+  --accent-foreground: #121212;
+  --border: #F2D0A4;
+  --input: #F2D0A4;
+  --ring: #DE6852;
   --popover: #1C1815;
-  --popover-foreground: #EDC092;
+  --popover-foreground: #F2D0A4;
 }
 
 @layer base {
   * { border-color: var(--border); }
+  body, p, li, input, textarea {
+    font-family: var(--font-manga-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
   body {
     background-color: var(--background);
     color: var(--foreground);
-    font-family: var(--font-mono);
-    font-size: 14px;
-    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3, h4 { font-family: var(--font-sans); font-weight: 500; letter-spacing: normal; }
+  h1, h2, h3, .manga-heading {
+    font-family: var(--font-manga-heading);
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  h4 {
+    font-family: var(--font-sans);
+    font-weight: 500;
+    letter-spacing: normal;
+  }
+  nav, button, .ui-label, .badge {
+    font-family: var(--font-sans);
+  }
+  .jp-accent {
+    font-family: var(--font-manga-jp);
+  }
   em, i, .italic { font-family: var(--font-serif); font-style: italic; }
   :focus-visible {
     outline: 2px solid var(--primary);
@@ -110,7 +128,7 @@
 
 .dotted-input {
   background: transparent; border: none; border-bottom: 1px dashed var(--border);
-  padding: 8px 0; font-family: var(--font-mono); font-size: 14px;
+  padding: 8px 0; font-family: var(--font-manga-body); font-size: 16px;
   color: var(--foreground); width: 100%;
 }
 .dotted-input:focus:not(:focus-visible),
@@ -119,12 +137,12 @@
 .dotted-input::placeholder { color: var(--muted-foreground); }
 .dotted-textarea {
   background: transparent; border: 1px dashed var(--border); padding: 12px;
-  font-family: var(--font-mono); font-size: 14px; color: var(--foreground);
+  font-family: var(--font-manga-body); font-size: 16px; color: var(--foreground);
   width: 100%; resize: vertical; min-height: 120px;
 }
 .dotted-select {
   background: transparent; border: none; border-bottom: 1px dashed var(--border);
-  padding: 16px; font-family: var(--font-mono); font-size: 14px;
+  padding: 16px; font-family: var(--font-manga-body); font-size: 16px;
   color: var(--foreground); width: 100%; appearance: none; cursor: pointer;
 }
 .dotted-select option {
@@ -166,12 +184,12 @@
 @media (min-width: 768px) { .editorial-hero { padding: 7rem 2.5rem 3rem; } }
 
 .editorial-hero h1 {
-  font-family: var(--font-sans);
+  font-family: var(--font-manga-heading);
   font-size: clamp(2.1rem, 8.2vw, 5.5rem);
-  line-height: 0.85;
-  font-weight: 500;
+  line-height: 0.96;
+  font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: normal;
+  letter-spacing: 0.05em;
   text-align: left;
   white-space: pre-wrap;
   text-wrap: balance;
@@ -218,7 +236,7 @@
 .lp-card:hover { background: var(--secondary); }
 .lp-card-image { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
 .lp-card-body { padding: 1rem 1.25rem; }
-.lp-card-title { font-size: 14px; font-weight: 500; color: var(--foreground); margin-bottom: 4px; }
+.lp-card-title { font-family: var(--font-manga-heading); font-size: 20px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.05em; color: var(--foreground); margin-bottom: 4px; }
 .lp-card-url { font-size: 11px; color: var(--muted-foreground); }
 .lp-card-cta {
   display: inline-flex; align-items: center; gap: 4px; margin-top: 8px;
@@ -269,11 +287,12 @@
   color: var(--muted-foreground); margin-bottom: 0.5rem;
 }
 .lp-heading {
-  font-family: var(--font-sans);
+  font-family: var(--font-manga-heading);
   font-size: clamp(1.75rem, 4vw, 3rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: normal;
+  font-weight: 400;
+  line-height: 1.05;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   margin-bottom: 2rem;
 }
 .lp-heading em { font-style: italic; color: var(--primary); text-transform: none; }
@@ -663,15 +682,17 @@ body::before {
 }
 
 .project-wheel-title {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 20px;
-  line-height: 1.2;
+  font-family: var(--font-manga-heading);
+  font-style: normal;
+  font-size: 22px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   color: var(--foreground);
 }
 
 .project-wheel-meta {
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
   font-size: 11px;
   line-height: 1.3;
   text-transform: uppercase;
@@ -687,13 +708,17 @@ body::before {
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.4;
-  color: var(--muted-foreground);
-  opacity: 1;
+  color: #000000;
+  opacity: 0.6;
   text-align: center;
   margin-top: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   transition: opacity 0.4s var(--ease-editorial);
+}
+
+.dark .project-wheel-hint {
+  color: var(--foreground);
 }
 
 .project-wheel-hint[data-hidden="true"] {
@@ -881,4 +906,30 @@ body::before {
   .drum-stage {
     grid-template-columns: 1fr !important;
   }
+}
+
+/* Phase 1.4 Manga Panel Framework (CSS utilities only) */
+.manga-panel {
+  border: 3px solid var(--border);
+  background: var(--background);
+  box-shadow: 6px 6px 0px var(--border);
+  border-radius: 2px;
+  padding: 2rem;
+}
+
+.manga-speech-bubble {
+  background: var(--background);
+  border: 3px solid var(--border);
+  border-radius: 50% / 20%;
+  padding: 2rem;
+  position: relative;
+}
+
+.screentone {
+  background-image: radial-gradient(var(--border) 1px, transparent 1px);
+  background-size: 6px 6px;
+  opacity: 0.1;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
 }

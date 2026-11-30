@@ -6,10 +6,9 @@ export default function NotFound() {
           404
         </p>
         <h1
-          className="text-4xl font-bold tracking-tight sm:text-5xl mb-6"
-          style={{ fontFamily: "var(--font-sans)" }}
+          className="text-4xl font-normal uppercase tracking-[0.05em] sm:text-5xl mb-6"
         >
-          You found a page I haven't built yet.
+          You found a page I haven&apos;t built yet.
         </h1>
         <p className="text-muted-foreground text-base sm:text-lg leading-relaxed mb-8">
           Maybe it's in the next deploy. Or maybe it never existed. Either way, the work you're looking for is probably on the homepage.
