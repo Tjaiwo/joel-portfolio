@@ -30,42 +30,10 @@ export function CoffeeToggle({ className = "" }: { className?: string }) {
   const updateTheme = (dark: boolean) => {
     if (dark) {
       document.documentElement.classList.add("dark");
-      document.documentElement.style.setProperty("--background", "#0A0A0A");
-      document.documentElement.style.setProperty("--foreground", "#F5F5F2");
-      document.documentElement.style.setProperty("--card", "#161616");
-      document.documentElement.style.setProperty("--card-foreground", "#F5F5F2");
-      document.documentElement.style.setProperty("--primary", "#F5F5F2");
-      document.documentElement.style.setProperty("--primary-foreground", "#0A0A0A");
-      document.documentElement.style.setProperty("--muted", "#1E1E1D");
-      document.documentElement.style.setProperty("--muted-foreground", "#A5A5A0");
-      document.documentElement.style.setProperty("--secondary", "#1E1E1D");
-      document.documentElement.style.setProperty("--secondary-foreground", "#F5F5F2");
-      document.documentElement.style.setProperty("--accent", "#1E1E1D");
-      document.documentElement.style.setProperty("--accent-foreground", "#F5F5F2");
-      document.documentElement.style.setProperty("--border", "#2A2A28");
-      document.documentElement.style.setProperty("--input", "#2A2A28");
-      document.documentElement.style.setProperty("--ring", "#F5F5F2");
-      document.documentElement.style.setProperty("--popover", "#141414");
-      document.documentElement.style.setProperty("--popover-foreground", "#F5F5F2");
+      document.documentElement.style.colorScheme = "dark";
     } else {
       document.documentElement.classList.remove("dark");
-      document.documentElement.style.setProperty("--background", "#FAFAF8");
-      document.documentElement.style.setProperty("--foreground", "#0F0F0E");
-      document.documentElement.style.setProperty("--card", "#FFFFFF");
-      document.documentElement.style.setProperty("--card-foreground", "#0F0F0E");
-      document.documentElement.style.setProperty("--primary", "#0F0F0E");
-      document.documentElement.style.setProperty("--primary-foreground", "#FAFAF8");
-      document.documentElement.style.setProperty("--muted", "#F0F0EC");
-      document.documentElement.style.setProperty("--muted-foreground", "#595956");
-      document.documentElement.style.setProperty("--secondary", "#F0F0EC");
-      document.documentElement.style.setProperty("--secondary-foreground", "#0F0F0E");
-      document.documentElement.style.setProperty("--accent", "#F0F0EC");
-      document.documentElement.style.setProperty("--accent-foreground", "#0F0F0E");
-      document.documentElement.style.setProperty("--border", "#D8D8D4");
-      document.documentElement.style.setProperty("--input", "#D8D8D4");
-      document.documentElement.style.setProperty("--ring", "#0F0F0E");
-      document.documentElement.style.setProperty("--popover", "#FFFFFF");
-      document.documentElement.style.setProperty("--popover-foreground", "#0F0F0E");
+      document.documentElement.style.colorScheme = "light";
     }
   };
 

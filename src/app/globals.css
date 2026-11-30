@@ -46,43 +46,43 @@
 @source not "../components/ui/tooltip.tsx";
 
 :root {
-  --background: #FAFAF8;
-  --foreground: #0F0F0E;
-  --card: #FFFFFF;
-  --card-foreground: #0F0F0E;
-  --primary: #0F0F0E;
+  --background: #DDA165;
+  --foreground: #3B0E07;
+  --card: #F6E1CB;
+  --card-foreground: #3B0E07;
+  --primary: #144826;
   --primary-foreground: #FAFAF8;
-  --secondary: #F0F0EC;
-  --secondary-foreground: #0F0F0E;
-  --muted: #F0F0EC;
-  --muted-foreground: #595956;
-  --accent: #F0F0EC;
-  --accent-foreground: #0F0F0E;
-  --border: #D8D8D4;
-  --input: #D8D8D4;
-  --ring: #0F0F0E;
-  --popover: #FFFFFF;
-  --popover-foreground: #0F0F0E;
+  --secondary: #E7B78A;
+  --secondary-foreground: #3B0E07;
+  --muted: #D4975E;
+  --muted-foreground: #4E160C;
+  --accent: #E7B78A;
+  --accent-foreground: #3B0E07;
+  --border: #B87A4A;
+  --input: #B87A4A;
+  --ring: #144826;
+  --popover: #F6E1CB;
+  --popover-foreground: #3B0E07;
 }
 
 .dark {
   --background: #0A0A0A;
-  --foreground: #F5F5F2;
-  --card: #161616;
-  --card-foreground: #F5F5F2;
-  --primary: #F5F5F2;
+  --foreground: #EDC092;
+  --card: #1C1815;
+  --card-foreground: #EDC092;
+  --primary: #3BA662;
   --primary-foreground: #0A0A0A;
-  --secondary: #1E1E1D;
-  --secondary-foreground: #F5F5F2;
-  --muted: #1E1E1D;
-  --muted-foreground: #A5A5A0;
-  --accent: #1E1E1D;
-  --accent-foreground: #F5F5F2;
-  --border: #2A2A28;
-  --input: #2A2A28;
-  --ring: #F5F5F2;
-  --popover: #141414;
-  --popover-foreground: #F5F5F2;
+  --secondary: #26201B;
+  --secondary-foreground: #EDC092;
+  --muted: #2A231E;
+  --muted-foreground: #EBC49F;
+  --accent: #26201B;
+  --accent-foreground: #EDC092;
+  --border: #8A3526;
+  --input: #8A3526;
+  --ring: #EDC092;
+  --popover: #1C1815;
+  --popover-foreground: #EDC092;
 }
 
 @layer base {
@@ -687,8 +687,8 @@ body::before {
   font-family: var(--font-mono);
   font-size: 11px;
   line-height: 1.4;
-  color: var(--foreground);
-  opacity: 0.6;
+  color: var(--muted-foreground);
+  opacity: 1;
   text-align: center;
   margin-top: 12px;
   letter-spacing: 0.1em;

@@ -207,27 +207,26 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-[100] md:hidden flex flex-col"
-            style={{ backgroundColor: "#0A0A0A", color: "#F5F5F2" }}
+            className="fixed inset-0 z-[100] md:hidden flex flex-col bg-[var(--background)] text-[var(--foreground)]"
           >
-            <div className="flex items-center justify-between px-5 py-4 border-b border-white/10">
+            <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
               <Link
                 href="/"
                 onClick={() => setOpen(false)}
                 className="inline-flex items-center min-h-[44px] text-base"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
-                <span className="text-white">&lt;</span>
-                <span style={{ color: "#F5F5F2" }}>JA</span>
-                <span className="text-white">/&gt;</span>
+                <span className="text-[var(--primary)]">&lt;</span>
+                <span>JA</span>
+                <span className="text-[var(--primary)]">/&gt;</span>
               </Link>
               <div className="flex items-center gap-2">
-                <CoffeeToggle className="border-[#F5F5F2]/40 text-[#F5F5F2]" />
+                <CoffeeToggle className="border-[var(--border)] text-[var(--foreground)]" />
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
                   aria-label="Close menu"
-                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-white"
+                  className="inline-flex items-center justify-center min-w-[44px] min-h-[44px] text-[var(--foreground)]"
                 >
                   <X size={22} />
                 </button>
@@ -248,7 +247,7 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
                       href={item.href}
                       onClick={() => setOpen(false)}
                       className={`block py-4 text-2xl font-medium uppercase tracking-[0.04em] transition-colors ${
-                        isActive ? "text-white underline decoration-dashed underline-offset-8" : "text-white/75 hover:text-white"
+                        isActive ? "text-[var(--primary)] underline decoration-dashed underline-offset-8" : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                       }`}
                       style={{ fontFamily: "var(--font-mono)" }}
                     >
@@ -261,7 +260,7 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
               <button
                 type="button"
                 onClick={openFromMobileDrawer}
-                className="mt-4 inline-flex items-center gap-3 min-h-[44px] py-3 px-4 border border-dashed border-[#F5F5F2]/35 text-left text-sm uppercase tracking-[0.06em] text-[#F5F5F2] hover:border-white transition-colors"
+                className="mt-4 inline-flex items-center gap-3 min-h-[44px] py-3 px-4 border border-dashed border-[var(--border)] text-left text-sm uppercase tracking-[0.06em] text-[var(--foreground)] hover:border-[var(--primary)] transition-colors"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 <Search size={16} aria-hidden="true" />
@@ -269,9 +268,9 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
               </button>
             </nav>
 
-            <div className="px-5 py-6 border-t border-white/10">
+            <div className="px-5 py-6 border-t border-[var(--border)]">
               <p
-                className="text-[10px] uppercase tracking-[0.1em] text-white/75"
+                className="text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 * Coded by hand, backed by coffee
