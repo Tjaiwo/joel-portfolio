@@ -54,8 +54,12 @@ function extractYear(date: string): string {
 }
 
 function ProjectCard({ project, index }: { project: CaseStudy; index: number }) {
+  const sfxLabel = index % 2 === 0 ? "ドン！" : "バン！";
   const cardContent = (
     <>
+      <span className="lp-card-sfx jp-accent" aria-hidden="true">
+        {sfxLabel}
+      </span>
       <a
         href={project.liveUrl}
         target="_blank"
@@ -118,7 +122,8 @@ function ProjectCard({ project, index }: { project: CaseStudy; index: number }) 
 
 function ProjectDenseIndex({ projects }: { projects: CaseStudy[] }) {
   return (
-    <div className="index-table-wrap">
+    <div className="manga-panel">
+      <div className="index-table-wrap">
       <div
         className="hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_56px_minmax(0,1.8fr)_24px] gap-4 pb-3 border-b border-dashed border-[var(--primary)] text-[11px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]"
         aria-hidden="true"
@@ -161,6 +166,7 @@ function ProjectDenseIndex({ projects }: { projects: CaseStudy[] }) {
           </li>
         ))}
       </ul>
+      </div>
     </div>
   );
 }
@@ -179,10 +185,12 @@ export default function Page() {
   }));
 
   const stageSlot = (
-    <div data-stage-grid="" className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-      {featuredProjects.map((project, i) => (
-        <ProjectCard key={project.slug} project={project} index={i} />
-      ))}
+    <div className="manga-panel">
+      <div data-stage-grid="" className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {featuredProjects.map((project, i) => (
+          <ProjectCard key={project.slug} project={project} index={i} />
+        ))}
+      </div>
     </div>
   );
 
@@ -210,11 +218,16 @@ export default function Page() {
 
       <HowIWorkDrum />
 
-      <section className="lp-section pt-[100px] lg:pt-[180px]">
+      <section className="lp-section !pt-[100px] lg:!pt-[180px]">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-          <RevealText as="h2" className="lp-section-label mb-0">
-            Selected work: 100% shipped by Joel
-          </RevealText>
+          <div className="flex items-baseline gap-2">
+            <RevealText as="h2" className="lp-section-label mb-0">
+              Selected work: 100% shipped by Joel
+            </RevealText>
+            <span className="jp-accent text-xs text-primary" aria-hidden="true">
+              実績
+            </span>
+          </div>
           <Link
             href="/archive"
             className="text-xs uppercase tracking-[0.05em] text-primary underline decoration-dashed underline-offset-4 hover:opacity-80 transition-opacity"
