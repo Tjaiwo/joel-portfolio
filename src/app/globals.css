@@ -228,12 +228,38 @@
 .live-time { font-family: var(--font-mono); font-size: 12px; color: var(--muted-foreground); }
 
 .lp-card {
+  position: relative;
   border: 1px dashed var(--primary);
   background: var(--card);
   overflow: hidden;
   transition: background 0.2s ease;
 }
 .lp-card:hover { background: var(--secondary); }
+.lp-card-sfx {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 10;
+  pointer-events: none;
+  user-select: none;
+  font-family: var(--font-manga-jp);
+  font-weight: 700;
+  font-size: clamp(1.65rem, 2.5vw, 2.25rem);
+  line-height: 1;
+  color: var(--primary);
+  text-shadow:
+    2px 2px 0 var(--background),
+    -1px -1px 0 var(--background),
+    1px -1px 0 var(--background),
+    -1px 1px 0 var(--background);
+  opacity: 0;
+  transform: scale(0.82) rotate(0deg);
+  transition: opacity 0.2s var(--ease-editorial), transform 0.22s var(--ease-editorial);
+}
+.lp-card:hover .lp-card-sfx {
+  opacity: 1;
+  transform: scale(1.08) rotate(-5deg);
+}
 .lp-card-image { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: top; }
 .lp-card-body { padding: 1rem 1.25rem; }
 .lp-card-title { font-family: var(--font-manga-heading); font-size: 20px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.05em; color: var(--foreground); margin-bottom: 4px; }
@@ -488,7 +514,8 @@ body::before {
   perspective-origin: 50% 50%;
 }
 
-.project-wheel[data-dragging="true"] {
+.project-wheel[data-dragging="true"],
+.project-wheel[data-dragging="true"] .project-wheel-item {
   cursor: grabbing;
 }
 
@@ -595,6 +622,14 @@ body::before {
   line-height: 1.3;
   max-width: 180px;
   color: var(--foreground);
+}
+
+.project-wheel-jp {
+  font-family: var(--font-manga-jp);
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  color: var(--primary);
 }
 
 .project-wheel-item {
@@ -744,20 +779,20 @@ body::before {
 
 .drum-section {
   position: relative;
-  height: calc(min(680px, 100svh) + 2100px);
+  height: calc(min(740px, 100svh) + 2100px);
   overflow: visible;
 }
 
 .drum-sticky {
   position: sticky;
   top: 0;
-  height: min(680px, 100svh);
+  height: min(740px, 100svh);
   overflow: clip;
   display: flex;
   flex-direction: column;
   justify-content: center;
   padding-top: 84px;
-  padding-bottom: 16px;
+  padding-bottom: 18px;
 }
 
 .drum-stage {
@@ -810,12 +845,12 @@ body::before {
 
 @media (max-width: 767px) {
   .drum-section {
-    height: calc(min(520px, 100svh) + 1500px);
+    height: calc(min(580px, 100svh) + 1500px);
   }
   .drum-sticky {
-    height: min(520px, 100svh);
-    padding-top: 68px;
-    padding-bottom: 16px;
+    height: min(580px, 100svh);
+    padding-top: 72px;
+    padding-bottom: 14px;
   }
   .drum-stage {
     height: 340px;
@@ -908,7 +943,7 @@ body::before {
   }
 }
 
-/* Phase 1.4 Manga Panel Framework (CSS utilities only) */
+/* Phase 1.4 Manga Panel Framework & Phase 2 Layouts */
 .manga-panel {
   border: 3px solid var(--border);
   background: var(--background);
@@ -917,18 +952,73 @@ body::before {
   padding: 2rem;
 }
 
+@media (max-width: 639px) {
+  .manga-panel {
+    padding: 1.25rem;
+    box-shadow: 4px 4px 0px var(--border);
+  }
+}
+
+.drum-flashback-panel {
+  background: #1A1A1A;
+  color: #F2D0A4;
+  border-color: #1A1A1A;
+  box-shadow: 6px 6px 0px #9A3221;
+  padding: 1.25rem 1.75rem;
+  --background: #1A1A1A;
+  --foreground: #F2D0A4;
+  --primary: #DE6852;
+  --muted-foreground: #C4AA94;
+  --border: #F2D0A4;
+}
+
+.dark .drum-flashback-panel {
+  background: #1C1815;
+  border-color: #F2D0A4;
+  box-shadow: 6px 6px 0px #F2D0A4;
+  --background: #1C1815;
+}
+
+@media (max-width: 639px) {
+  .drum-flashback-panel {
+    padding: 0.875rem 1rem;
+    box-shadow: 4px 4px 0px #9A3221;
+  }
+  .dark .drum-flashback-panel {
+    box-shadow: 4px 4px 0px #F2D0A4;
+  }
+}
+
 .manga-speech-bubble {
-  background: var(--background);
+  background: var(--card);
   border: 3px solid var(--border);
-  border-radius: 50% / 20%;
+  border-radius: 24px;
   padding: 2rem;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 240px;
+  margin-bottom: 14px;
+}
+
+.manga-speech-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: -12px;
+  left: 2.25rem;
+  width: 20px;
+  height: 20px;
+  background: var(--card);
+  border-right: 3px solid var(--border);
+  border-bottom: 3px solid var(--border);
+  transform: rotate(45deg);
 }
 
 .screentone {
   background-image: radial-gradient(var(--border) 1px, transparent 1px);
   background-size: 6px 6px;
-  opacity: 0.1;
+  opacity: 0.08;
   position: absolute;
   inset: 0;
   pointer-events: none;

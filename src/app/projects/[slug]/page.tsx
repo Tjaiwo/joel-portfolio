@@ -114,9 +114,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
 
         <CaseStudyIntro cs={cs} />
 
-        {cs.blocks.map((block, i) => (
-          <BlockRenderer key={block.id} block={block} index={i} />
-        ))}
+        <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-12 sm:px-6 lg:px-12">
+          {cs.blocks.map((block, i) => (
+            <BlockRenderer key={block.id} block={block} index={i} />
+          ))}
+        </div>
 
         <NextProject next={next} isArchived={!cs.featured} />
       </article>

@@ -470,6 +470,7 @@ export function ProjectWheel({ projects }: { projects: WheelProject[] }) {
             <span className="project-wheel-current">
               {projects[ariaActiveIndex]?.title ?? ""}
             </span>
+            <span className="project-wheel-jp jp-accent">現在</span>
           </div>
 
           {projects.map((project, i) => {

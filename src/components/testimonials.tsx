@@ -22,18 +22,23 @@ const TESTIMONIALS = [
 export function Testimonials() {
   return (
     <section className="lp-section border-t border-dashed border-primary">
-      <p className="lp-section-label">People talk*</p>
+      <p className="lp-section-label">
+        People talk*{" "}
+        <span className="jp-accent ml-2 text-primary" aria-hidden="true">
+          評価
+        </span>
+      </p>
       <RevealText as="h2" className="lp-heading">
         Feedback from recent<br />
         <em>client collaborations.</em>
       </RevealText>
 
-      <div className="grid md:grid-cols-3 gap-4">
+      <div className="grid md:grid-cols-3 gap-6">
         {TESTIMONIALS.map((t, i) => (
           <RevealOnScroll
             key={t.name}
             delayMs={100 * i}
-            className="lp-testimonial"
+            className="manga-speech-bubble"
           >
             <p className="lp-testimonial-quote">&ldquo;{t.quote}&rdquo;</p>
             <div className="lp-testimonial-attribution">
