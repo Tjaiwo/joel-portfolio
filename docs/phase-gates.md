@@ -451,3 +451,24 @@ Branch `design/manga-foundation` (`16fc4e2`) merged `--no-ff` into `main` at **`
   - Computed typography verified via Playwright (`h1=Bangers`, `p=Comic Neue`, `navLink=Inter Tight`, `clock=PT Mono`, `quote=Fraunces`).
   - `axe-core`: `0` violations across `6` routes × `2` themes (`12` sweeps) locally.
   - Regressions: `verify-seo.mjs` PASS (local + live `15` routes); `verify-b1.mjs`, `verify-wheel-v3.mjs`, and `rsc-safety-net.mjs` PASS locally (live `verify-b1` / `verify-wheel-v3` timed out on cold CDN image/WebGL wait).
+
+---
+
+## Tier B6b — Manga Layout & SFX
+
+Branch `design/manga-phase-2` (`dec7d5f`) merged `--no-ff` into `main` at **`e62710a`** (Vercel Preview `DEP 8175893814`, Production `DEP 8175905494`).
+
+- **Structural Panels & Layouts:**
+  - **Hero (`/`):** `src/components/editorial-hero.tsx#L4-L20` wraps hero typography in `.manga-panel` with `.screentone` dot pattern backdrop and `<span className="jp-accent" aria-hidden="true">自己紹介</span>`.
+  - **Drum (`/`):** `src/components/how-i-work-drum.tsx#L106-L146` + `src/app/globals.css#L960-L985` wraps the drum inside `.manga-panel.drum-flashback-panel` (`#1A1A1A` dark flashback background with inverted `#F2D0A4` text and `#DE6852` primary tokens) plus `工程` accent next to `Process`.
+  - **Projects STAGE & INDEX (`/`):** `src/app/page.tsx#L125-L170`, `L188-L194` wrap both the STAGE card grid and INDEX table in `.manga-panel`, with `実績` next to `"Selected work: 100% shipped by Joel"` (`L227-L229`).
+  - **Testimonials (`/`):** `src/components/testimonials.tsx#L25-L49` + `src/app/globals.css#L987-L1009` converts cards into `.manga-speech-bubble` with a CSS `::after` downward comic tail and `評価` section accent.
+  - **About (`/about`):** `src/app/about/page.tsx#L132-L260` wraps the portrait in `.manga-panel` with `10px 10px 0px var(--border)` offset shadow, wraps the bio column in `.manga-panel`, and adds `能力`, `経歴`, `学歴`, and `技術` section accents.
+  - **Case Studies (`/projects/[slug]`):** `src/app/projects/[slug]/page.tsx#L117-L121` and `src/components/case-study/blocks.tsx#L17-L144` wrap each `BlockRenderer` section (`TextBlock`, `TextImageBlock`, `ImageBlock`, `GalleryBlock`, `QuoteBlock`, `StatsBlock`) in `.manga-panel` with `24px` (`gap-6`) comic gutters.
+- **Interactions & SFX:**
+  - **Project Card Hover SFX:** `src/app/page.tsx#L56-L62` + `src/app/globals.css#L237-L259` adds `aria-hidden="true"` / `pointer-events: none` SFX overlay (`ドン！` / `バン！`) fading in at `scale(1.08) rotate(-5deg)` on card hover.
+  - **Wheel Readout & Drag Cursor:** `src/components/project-wheel.tsx#L473` adds `.project-wheel-jp` (`現在`) beneath the index and title; `src/app/globals.css#L517-L520` propagates `cursor: grabbing` across `.project-wheel[data-dragging="true"]` and `.project-wheel-item`.
+- **Verification:**
+  - `tsc --noEmit` & `npm run build` PASS (`21/21` static pages).
+  - `verify-b6b.mjs` PASS (`0` overflow at `1440×900` and `390×844` on `/`, `/about`, `/projects/elin-group`; `0` axe violations on dark + light; all Phase 1 & Phase 2 checks verified).
+  - Regressions (local): `verify-seo.mjs` PASS (`15` routes), `verify-wheel-v3.mjs` PASS (`20` axe sweeps + drag/entry/falloff/wrap), `rsc-safety-net.mjs` PASS (`16` axe sweeps + drum + reduced-motion), `verify-b1.mjs` PASS.
