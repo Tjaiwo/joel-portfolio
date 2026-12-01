@@ -564,3 +564,23 @@ Branch `design/case-study-chapters` (`6da3b13`) merged `--no-ff` into `main` at 
   - `verify-b10.mjs` PASS (`0` horizontal overflow on `1440×900` and `390×844`; `0` `axe-core` violations on `/projects/elin-group` and `/projects/alukayode` dark + light; `h1` `128px` `-2deg`, `事件簿` weight `900` `0.2` opacity, `4px` stat borders, `SCENE 02`, `ドン`, clipped polygon images, shout-bubble quotes, `次回予告` + `NEXT CHAPTER` + `stroke-width: 4`, and `終幕` + `Back to Archive` verified).
   - Regressions (local `http://127.0.0.1:3099`): `verify-seo.mjs` PASS (`15` routes, `12` `axe` = `0`), `rsc-safety-net.mjs` PASS (`16` `axe` = `0`, updated `L385` for full-bleed splash cover overlap), `verify-b1.mjs` PASS (`p95: 16.8 ms`, `axe` `0`). `verify-b8.mjs` passed all assertions on `task-4781` (after aligning `L170` back to `"PANEL 01"`), and hit intermittent transient mobile `/` `NinjaPreloader` overflow on `task-4812` `L203` with `/projects/elin-group` passing cleanly. `verify-wheel-v3.mjs` `L268` hit SwiftShader rAF timing variance (`-79.36` vs `[-140, -100]`, unmodified wheel curve).
   - **Screenshots (`C:\Users\Lenovo\.gemini\antigravity\brain\44d40d08-9a97-4d2b-9fce-2ae1fc596168\`):** `b10-hero-1440.png`, `b10-panels-1440.png`, `b10-outro-1440.png`, `b10-archived-outro-1440.png`, `b10-hero-390.png`, `b10-panels-390.png`, `b10-outro-390.png`.
+
+---
+
+## Tier B11 — Procedural 3D Samurai Avatar (`/about`)
+
+Branch `feat/3d-samurai-avatar` (`2c78ce2`) merged `--no-ff` into `main` at **`e4e0f5f`**, followed by clean `.next` build-script fix (`1d24a99`, Vercel Production `DEP 8192520278: success` at `https://joel-portfolio-mm53jmcul-tjaiwos-projects.vercel.app`).
+
+- **Procedural R3F Scene (`src/components/samurai-scene.tsx`):**
+  - Pure Three.js / React Three Fiber primitives (`boxGeometry`, `sphereGeometry`, `cylinderGeometry`, `capsuleGeometry`, flat `coneGeometry` Kasa hat `[1.22, 0.24, 24]`), zero external `.glb`/`.gltf` assets. Palette sampled from `public/joel-photo.jpg` (kept intact in `public/`): `#6E4733` skin, `#141414` hair, `#111111` mustache/beard, `#0A0A0A` wireframe glasses, `#2B2E33`/`#4E5259` charcoal kimono + `#9A3221` obi belt, `#CFA96E` bamboo Kasa, `#EFECE6` steel Katana.
+  - Cel-shaded `meshToonMaterial` with 3-step `NearestFilter` `DataTexture` gradient map + `@react-three/drei` `<Outlines thickness={4} color="#0A0A0A" />`, `<ContactShadows>`, and floating crimson `侍` backdrop rendered via offscreen `CanvasTexture` (`createKanjiTexture`) avoiding worker CSP/Turbopack bundle issues.
+  - Interactive hooks: `maath` `easing.dampE` cursor head tracking (`yaw +/- Math.PI / 8`, `pitch +/- Math.PI / 14`), `2 rad/s` sine idle breathing, scroll-to-draw Katana (`scrollProgress > 0.2`), and `ja-slash-trigger` sword strike + diagonal `#9A3221` `clip-path` flash overlay.
+- **Lazy Wrapper & `/about` Integration (`src/components/samurai-avatar.tsx`, `src/app/about/page.tsx`):**
+  - `next/dynamic(..., { ssr: false })` inside `aspect-[3/4]` `.manga-panel` with `.halftone` background layered behind `DEV // LAGOS` and vertical `writing-mode: vertical-rl` `開発者` strip (`z-20 pointer-events-none`), preserving Tier B8's `48px` physical `grid-cols-12` overlap (`portraitRight: 544`, `bioLeft: 496`).
+- **Global `ja-slash-trigger` Dispatchers:**
+  - `src/components/ninja-preloader.tsx#L128` (`strikeTimer`), `src/components/project-view-switcher.tsx#L124` (`selectView` on `"wheel"`), `src/components/command-palette.tsx#L50` (`open`).
+- **Verification (local `http://127.0.0.1:3099`):**
+  - `tsc --noEmit` & `npm run build` PASS (`21/21` static/SSG routes).
+  - `verify-samurai.mjs` PASS (`472×629` WebGL canvas, `開発者`, `headYaw` `+0.264 / -0.232`, `scrollDraw` `false -> true`, `slashFlashActive: true`, `3` global triggers, `axe-core` `0` dark + light `/about`, `0` mobile overflow, `0` console/page errors).
+  - Regressions (`http://127.0.0.1:3099`): `verify-b8.mjs` PASS (`6` `axe` `0`, `0` overflow), `verify-seo.mjs` PASS (`15` routes, `12` `axe` `0`), `rsc-safety-net.mjs` PASS (`16` `axe` `0`, curtain detach wait updated), `verify-b1.mjs` PASS (`p95: 16.8 ms`, `axe` `0`, OGL detection narrowed to `uniformLocations && vertexAttribDivisor`).
+  - **Screenshots (`C:\Users\Lenovo\.gemini\antigravity\brain\44d40d08-9a97-4d2b-9fce-2ae1fc596168\`):** `samurai-idle-1440.png`, `samurai-slash-1440.png`.
