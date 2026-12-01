@@ -321,9 +321,35 @@
 .lp-card-title { font-family: var(--font-manga-heading); font-size: 24px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; color: var(--foreground); margin-bottom: 4px; }
 .lp-card-url { font-size: 11px; color: var(--muted-foreground); }
 .lp-card-cta {
-  display: inline-flex; align-items: center; gap: 4px; margin-top: 8px;
-  font-size: 12px; color: var(--primary);
-  text-decoration: underline; text-decoration-style: dashed; text-underline-offset: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: 0;
+  border: 3px solid var(--border);
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 4px 4px 0 var(--border);
+  font-family: var(--font-manga-heading);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+.lp-card-cta:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0 var(--border);
+}
+.lp-card-cta:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+.lp-card-cta:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }
 
 .cs-hero-frame {
@@ -1162,6 +1188,42 @@ body::before {
     outline-offset: 3px;
   }
 
+  .manga-button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0;
+    border: 3px solid var(--border);
+    background-color: var(--card);
+    color: var(--foreground);
+    box-shadow: 4px 4px 0 var(--border);
+    font-family: var(--font-manga-heading);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    line-height: 1.1;
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease, color 120ms ease;
+  }
+
+  .manga-button-secondary:hover:not(:disabled) {
+    background-color: var(--foreground);
+    color: var(--background);
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--primary);
+  }
+
+  .manga-button-secondary:active:not(:disabled) {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+  }
+
+  .manga-button-secondary:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
   .character-card-stage {
     position: relative;
   }
@@ -1232,7 +1294,9 @@ body::before {
     isolation: isolate;
   }
 
-  .rpg-item-active[data-selected="true"]::before {
+  .rpg-item-active[data-selected="true"]::before,
+  .rpg-index-row:hover::before,
+  .rpg-index-row:focus-visible::before {
     content: "";
     position: absolute;
     inset: 2px 0;
@@ -1241,7 +1305,9 @@ body::before {
     clip-path: polygon(10px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
   }
 
-  .rpg-item-active[data-selected="true"] {
+  .rpg-item-active[data-selected="true"],
+  .rpg-index-row:hover,
+  .rpg-index-row:focus-visible {
     color: #FAFAF8;
   }
 
@@ -1309,9 +1375,15 @@ html[data-preloader-lock="1"] body {
   .hanko-stamp,
   .group:hover .hanko-stamp,
   .hanko-stamp:hover,
+  .lp-card-cta,
+  .lp-card-cta:hover,
+  .lp-card-cta:active,
   .manga-button,
   .manga-button:hover:not(:disabled),
   .manga-button:active:not(:disabled),
+  .manga-button-secondary,
+  .manga-button-secondary:hover:not(:disabled),
+  .manga-button-secondary:active:not(:disabled),
   .character-card-img,
   .character-card-stage:hover .character-card-img,
   .character-card-reticle,
