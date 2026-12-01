@@ -40,22 +40,22 @@ export function EditorialHero() {
           </div>
         </div>
 
-        <div className="manga-hero-slash-right relative isolate z-0 flex flex-col justify-between border-t-4 border-[var(--border)] bg-[#0A0A0A] px-6 py-12 text-[#FAFAF8] md:-ml-16 md:border-t-0 md:border-l-4 md:px-16 md:py-20 md:pl-24 overflow-hidden">
+        <div className="manga-hero-slash-right relative isolate z-0 flex flex-col justify-between border-t-4 border-[var(--border)] bg-[#1C1C20] px-6 py-12 text-[#EDEAE2] md:-ml-16 md:border-t-0 md:border-l-4 md:px-16 md:py-20 md:pl-24 overflow-hidden">
           <div
             className="pointer-events-none absolute inset-0 opacity-20"
             style={{
-              backgroundImage: "radial-gradient(#FAFAF8 1.4px, transparent 1.4px)",
+              backgroundImage: "radial-gradient(#EDEAE2 1.4px, transparent 1.4px)",
               backgroundSize: "7px 7px",
             }}
             aria-hidden="true"
           />
-          <div className="relative z-10 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-[#B0AFA9]" aria-hidden="true">
+          <div className="relative z-10 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-[#B8B5AD]" aria-hidden="true">
             <span>SYS.EDITION_26</span>
             <span className="text-[#E06B56] font-bold">ACTION // 構築</span>
           </div>
 
           <div
-            className="relative z-20 my-10 self-center border-4 border-[#FAFAF8] bg-[#0A0A0A] px-8 py-6 shadow-[8px_8px_0_#E06B56]"
+            className="relative z-20 my-10 self-center border-4 border-[#EDEAE2] bg-[#242429] px-8 py-6 shadow-[8px_8px_0_#E06B56]"
             aria-hidden="true"
           >
             <span

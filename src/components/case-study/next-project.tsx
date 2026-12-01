@@ -18,7 +18,7 @@ export function NextProject({
     return (
       <section
         aria-label="Archive navigation"
-        className="relative overflow-hidden border-t-4 border-[var(--border)] bg-[#0A0A0A] text-[#FAFAF8]"
+        className="relative overflow-hidden border-t-4 border-[var(--border)] bg-[#1C1C20] text-[#EDEAE2]"
       >
         <div
           aria-hidden="true"
@@ -76,7 +76,7 @@ export function NextProject({
   return (
     <section
       aria-label="Next project"
-      className="relative overflow-hidden border-t-4 border-[var(--border)] bg-[#0A0A0A] text-[#FAFAF8]"
+      className="relative overflow-hidden border-t-4 border-[var(--border)] bg-[#1C1C20] text-[#EDEAE2]"
     >
       <div
         aria-hidden="true"

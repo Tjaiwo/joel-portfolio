@@ -174,7 +174,7 @@ export default function AboutPage() {
       <IndustriesMarquee />
 
       {/* Services */}
-      <section className="lp-section relative overflow-hidden border-t-4 border-[var(--border)] bg-card/30">
+      <section data-about-capabilities="true" className="lp-section relative overflow-hidden border-t-4 border-[var(--border)] bg-card/30">
         <span
           className="jp-accent pointer-events-none select-none absolute right-6 top-4 text-[7rem] md:text-[11rem] font-black leading-none text-foreground opacity-[0.06]"
           aria-hidden="true"
@@ -207,7 +207,7 @@ export default function AboutPage() {
       </section>
 
       {/* Experience */}
-      <section className="lp-section relative overflow-hidden border-t-4 border-[var(--border)]">
+      <section data-about-experience="true" className="lp-section relative overflow-hidden border-t-4 border-[var(--border)]">
         <span
           className="jp-accent pointer-events-none select-none absolute right-6 top-4 text-[7rem] md:text-[11rem] font-black leading-none text-foreground opacity-[0.06]"
           aria-hidden="true"
@@ -274,7 +274,7 @@ export default function AboutPage() {
       </section>
 
       {/* Skills */}
-      <section className="lp-section relative overflow-hidden border-t-4 border-[var(--border)]">
+      <section data-about-skills="true" className="lp-section relative overflow-hidden border-t-4 border-[var(--border)]">
         <span
           className="jp-accent pointer-events-none select-none absolute right-6 top-4 text-[7rem] md:text-[11rem] font-black leading-none text-foreground opacity-[0.06]"
           aria-hidden="true"

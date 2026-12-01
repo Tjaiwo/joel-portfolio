@@ -131,7 +131,7 @@ export default function CommandPalette({
         open={open}
         onOpenChange={handleOpenChange}
         label="Command palette"
-        overlayClassName="fixed inset-0 z-[110] bg-[#0A0A0A]"
+        overlayClassName="fixed inset-0 z-[110] bg-[#1C1C20]/95"
         contentClassName="rpg-palette-surface fixed inset-0 z-[120] flex flex-col justify-start pt-6 sm:pt-10 md:pt-14 px-4 sm:px-8 md:px-12 pb-6 outline-none"
       >
         <DialogTitle className="sr-only">Command palette</DialogTitle>
@@ -144,7 +144,7 @@ export default function CommandPalette({
           aria-hidden="true"
           className="halftone pointer-events-none"
           style={{
-            backgroundImage: "radial-gradient(rgba(250, 250, 248, 0.25) 1.25px, transparent 1.25px)",
+            backgroundImage: "radial-gradient(rgba(237, 234, 226, 0.22) 1.25px, transparent 1.25px)",
             backgroundSize: "8px 8px",
             opacity: 0.22,
           }}
@@ -154,7 +154,7 @@ export default function CommandPalette({
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: durations.fast, ease: easings.editorial }}
-          className="rpg-palette-enter relative z-10 w-full max-w-[960px] mx-auto max-h-[calc(100vh-3rem)] flex flex-col border-4 border-[#FAFAF8] bg-[#0A0A0A] text-[#FAFAF8] shadow-[8px_8px_0_#9A3221] overflow-hidden"
+          className="rpg-palette-enter relative z-10 w-full max-w-[960px] mx-auto max-h-[calc(100vh-3rem)] flex flex-col border-4 border-[#DCD8CE] bg-[#1C1C20] text-[#EDEAE2] shadow-[8px_8px_0_#9A3221] overflow-hidden"
           style={{ fontFamily: "var(--font-sans)" }}
         >
           {/* RPG HUD Top Strip */}
@@ -185,17 +185,17 @@ export default function CommandPalette({
           </div>
 
           {/* Massive Anton Search Bar with 4px var(--primary) Underline */}
-          <div className="flex items-center gap-4 px-5 py-4 border-b-4 border-[var(--primary)] bg-[#0A0A0A]">
+          <div className="flex items-center gap-4 px-5 py-4 border-b-4 border-[var(--primary)] bg-[#242429]">
             <Search size={28} className="text-[var(--primary)] shrink-0" aria-hidden="true" />
             <Command.Input
               placeholder="SEARCH TARGETS OR COMMANDS..."
-              className="w-full bg-transparent text-4xl sm:text-5xl leading-none uppercase tracking-[0.02em] text-[#FAFAF8] placeholder:text-[#B0AFA9] focus:outline-none"
+              className="w-full bg-transparent text-4xl sm:text-5xl leading-none uppercase tracking-[0.02em] text-[#EDEAE2] placeholder:text-[#B8B5AD] focus:outline-none"
               style={{ fontFamily: "var(--font-manga-heading)" }}
             />
           </div>
 
           {/* RPG Command List */}
-          <Command.List className="flex-1 overflow-y-auto p-3 sm:p-5 bg-[#0A0A0A]">
+          <Command.List className="flex-1 overflow-y-auto p-3 sm:p-5 bg-[#1C1C20]">
             <Command.Empty className="py-12 text-center text-sm font-mono uppercase tracking-[0.12em] text-[#B0AFA9]">
               No matching pages, projects, or actions.
             </Command.Empty>
@@ -391,7 +391,7 @@ export default function CommandPalette({
           </Command.List>
 
           <div
-            className="flex items-center justify-between px-5 py-2.5 border-t-2 border-dashed border-[#FAFAF8]/25 bg-[#0A0A0A] text-xs uppercase tracking-[0.1em] text-[#B0AFA9]"
+            className="flex items-center justify-between px-5 py-2.5 border-t-2 border-dashed border-[#DCD8CE]/25 bg-[#242429] text-xs uppercase tracking-[0.1em] text-[#B8B5AD]"
             style={{ fontFamily: "var(--font-mono)" }}
           >
             <span>↑↓ NAVIGATE · ↵ EXECUTE</span>
