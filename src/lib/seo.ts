@@ -1,17 +1,87 @@
 import type { CaseStudy } from "@/data/case-studies";
 
 export const SITE_URL = "https://www.joelakinlosotu.xyz";
-export const SITE_LAST_UPDATE = "2026-11-29";
+export const SITE_LAST_UPDATE = "2026-12-01";
 export const AUTHOR_NAME = "Joel Akinlosotu";
 export const STUDIO_NAME = "Joel Akinlosotu Studio";
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
+export const SERVICE_ID = `${SITE_URL}/#service`;
 
 export const SAME_AS = [
   "https://linkedin.com/in/joelakinlosotu",
   "https://instagram.com/joelakinlosotu",
   "https://github.com/Tjaiwo",
 ];
+
+export const CORE_KEYWORDS: string[] = [
+  "Joel Akinlosotu",
+  "freelance web developer Lagos",
+  "hire web developer Nigeria",
+  "Next.js freelance developer",
+  "WordPress developer Lagos",
+  "headless WordPress developer",
+  "WooCommerce developer Nigeria",
+  "Next.js and WordPress developer",
+  "Elementor developer Lagos",
+  "custom WordPress theme developer",
+  "Core Web Vitals optimization expert",
+  "technical SEO web developer",
+  "Astro headless WordPress",
+  "remote frontend developer WAT timezone",
+  "high-converting business website designer",
+];
+
+export const FAQ_ITEMS = [
+  {
+    question: "Who is Joel Akinlosotu and what does he build?",
+    answer:
+      "Joel Akinlosotu is a Lagos-based senior web developer and designer with 10+ years of experience and 50+ shipped websites across Next.js, custom WordPress, headless CMS, and WooCommerce — delivering a 95% client retention rate.",
+  },
+  {
+    question: "Can you migrate a slow WordPress site to headless Next.js or Astro?",
+    answer:
+      "Yes. Joel decouples sluggish WordPress themes into headless REST or WPGraphQL APIs paired with Next.js or Astro frontends on Vercel, lifting Core Web Vitals and cutting page load times by up to 60%.",
+  },
+  {
+    question: "What industries and store sizes do you support?",
+    answer:
+      "Shipped production builds span private aviation booking (Elin Air), industrial conglomerates (Elin Group), 150+ SKU WooCommerce equipment catalogs (Clayton Prints), luxury jewelry, architecture firms, and media brands.",
+  },
+  {
+    question: "Do you work with international clients outside Nigeria?",
+    answer:
+      "Yes. Operating on West Africa Time (WAT / GMT+1) provides full daytime overlap with UK and European teams and morning overlap with North America, with flexible USD, GBP, EUR, or NGN invoicing.",
+  },
+  {
+    question: "How quickly can we start a website or speed optimization project?",
+    answer:
+      "Use the project brief form on /contact or email joelakinlosotu@gmail.com to get a scoped reply within 24 hours, clear milestones, and transparent fixed-scope or retainer pricing.",
+  },
+] as const;
+
+export const SERVICE_OFFERINGS = [
+  {
+    name: "Next.js & Headless Frontend Engineering",
+    description:
+      "High-speed marketing sites, interactive portfolios, and decoupled CMS frontends built with Next.js App Router, React, TypeScript, and Astro.",
+  },
+  {
+    name: "Custom WordPress & Elementor Architecture",
+    description:
+      "Bespoke themes, Custom Post Types, ACF data modeling, security hardening, and clean CMS authoring systems without plugin bloat.",
+  },
+  {
+    name: "WooCommerce Storefronts & Checkout CRO",
+    description:
+      "Multi-category e-commerce catalogs (150+ SKUs), bundle flows, payment gateway integration, and mobile speed tuning.",
+  },
+  {
+    name: "Core Web Vitals, Technical SEO & AEO",
+    description:
+      "100 Lighthouse optimization, Schema.org JSON-LD entity graphs, semantic HTML, WCAG AA accessibility, and AI search discoverability.",
+  },
+] as const;
 
 const MONTHS: Record<string, string> = {
   january: "01",

@@ -1,0 +1,104 @@
+# Joel Akinlosotu — Full Knowledge & Case Study Corpus
+
+> Joel Akinlosotu is a senior freelance web developer and UI/UX designer based in Lagos, Nigeria (operating worldwide as Joel Akinlosotu Studio). Over 10+ years, he has shipped 50+ production websites with a 95% client retention rate across Next.js, custom WordPress, headless WordPress + Astro, and WooCommerce.
+
+- Canonical Website: https://www.joelakinlosotu.xyz
+- Brief & Hire Contact: https://www.joelakinlosotu.xyz/contact (24-hour response)
+- Email: mailto:joelakinlosotu@gmail.com
+- Timezone & Overlap: West Africa Time (WAT / GMT+1) — full UK/EU daytime overlap and US East Coast morning overlap
+- Currency Support: USD, GBP, EUR, NGN
+- Profiles: GitHub (https://github.com/Tjaiwo) | LinkedIn (https://linkedin.com/in/joelakinlosotu) | Instagram (https://instagram.com/joelakinlosotu)
+
+---
+
+## Core Services & Commercial Fit
+
+### 1. Next.js & Headless WordPress Engineering
+Decoupling slow monolith PHP/WordPress backends into fast REST API or WPGraphQL backends paired with Next.js (App Router, SSR/ISR) or Astro frontends hosted on Vercel. Built for editorial platforms, high-traffic media brands, and SaaS teams demanding instant navigation and zero layout shift.
+
+### 2. Custom WordPress & Elementor Architecture
+Custom themes, clean Advanced Custom Fields (ACF) & Custom Post Type (CPT) schemas, bespoke Elementor builds without plugin bloat, database tuning, and security hardening. Ideal for corporate platforms, creative agencies, and multi-subsidiary brands.
+
+### 3. WooCommerce Storefronts & Product Catalog Engineering
+Structured high-SKU WooCommerce catalogs (150–200+ SKUs), attribute filtering, product bundle upsells, mobile checkout conversion flows, and local/international payment gateways.
+
+### 4. Core Web Vitals, Technical SEO & Answer Engine Optimization (AEO)
+Cutting page load times by up to 60%, enforcing 100 Lighthouse Performance/Accessibility/Best Practices/SEO targets, semantic HTML hierarchies, Schema.org JSON-LD entity graphs (`Person`, `ProfessionalService`, `ItemList`, `CreativeWork`, `FAQPage`), and AI crawler hygiene.
+
+---
+
+## Verified Client Case Studies (11 Live Production Builds)
+
+### 1. Live With Latasha — Media & PR Strategy Platform (October 2026)
+- URL: https://www.joelakinlosotu.xyz/projects/livewithlatasha
+- Stack: Headless Architecture, Astro, GSAP Animations, WordPress CMS
+- Outcome: High-performance decoupled digital platform with full editorial control.
+
+### 2. Elin Group — Industrial Conglomerate Platform (August 2026)
+- URL: https://www.joelakinlosotu.xyz/projects/elin-group
+- Stack: Web Design, WordPress Development, Information Architecture, SEO, Design System
+- Outcome: 7 subsidiary brands unified under one shared corporate web architecture.
+
+### 3. Elin Air — Private Aviation & Charter Booking (March 2026)
+- URL: https://www.joelakinlosotu.xyz/projects/elin-air
+- Stack: Web Development, WordPress, Performance Engineering, SEO, Booking System
+- Outcome: Integrated private charter booking workflow with responsive fleet showcase.
+
+### 4. Mediapool — Media Buying & Advertising Agency (April 2025)
+- URL: https://www.joelakinlosotu.xyz/projects/mediapool
+- Stack: Web Design, WordPress Development, Content Architecture, SEO, Performance
+- Outcome: Portfolio-first campaign showcase highlighting media campaigns for 4+ major Nigerian brands.
+
+### 5. Clayton Prints — Industrial Printing Equipment E-Commerce (February 2026)
+- URL: https://www.joelakinlosotu.xyz/projects/clayton-prints
+- Stack: WooCommerce Development, Store Architecture, Product Taxonomy, Performance, SEO
+- Outcome: 150+ SKUs organized across 8+ product categories with starter bundle flows and fast checkout.
+
+### 6. Evan Micky Photography — Documentary Wedding Portfolio (July 2026)
+- URL: https://www.joelakinlosotu.xyz/projects/evan-micky
+- Stack: Web Design, WordPress Development, Gallery System, Performance, SEO
+- Outcome: Fast high-resolution wedding photography galleries paired with a direct inquiry flow.
+
+### 7. Atom — Experiential Design Agency (November 2024)
+- URL: https://www.joelakinlosotu.xyz/projects/atomdsn
+- Stack: Web Design, WordPress Development, Portfolio Architecture, Performance, SEO
+- Outcome: Agency front door showcasing 20+ experiential brand activations with refined motion.
+
+### 8. Designed Spaces by Yemi — Architecture & Construction Firm (May 2024)
+- URL: https://www.joelakinlosotu.xyz/projects/designed-spaces
+- Stack: Web Design, WordPress Development, Portfolio Architecture, SEO
+- Outcome: Editorial architectural showcase presenting 12+ completed feasibility, design, and build projects.
+
+### 9. Cedar Rush — Creative Production & Media Company (February 2026)
+- URL: https://www.joelakinlosotu.xyz/projects/cedar-rush
+- Stack: Web Design, WordPress Development, Content Architecture, SEO
+- Outcome: Showcases 20+ years of event, TV/documentary, brand film, and media execution work.
+
+### 10. Alu Kayode — Creative Director Portfolio (October 2024)
+- URL: https://www.joelakinlosotu.xyz/projects/alukayode
+- Stack: Web Design, WordPress Development, Portfolio Architecture, SEO
+- Outcome: High-contrast, distraction-free gallery for physical and experiential brand direction.
+
+### 11. Diamond Source Jewelers — Luxury Jewelry Catalog (September 2022)
+- URL: https://www.joelakinlosotu.xyz/projects/diamond-source
+- Stack: Product Catalog Management, WooCommerce, Data Migration, Quality Assurance
+- Outcome: 200+ luxury ring and jewelry SKUs structured and migrated with 100% attribute coverage.
+
+---
+
+## Frequently Asked Hiring Questions (FAQ)
+
+**Who is Joel Akinlosotu and what does he build?**
+Joel Akinlosotu is a Lagos-based senior web developer and designer with 10+ years of experience and 50+ shipped websites across Next.js, custom WordPress, headless CMS, and WooCommerce — delivering a 95% client retention rate.
+
+**Can you migrate a slow WordPress site to headless Next.js or Astro?**
+Yes. Joel decouples sluggish WordPress themes into headless REST or WPGraphQL APIs paired with Next.js or Astro frontends on Vercel, lifting Core Web Vitals and cutting page load times by up to 60%.
+
+**What industries and store sizes do you support?**
+Shipped production builds span private aviation booking (Elin Air), industrial conglomerates (Elin Group), 150+ SKU WooCommerce equipment catalogs (Clayton Prints), luxury jewelry, architecture firms, and media brands.
+
+**Do you work with international clients outside Nigeria?**
+Yes. Operating on West Africa Time (WAT / GMT+1) provides full daytime overlap with UK and European teams and morning overlap with North America, with flexible USD, GBP, EUR, or NGN invoicing.
+
+**How quickly can we start a website or speed optimization project?**
+Use the project brief form on https://www.joelakinlosotu.xyz/contact or email joelakinlosotu@gmail.com to get a scoped reply within 24 hours, clear milestones, and transparent fixed-scope or retainer pricing.

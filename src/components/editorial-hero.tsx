@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
 export function EditorialHero() {
   return (
     <section id="home" className="editorial-hero bg-[var(--background)]">
@@ -26,6 +29,14 @@ export function EditorialHero() {
             <p className="hero-subtitle">
               * Coded &amp; Designed by Hand, Backed by Coffee &amp; Instinct
             </p>
+            <div className="mt-7 flex flex-wrap items-center gap-4">
+              <Link href="/contact" className="manga-button text-sm md:text-base">
+                Start a project <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+              <a href="#selected-work" className="manga-button-secondary text-sm md:text-base">
+                Explore 9 shipped builds
+              </a>
+            </div>
           </div>
         </div>
 

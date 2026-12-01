@@ -189,19 +189,19 @@ export default function AboutPage() {
         
         <div className="grid md:grid-cols-3 gap-8 mt-12 py-8">
           <div className="space-y-4">
-            <div className="text-sm uppercase tracking-widest text-primary mb-6" style={{ fontFamily: "var(--font-mono)" }}>01 // Optimization</div>
-            <h3 className="text-2xl font-medium">Performance & Security</h3>
-            <p className="text-muted-foreground text-sm leading-relaxed">Keeping your website fast, secure, and always online. Regular updates, uptime monitoring, and speed audits so you never lose a customer to a slow page.</p>
+            <div className="text-sm uppercase tracking-widest text-primary mb-6" style={{ fontFamily: "var(--font-mono)" }}>01 // Optimization &amp; SEO</div>
+            <h3 className="text-2xl font-medium">Core Web Vitals &amp; Technical SEO</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">Cutting load times by up to 60%, enforcing 100 Lighthouse scores, Schema.org JSON-LD entity markup, security hardening, and uptime reliability so search engines and AI assistants rank and recommend your business.</p>
           </div>
           <div className="space-y-4 md:border-l border-dashed border-primary md:pl-8">
             <div className="text-sm uppercase tracking-widest text-primary mb-6" style={{ fontFamily: "var(--font-mono)" }}>02 // Development</div>
-            <h3 className="text-2xl font-medium">Next.js & WordPress</h3>
-            <p className="text-muted-foreground text-sm leading-relaxed">Writing clean, maintainable code. Whether it's a lightweight Next.js app or a custom WordPress build, I create systems you can actually manage.</p>
+            <h3 className="text-2xl font-medium">Next.js, Headless CMS &amp; WordPress</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">Shipping fast Next.js App Router sites, decoupled headless WordPress + Astro frontends (REST API / WPGraphQL), and clean custom Elementor / ACF builds you can scale and manage effortlessly.</p>
           </div>
           <div className="space-y-4 md:border-l border-dashed border-primary md:pl-8">
             <div className="text-sm uppercase tracking-widest text-primary mb-6" style={{ fontFamily: "var(--font-mono)" }}>03 // E-Commerce</div>
-            <h3 className="text-2xl font-medium">WooCommerce & Stripe</h3>
-            <p className="text-muted-foreground text-sm leading-relaxed">Setting up online stores that actually sell. From initial product discovery to final checkout, I build cart flows that make buying effortless.</p>
+            <h3 className="text-2xl font-medium">WooCommerce Catalogs &amp; Stripe</h3>
+            <p className="text-muted-foreground text-sm leading-relaxed">Engineering high-converting online stores with 150–200+ structured SKUs, product bundles, global payment gateways (Paystack, Flutterwave, Stripe), and mobile-first checkout flows.</p>
           </div>
         </div>
       </section>

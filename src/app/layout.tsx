@@ -17,8 +17,11 @@ import { motionCssVars } from "@/motion/tokens";
 import { JsonLd } from "@/components/json-ld";
 import {
   AUTHOR_NAME,
+  CORE_KEYWORDS,
   PERSON_ID,
   SAME_AS,
+  SERVICE_ID,
+  SERVICE_OFFERINGS,
   SITE_URL,
   STUDIO_NAME,
   WEBSITE_ID,
@@ -71,20 +74,10 @@ export const metadata: Metadata = {
   },
   title: rootTitle,
   description: rootDescription,
-  keywords: [
-    "Joel Akinlosotu",
-    "WordPress Developer",
-    "Next.js Developer",
-    "Web Developer",
-    "Lagos",
-    "Nigeria",
-    "Freelance",
-    "Web Development",
-    "Elementor",
-    "WooCommerce",
-    "SEO",
-  ],
+  keywords: CORE_KEYWORDS,
   authors: [{ name: AUTHOR_NAME, url: SITE_URL }],
+  creator: AUTHOR_NAME,
+  publisher: STUDIO_NAME,
   openGraph: {
     title: rootTitle,
     description: rootDescription,
@@ -213,6 +206,45 @@ export default function RootLayout({
           inLanguage: "en",
           author: { "@id": PERSON_ID },
           publisher: { "@id": PERSON_ID },
+        }}
+      />
+      <JsonLd
+        schema={{
+          "@context": "https://schema.org",
+          "@type": "ProfessionalService",
+          "@id": SERVICE_ID,
+          name: STUDIO_NAME,
+          description: rootDescription,
+          url: SITE_URL,
+          image: `${SITE_URL}/og/home.png`,
+          email: "joelakinlosotu@gmail.com",
+          founder: { "@id": PERSON_ID },
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Lagos",
+            addressCountry: "NG",
+          },
+          areaServed: [
+            "Lagos",
+            "Nigeria",
+            "United Kingdom",
+            "Europe",
+            "United States",
+            "Worldwide",
+          ],
+          sameAs: SAME_AS,
+          hasOfferCatalog: {
+            "@type": "OfferCatalog",
+            name: "Web Engineering & Design Services",
+            itemListElement: SERVICE_OFFERINGS.map((offer) => ({
+              "@type": "Offer",
+              itemOffered: {
+                "@type": "Service",
+                name: offer.name,
+                description: offer.description,
+              },
+            })),
+          },
         }}
       />
 
