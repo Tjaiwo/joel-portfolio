@@ -16,62 +16,108 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
   const stack = cs.cardTags.slice(0, 2).join(", ");
 
   return (
-    <section className="cs-hero w-full border-b-4 border-[var(--border)] pt-[68px] md:pt-[76px] overflow-x-clip">
-      <div className="grid w-full grid-cols-1 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] items-stretch">
-        <div className="relative flex min-w-0 flex-col justify-center px-6 py-12 lg:px-14 lg:py-16">
-          <div className="halftone" aria-hidden="true" />
+    <section className="cs-hero relative w-full min-h-[560px] lg:min-h-[680px] border-b-4 border-[var(--border)] pt-[68px] md:pt-[76px] overflow-hidden bg-[#0A0A0A]">
+      {/* Full-bleed manga monochrome background layer */}
+      <figure className="cs-hero-frame absolute inset-0 w-full h-full bg-[#0A0A0A]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={cs.heroImage}
+          alt={cs.heroImageAlt}
+          className="cs-hero-splash-img block h-full w-full object-cover object-top"
+          loading="eager"
+          fetchPriority="high"
+        />
+      </figure>
+
+      {/* Atmospheric halftone + dark scrim over full-bleed cover */}
+      <div
+        aria-hidden="true"
+        className="halftone"
+        style={{
+          backgroundImage: "radial-gradient(rgba(250, 250, 248, 0.25) 1.25px, transparent 1.25px)",
+          backgroundSize: "7px 7px",
+          opacity: 0.28,
+        }}
+      />
+      <div aria-hidden="true" className="absolute inset-0 bg-[#0A0A0A]/45 pointer-events-none" />
+
+      {/* Overlapping foreground Manga Splash Cover Panel */}
+      <div className="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
+        <div className="manga-panel relative overflow-hidden">
+          {/* Massive JP Case File Watermark */}
+          <span
+            aria-hidden="true"
+            className="jp-accent pointer-events-none select-none absolute right-3 top-2 sm:right-8 sm:top-4 text-[5.5rem] sm:text-[9rem] lg:text-[12rem] font-black leading-none text-[var(--primary)] opacity-20"
+            style={{ fontFamily: "var(--font-manga-jp)" }}
+          >
+            事件簿
+          </span>
+
           <div className="relative z-10">
-            <p className="lp-section-label mb-3">
+            <p className="lp-section-label mb-4">
               Case Study{" "}
               <span className="jp-accent ml-2 font-black text-[var(--primary)]" aria-hidden="true">
                 事例研究
               </span>
             </p>
-            <h1 className="text-5xl font-normal uppercase tracking-[0.02em] leading-[0.94] text-[var(--foreground)] sm:text-6xl lg:text-7xl">
+
+            <h1
+              className="inline-block max-w-full break-words uppercase tracking-[0.02em] leading-[0.92] text-[var(--foreground)]"
+              style={{
+                fontFamily: "var(--font-manga-heading)",
+                fontSize: "clamp(4rem, 10vw, 8rem)",
+                transform: "rotate(-2deg)",
+              }}
+            >
               {cs.title}
             </h1>
-            <p className="cs-hero-subtitle mt-5 max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
+
+            <p className="cs-hero-subtitle mt-6 max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
               {cs.tagline}
             </p>
 
-            <dl className="mt-8 grid grid-cols-2 gap-x-5 gap-y-4 border-y-2 border-[var(--border)] py-5 sm:grid-cols-3 lg:grid-cols-5">
-              <div className="min-w-0">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+            {/* Anime Stat Block */}
+            <dl
+              className="mt-8 grid grid-cols-2 gap-5 border-t-4 border-[var(--border)] pt-6 sm:grid-cols-3 lg:grid-cols-5"
+              style={{ fontFamily: "var(--font-sans)" }}
+            >
+              <div className="min-w-0 border-l-4 border-[var(--primary)] pl-3">
+                <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
                   Client
                 </dt>
-                <dd className="mt-1 text-xs font-medium text-[var(--foreground)] sm:text-sm">
+                <dd className="mt-1 text-xs font-bold uppercase tracking-[0.04em] text-[var(--foreground)] sm:text-sm">
                   {cs.title}
                 </dd>
               </div>
-              <div className="min-w-0">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+              <div className="min-w-0 border-l-4 border-[var(--primary)] pl-3">
+                <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
                   Role
                 </dt>
-                <dd className="mt-1 text-xs font-medium text-[var(--foreground)] sm:text-sm">
+                <dd className="mt-1 text-xs font-bold uppercase tracking-[0.04em] text-[var(--foreground)] sm:text-sm">
                   {role}
                 </dd>
               </div>
-              <div className="min-w-0">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+              <div className="min-w-0 border-l-4 border-[var(--primary)] pl-3">
+                <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
                   Stack
                 </dt>
-                <dd className="mt-1 text-xs font-medium text-[var(--foreground)] sm:text-sm">
+                <dd className="mt-1 text-xs font-bold uppercase tracking-[0.04em] text-[var(--foreground)] sm:text-sm">
                   {stack}
                 </dd>
               </div>
-              <div className="min-w-0">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+              <div className="min-w-0 border-l-4 border-[var(--primary)] pl-3">
+                <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
                   Year
                 </dt>
-                <dd className="mt-1 text-xs font-medium tabular-nums text-[var(--foreground)] sm:text-sm">
+                <dd className="mt-1 text-xs font-bold uppercase tabular-nums tracking-[0.04em] text-[var(--foreground)] sm:text-sm">
                   {year}
                 </dd>
               </div>
-              <div className="col-span-2 min-w-0 sm:col-span-1">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+              <div className="col-span-2 min-w-0 border-l-4 border-[var(--primary)] pl-3 sm:col-span-1">
+                <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
                   Duration
                 </dt>
-                <dd className="mt-1 text-xs font-medium text-[var(--foreground)] sm:text-sm">
+                <dd className="mt-1 text-xs font-bold uppercase tracking-[0.04em] text-[var(--foreground)] sm:text-sm">
                   {cs.meta.duration}
                 </dd>
               </div>
@@ -90,19 +136,6 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
               </div>
             )}
           </div>
-        </div>
-
-        <div className="min-w-0 flex items-stretch bg-[#0A0A0A] lg:border-l-4 border-t-4 lg:border-t-0 border-[var(--border)]">
-          <figure className="cs-hero-frame manga-cs-diagonal w-full !border-0 !shadow-none bg-[#0A0A0A]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={cs.heroImage}
-              alt={cs.heroImageAlt}
-              className="block h-full min-h-[280px] lg:min-h-[540px] w-full object-cover object-top"
-              loading="eager"
-              fetchPriority="high"
-            />
-          </figure>
         </div>
       </div>
     </section>
