@@ -1,7 +1,10 @@
 "use client";
 
-import { Component, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { Component, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
+import { THEME_CHANGE_EVENT } from "@/components/coffee-toggle";
+import type { AttireTone } from "@/components/samurai-scene";
 
 class SamuraiErrorBoundary extends Component<
   { fallback: ReactNode; children: ReactNode },
@@ -43,7 +46,7 @@ const REACTION_BUBBLES = [
   { sfx: "シャキーン!", text: "Stay sharp." },
 ];
 
-// Waypoints sweep the ninja cleanly across sections as scroll advances (0..1)
+// Waypoints sweep cleanly left <-> right across sections on scroll (0..1)
 const SCROLL_WAYPOINTS = [
   { t: 0.0, x: 0.86, y: 0.62 },
   { t: 0.18, x: 0.04, y: 0.45 },
@@ -60,7 +63,6 @@ function interpolatePos(t: number, vw: number, vh: number, mobile: boolean) {
   const boxH = mobile ? 116 : 176;
   const padX = mobile ? 10 : 20;
   const topSafe = mobile ? 76 : 92;
-  // Reserve 92-104px bottom clearance so BackToTop (bottom-right) is never overlapped
   const bottomSafe = mobile ? 92 : 108;
 
   const clampedT = Math.min(1, Math.max(0, t));
@@ -96,8 +98,31 @@ function getCheckpointBand(t: number) {
   return band;
 }
 
+function sampleBackdropAttire(cx: number, cy: number): AttireTone {
+  const isDarkTheme = document.documentElement.classList.contains("dark");
+  if (typeof document.elementsFromPoint !== "function") {
+    return isDarkTheme ? "white" : "black";
+  }
+
+  const stack = document.elementsFromPoint(cx, cy);
+  for (const el of stack) {
+    if (el.closest("[data-samurai-hud]")) continue;
+    const bg = getComputedStyle(el).backgroundColor;
+    const m = bg.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\)/);
+    if (!m) continue;
+    const alpha = m[4] !== undefined ? parseFloat(m[4]) : 1;
+    if (alpha <= 0.35) continue;
+    const luminance = 0.299 * Number(m[1]) + 0.587 * Number(m[2]) + 0.114 * Number(m[3]);
+    return luminance < 128 ? "white" : "black";
+  }
+
+  return isDarkTheme ? "white" : "black";
+}
+
 export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
+  const pathname = usePathname();
   const [sceneReady, setSceneReady] = useState(false);
+  const [attireTone, setAttireTone] = useState<AttireTone>("black");
   const [reaction, setReaction] = useState<{ sfx: string; text: string } | null>(null);
   const [lastReaction, setLastReaction] = useState<"idle" | "flip" | "slash" | "bubble">("idle");
   const [pos, setPos] = useState({ x: 1120, y: 460, boxW: 148, boxH: 176, rx: 0.86 });
@@ -106,11 +131,20 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
   const bubbleTimerRef = useRef<number | null>(null);
   const lastBandRef = useRef(0);
   const lastXRef = useRef<number | null>(null);
+  const posRef = useRef(pos);
+  posRef.current = pos;
+
+  const refreshContrastAt = useCallback((p: { x: number; y: number; boxW: number; boxH: number }) => {
+    const cx = Math.min(window.innerWidth - 2, Math.max(2, p.x + p.boxW * 0.5));
+    const cy = Math.min(window.innerHeight - 2, Math.max(2, p.y + p.boxH * 0.5));
+    setAttireTone(sampleBackdropAttire(cx, cy));
+  }, []);
 
   useEffect(() => {
     const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReducedMotion(rm);
 
+    let contrastTimer: number | null = null;
     const updateLayout = (fireCheckpoints: boolean) => {
       const vw = window.innerWidth;
       const vh = window.innerHeight;
@@ -132,13 +166,23 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
       }
       lastXRef.current = next.x;
       setPos(next);
+      refreshContrastAt(next);
+
+      // Re-sample once CSS translate3d settles on the destination section
+      if (contrastTimer !== null) window.clearTimeout(contrastTimer);
+      contrastTimer = window.setTimeout(() => {
+        contrastTimer = null;
+        refreshContrastAt(next);
+      }, 300);
 
       if (fireCheckpoints && !rm) {
         const band = getCheckpointBand(t);
         if (band !== lastBandRef.current) {
           lastBandRef.current = band;
-          window.dispatchEvent(new CustomEvent("ja-ninja-flip"));
-          if (band % 2 === 0) {
+          if (band % 2 === 0 || band === 5) {
+            window.dispatchEvent(new CustomEvent("ja-ninja-flip"));
+          }
+          if (band >= 2) {
             window.dispatchEvent(new CustomEvent("ja-slash-trigger"));
           }
         }
@@ -149,14 +193,36 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
 
     const onScroll = () => updateLayout(true);
     const onResize = () => updateLayout(false);
+    const onThemeSync = () => refreshContrastAt(posRef.current);
+
+    const classObserver = new MutationObserver(() => {
+      refreshContrastAt(posRef.current);
+    });
+    classObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"],
+    });
+
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
+    window.addEventListener(THEME_CHANGE_EVENT, onThemeSync);
 
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener(THEME_CHANGE_EVENT, onThemeSync);
+      classObserver.disconnect();
+      if (contrastTimer !== null) window.clearTimeout(contrastTimer);
     };
-  }, [scrollProgress]);
+  }, [scrollProgress, refreshContrastAt]);
+
+  // Re-sample contrast after route transitions settle
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      refreshContrastAt(posRef.current);
+    }, 120);
+    return () => window.clearTimeout(id);
+  }, [pathname, refreshContrastAt]);
 
   // Defer WebGL mount until after initial paint / idle so LCP & TBT stay unblocked
   useEffect(() => {
@@ -231,6 +297,7 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
     <div
       aria-hidden="true"
       data-samurai-hud="true"
+      data-samurai-attire={attireTone}
       data-samurai-last-reaction={lastReaction}
       className="samurai-hud-dock pointer-events-none fixed inset-0 z-[45] overflow-hidden bg-transparent"
     >
@@ -275,12 +342,13 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
           </div>
         )}
 
-        {/* Transparent Floating Interactive 3D Ninja Canvas (no panel/halftone/background) */}
+        {/* Transparent Floating Interactive 3D Ninja Canvas */}
         {sceneReady ? (
           <SamuraiErrorBoundary fallback={<NinjaStandby />}>
             <Suspense fallback={<NinjaStandby />}>
               <LazySamuraiScene
                 scrollProgress={scrollProgress}
+                attireTone={attireTone}
                 onSamuraiClick={handleNinjaClick}
               />
             </Suspense>
