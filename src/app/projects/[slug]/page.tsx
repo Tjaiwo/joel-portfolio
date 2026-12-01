@@ -42,6 +42,15 @@ export async function generateMetadata({
   return {
     title,
     description,
+    keywords: [
+      cs.title,
+      cs.meta.industry,
+      ...cs.meta.services,
+      ...cs.cardTags,
+      AUTHOR_NAME,
+      "web developer Lagos",
+      "case study",
+    ],
     authors: [{ name: AUTHOR_NAME, url: SITE_URL }],
     alternates: { canonical: canonicalUrl },
     openGraph: {
@@ -93,8 +102,11 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
     inLanguage: "en",
     creator: { "@id": PERSON_ID },
     author: { "@id": PERSON_ID },
-    about: cs.intro.join(" "),
-    keywords: cs.meta.services.join(", "),
+    about: [
+      { "@type": "Thing", name: cs.meta.industry },
+      ...cs.meta.services.map((s) => ({ "@type": "Thing", name: s })),
+    ],
+    keywords: [...cs.meta.services, ...cs.cardTags, cs.meta.industry].join(", "),
     isPartOf: { "@id": WEBSITE_ID },
   };
 

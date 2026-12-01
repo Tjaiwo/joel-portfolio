@@ -10,7 +10,7 @@ import { ProjectHoverPreview } from "@/components/project-hover-preview";
 import { ProjectWheel, type WheelProject } from "@/components/project-wheel";
 import { ProcessSequence } from "@/components/process-sequence";
 import { JsonLd } from "@/components/json-ld";
-import { AUTHOR_NAME, SITE_URL } from "@/lib/seo";
+import { AUTHOR_NAME, FAQ_ITEMS, SITE_URL } from "@/lib/seo";
 import { getFeaturedCaseStudies, type CaseStudy } from "@/data/case-studies";
 import { ArrowUpRight, ExternalLink, ArrowRight } from "lucide-react";
 
@@ -268,9 +268,24 @@ export default function Page() {
     })),
   };
 
+  const homeFaqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${SITE_URL}/#faq`,
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+
   return (
     <main>
       <JsonLd schema={homeItemListSchema} />
+      <JsonLd schema={homeFaqSchema} />
       <EditorialHero />
 
       <ProcessSequence />
@@ -302,6 +317,51 @@ export default function Page() {
       </section>
 
       <Testimonials />
+
+      {/* CH.05 // High-Intent Buyer & Agentic FAQ */}
+      <section className="lp-section border-t-4 border-[var(--border)] bg-card/30" aria-label="Frequently asked questions">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div className="relative inline-block">
+            <span className="jp-sticker jp-accent -top-4 -right-9 -rotate-3" aria-hidden="true">
+              質問
+            </span>
+            <p className="lp-section-label">CH.05 // FAQ &amp; HIRING BRIEF</p>
+            <RevealText as="h2" className="lp-heading !mb-0">
+              Frequently asked <em>questions.</em>
+            </RevealText>
+          </div>
+          <Link
+            href="/contact"
+            className="text-xs font-bold uppercase tracking-[0.08em] text-primary underline decoration-dashed underline-offset-4 hover:opacity-80 transition-opacity"
+          >
+            Book discovery / Send brief →
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {FAQ_ITEMS.map((item, i) => (
+            <article
+              key={item.question}
+              className="manga-panel bg-[var(--card)] text-[var(--foreground)] p-6 flex flex-col justify-between gap-3"
+            >
+              <div>
+                <div
+                  className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary mb-2"
+                  style={{ fontFamily: "var(--font-mono)" }}
+                >
+                  Q.0{i + 1} // DIRECT ANSWER
+                </div>
+                <h3 className="text-lg font-bold tracking-tight text-[var(--foreground)] mb-2">
+                  {item.question}
+                </h3>
+                <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">
+                  {item.answer}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
       {/* Post-testimonials CTA */}
       <section className="lp-section border-t border-dashed border-primary">

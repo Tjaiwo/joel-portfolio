@@ -30,14 +30,16 @@ Portfolio and case study index for freelance and studio engagements worldwide. A
 
 ## Capabilities & Stack
 
-- Frameworks & CMS: Next.js, React, Astro, WordPress, WooCommerce, Elementor, Custom Post Types, Headless WordPress
-- Performance & SEO: Core Web Vitals optimization, technical SEO, Schema.org JSON-LD, semantic HTML, WCAG AA accessibility
-- Industries: Aviation, Industrial, Media & PR, E-Commerce, Architecture, Real Estate, Law, Creative Agencies, Photography
+- Frameworks & CMS: Next.js (App Router), React, TypeScript, Astro, WordPress, WooCommerce, Elementor, Custom Post Types, ACF, Headless WordPress (REST API / WPGraphQL)
+- High-Intent Services: Next.js migration from slow monolith WordPress, bespoke WooCommerce 150+ SKU catalogs, custom corporate architecture, Core Web Vitals (100 Lighthouse target), technical SEO & Schema.org JSON-LD
+- Industries Served: Aviation, Industrial Conglomerates, Media & PR, E-Commerce, Architecture, Real Estate, Law, Creative Agencies, Photography, Luxury Goods
+- Full AI Retrieval Corpus: [llms-full.txt](https://www.joelakinlosotu.xyz/llms-full.txt)
 
-## Contact
+## Hiring & Contact
 
+- Availability: Open for freelance & studio projects worldwide (WAT / GMT+1 — full UK/EU daytime overlap + US morning overlap; USD/GBP/EUR/NGN invoicing)
+- Direct Brief Form: https://www.joelakinlosotu.xyz/contact (24-hour reply)
 - Email: mailto:joelakinlosotu@gmail.com
-- Website: https://www.joelakinlosotu.xyz/contact
 - GitHub: https://github.com/Tjaiwo
 - LinkedIn: https://linkedin.com/in/joelakinlosotu
 - Instagram: https://instagram.com/joelakinlosotu
