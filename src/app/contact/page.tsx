@@ -296,7 +296,7 @@ export default function ContactPage() {
               </div>
             )}
 
-            <button type="submit" disabled={status === "submitting"} className="w-full py-5 font-mono font-bold uppercase tracking-widest text-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed" style={{ backgroundColor: "var(--primary)", color: "var(--primary-foreground)" }}>
+            <button type="submit" disabled={status === "submitting"} className="manga-button w-full py-5 text-lg disabled:opacity-50 disabled:cursor-not-allowed">
               {status === "submitting" ? (
                 "SENDING ENQUIRY..."
               ) : status === "success" ? (

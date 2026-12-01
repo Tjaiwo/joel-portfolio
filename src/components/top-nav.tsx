@@ -86,16 +86,14 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
   return (
     <>
       <header className="top-nav">
-        {/* Zone 1 (Left): Monogram + Mobile availability indicator */}
+        {/* Zone 1 (Left): Hanko stamp logo + Mobile availability indicator */}
         <div className="flex items-center gap-3 shrink-0">
           <Link
             href="/"
-            className="inline-flex items-center min-h-[44px] text-base"
-            style={{ fontFamily: "var(--font-mono)" }}
+            aria-label="Joel Akinlosotu — Home"
+            className="group inline-flex items-center min-w-[44px] min-h-[44px] py-1"
           >
-            <span style={{ color: "var(--foreground)" }}>&lt;</span>
-            <span style={{ color: "var(--primary)" }}>JA</span>
-            <span style={{ color: "var(--foreground)" }}>/&gt;</span>
+            <span className="hanko-stamp">JA</span>
           </Link>
 
           <span className="inline-flex md:hidden items-center gap-1.5" aria-label="Available for Q1">
@@ -212,13 +210,11 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
             <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--border)]">
               <Link
                 href="/"
+                aria-label="Joel Akinlosotu — Home"
                 onClick={() => setOpen(false)}
-                className="inline-flex items-center min-h-[44px] text-base"
-                style={{ fontFamily: "var(--font-mono)" }}
+                className="group inline-flex items-center min-w-[44px] min-h-[44px] py-1"
               >
-                <span className="text-[var(--primary)]">&lt;</span>
-                <span>JA</span>
-                <span className="text-[var(--primary)]">/&gt;</span>
+                <span className="hanko-stamp">JA</span>
               </Link>
               <div className="flex items-center gap-2">
                 <CoffeeToggle className="border-[var(--border)] text-[var(--foreground)]" />
