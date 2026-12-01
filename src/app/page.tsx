@@ -274,7 +274,7 @@ export default function Page() {
 
       <ProcessSequence />
 
-      <section className="lp-section pt-16 lg:pt-24">
+      <section id="selected-work" className="lp-section pt-16 lg:pt-24">
         <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
           <div className="relative inline-block">
             <span className="jp-sticker jp-accent -top-4 -right-9 rotate-3" aria-hidden="true">

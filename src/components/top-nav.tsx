@@ -66,8 +66,19 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
         setPaletteOpen((prev) => !prev);
       }
     };
+    const onOpenPalette = () => {
+      returnFocusRef.current =
+        window.innerWidth < 768 ? mobileMenuBtnRef.current : desktopPillRef.current;
+      setPaletteLoaded(true);
+      setOpen(false);
+      setPaletteOpen(true);
+    };
     window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
+    window.addEventListener("ja-open-palette", onOpenPalette);
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("ja-open-palette", onOpenPalette);
+    };
   }, []);
 
   const openFromDesktopPill = () => {

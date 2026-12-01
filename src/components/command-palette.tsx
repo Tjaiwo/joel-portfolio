@@ -5,9 +5,10 @@ import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import { Title as DialogTitle, Description as DialogDescription } from "@radix-ui/react-dialog";
 import { m } from "framer-motion";
-import { Search, ArrowUpRight, Copy, SunMoon, Github } from "lucide-react";
+import { Search, ArrowUpRight, Copy, SunMoon, Github, Zap, Volume2 } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
 import { THEME_CHANGE_EVENT } from "@/components/coffee-toggle";
+import { isSfxEnabled, setSfxEnabled } from "@/lib/ninja-sfx";
 import { durations, easings } from "@/motion/tokens";
 
 export type CommandProjectItem = {
@@ -100,6 +101,23 @@ export default function CommandPalette({
 
   const handleOpenGithub = () => {
     window.open(GITHUB_URL, "_blank", "noopener,noreferrer");
+    closeAndRestoreFocus();
+  };
+
+  const handleToggleOverdrive = () => {
+    window.dispatchEvent(new CustomEvent("ja-ninja-overdrive"));
+    closeAndRestoreFocus();
+  };
+
+  const handleToggleSfx = () => {
+    const next = !isSfxEnabled();
+    setSfxEnabled(next);
+    toast({
+      title: next ? "Ninja SFX Active" : "Ninja SFX Muted",
+      description: next ? "Web Audio synth cues enabled." : "Audio cues muted.",
+      className:
+        "bg-[var(--popover)] text-[var(--popover-foreground)] border-2 border-[var(--border)]",
+    });
     closeAndRestoreFocus();
   };
 
@@ -311,6 +329,44 @@ export default function CommandPalette({
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
                   Dark / Light
+                </span>
+              </Command.Item>
+
+              <Command.Item
+                value="Boss Mode Overdrive"
+                keywords={["overdrive", "bankai", "konami", "secret", "boss"]}
+                onSelect={handleToggleOverdrive}
+                className={ITEM_CLASS}
+                style={{ fontFamily: "var(--font-sans)" }}
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Zap size={14} aria-hidden="true" />
+                  Boss Mode Overdrive
+                </span>
+                <span
+                  className="text-xs font-bold text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
+                  style={{ fontFamily: "var(--font-mono)" }}
+                >
+                  BANKAI // 覚醒
+                </span>
+              </Command.Item>
+
+              <Command.Item
+                value="Toggle Ninja SFX"
+                keywords={["sfx", "sound", "audio", "mute", "katana"]}
+                onSelect={handleToggleSfx}
+                className={ITEM_CLASS}
+                style={{ fontFamily: "var(--font-sans)" }}
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Volume2 size={14} aria-hidden="true" />
+                  Toggle Ninja SFX
+                </span>
+                <span
+                  className="text-xs font-bold text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
+                  style={{ fontFamily: "var(--font-mono)" }}
+                >
+                  Synth Audio
                 </span>
               </Command.Item>
 
