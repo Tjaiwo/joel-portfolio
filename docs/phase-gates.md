@@ -496,3 +496,23 @@ Branch `design/structural-manga` (`c29fa7f`) merged `--no-ff` into `main` at **`
   - `tsc --noEmit` & `npm run build` PASS (`21/21` static pages).
   - `verify-b7.mjs` PASS (`Anton` `h1`, `Inter Tight` body, `#FAFAF8`/`#0A0A0A`, `polygon` clip-path, 4-col mosaic, `borderRadius: 0px`, 0 horizontal overflow on desktop & `390×844` mobile, 0 axe violations across dark + light).
   - Regressions (local `127.0.0.1:3099`): `verify-wheel-v3.mjs` PASS (`20` axe sweeps + entry/drag/falloff/wrap), `verify-seo.mjs` PASS (`15` routes + `12` axe sweeps), `rsc-safety-net.mjs` PASS (`16` axe sweeps + drum + reduced-motion), `verify-b1.mjs` PASS (WebGL shader + warp + AbortController + fallback).
+
+---
+
+## Tier B8 — Anime/Manga Overdrive
+
+Branch `design/anime-overdrive` (`1f7444d`) merged `--no-ff` into `main` at **`5a280b5`** (Vercel Preview `DEP 8188235424: success`).
+
+- **About Page Grid Overlap (`/about`):**
+  - Replaced `md:pl-36 lg:pl-44` padding workaround with true `grid-cols-12` panel overlap in `src/app/about/page.tsx#L130-L170`: Portrait (`col-span-12 md:col-span-4 relative z-20 md:-mr-12 md:mt-12`) physically overlaps Bio (`col-span-12 md:col-span-8 relative z-10 manga-panel md:pl-16`) by `48px` while leaving a clean `20px` gutter before `"HEY! I'M JOEL."` (`portraitRight: 544`, `bioLeft: 496`, `h2Left: 564`), plus a giant faint `経歴` watermark behind the bio text.
+  - Moved `.manga-panel` and `.manga-gutter` into `@layer components` in `src/app/globals.css#L957-L984`.
+- **Drum Removal & 4-Panel Process Sequence (`/`):**
+  - Removed scroll-pinned `HowIWorkDrum` (`src/components/how-i-work-drum.tsx` deleted, `.drum-*` CSS removed) and replaced with static asymmetric zero-JS `ProcessSequence` (`src/components/process-sequence.tsx#L1-L87`) rendering 4 staggered `.manga-panel` action panels over `.anime-focus-lines` (`src/app/globals.css#L910-L917`).
+- **Typographic Aggression, Stickers, Rotation, `::before` Badges & 4rem SFX:**
+  - Rotated Hero `h1` by `-2deg` over `.anime-focus-lines` and overlapped `[JA]` monogram with weight-`900` `自己紹介` badge (`src/components/editorial-hero.tsx#L5-L54`).
+  - Added `.jp-sticker` Kanji tags physically overlapping section headers across `ProcessSequence`, `Selected Work`, `Testimonials`, and `/about` (`src/app/globals.css#L919-L933`, `src/app/page.tsx#L239-L246`, `src/components/testimonials.tsx#L26-L35`, `src/app/about/page.tsx#L179-L290`).
+  - Rotated project mosaic cards alternately by `+1deg` and `-1deg` (`src/app/page.tsx#L73`, `#L130-L137`), upgraded `.lp-card-sfx` to `4rem` `var(--font-manga-heading)` (`src/app/globals.css#L291-L315`), and added `.manga-panel-labeled::before` (`PANEL 01..` top-left black badges breaking borders) on case study blocks (`src/app/globals.css#L935-L955`, `src/components/case-study/blocks.tsx#L11-L162`).
+- **Verification:**
+  - `tsc --noEmit` & `npm run build` PASS (`21/21` static pages).
+  - `verify-b8.mjs` PASS (`0` overflow at `1440×900` and `390×844`; `0` axe violations on `/`, `/about`, `/projects/elin-group` dark + light; overlap geometry, focus lines, stickers, `+1deg`/`-1deg` mosaic, `64px` SFX, and `::before` `"PANEL 01"` verified).
+  - Regressions (local `127.0.0.1:3099`): `verify-seo.mjs` PASS (`15` routes, `12` axe checks), `rsc-safety-net.mjs` PASS (`16` axe checks, updated for `ProcessSequence`), `verify-wheel-v3.mjs` PASS (`20` axe checks, updated for `ProcessSequence`), `verify-b1.mjs` PASS.
