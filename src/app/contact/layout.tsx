@@ -28,6 +28,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/og/contact.png`,
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: "Contact Joel Akinlosotu — Start Your Next Web Project",
       },
     ],

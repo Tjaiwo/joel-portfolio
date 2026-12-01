@@ -29,6 +29,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/og/archive.png`,
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: archiveTitle,
       },
     ],

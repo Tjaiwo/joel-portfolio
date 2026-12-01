@@ -1,11 +1,20 @@
 "use client";
 
-import { Component, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import {
+  Component,
+  Suspense,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+  type ReactNode,
+} from "react";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
 import { Briefcase, Command, Volume2, VolumeX, SunMoon, Zap, ArrowUp } from "lucide-react";
 import { THEME_CHANGE_EVENT } from "@/components/coffee-toggle";
-import type { AttireTone, SamuraiPose } from "@/components/samurai-scene";
+import type { AttireTone, SamuraiPose, TimeOfDay } from "@/components/samurai-scene";
 import {
   SFX_CHANGE_EVENT,
   isSfxEnabled,
@@ -53,6 +62,9 @@ const REACTION_BUBBLES = [
   { sfx: "シュッ!", text: "Ninpo!" },
   { sfx: "ドン!", text: "Let's ship." },
   { sfx: "シャキーン!", text: "Stay sharp." },
+  { sfx: "技!", text: "0ms layout shift." },
+  { sfx: "爆速!", text: "16.7ms budget." },
+  { sfx: "満点!", text: "100 Lighthouse." },
 ];
 
 const KONAMI_SEQUENCE = [
@@ -79,6 +91,22 @@ const SCROLL_WAYPOINTS = [
 ];
 
 const CHECKPOINTS = [0.14, 0.32, 0.5, 0.68, 0.85];
+
+function getLagosTimeOfDay(): TimeOfDay {
+  try {
+    const hourStr = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Africa/Lagos",
+      hour: "numeric",
+      hour12: false,
+    }).format(new Date());
+    const hr = parseInt(hourStr, 10);
+    if (hr >= 0 && hr < 5) return "night";
+    if (hr >= 5 && hr < 11) return "morning";
+    return "day";
+  } catch {
+    return "day";
+  }
+}
 
 function interpolatePos(t: number, vw: number, vh: number, mobile: boolean) {
   const boxW = mobile ? 96 : 148;
@@ -174,7 +202,11 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
   const [pose, setPose] = useState<SamuraiPose>("ready");
   const [overdrive, setOverdrive] = useState(false);
   const [sfxEnabled, setSfxState] = useState(false);
+  const [timeOfDay, setTimeOfDay] = useState<TimeOfDay>("day");
+  const [chapterEnd, setChapterEnd] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const [dragPos, setDragPos] = useState<{ x: number; y: number } | null>(null);
   const [reaction, setReaction] = useState<{ sfx: string; text: string } | null>(null);
   const [lastReaction, setLastReaction] = useState<"idle" | "flip" | "slash" | "bubble">("idle");
   const [pos, setPos] = useState({ x: 1120, y: 460, boxW: 148, boxH: 176, rx: 0.86 });
@@ -183,14 +215,21 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
   const bubbleTimerRef = useRef<number | null>(null);
   const lastBandRef = useRef(0);
   const lastXRef = useRef<number | null>(null);
+  const lastScrollSampleRef = useRef<{ t: number; at: number } | null>(null);
   const posRef = useRef(pos);
   posRef.current = pos;
   const pathnameRef = useRef(pathname);
   pathnameRef.current = pathname;
+  const poseRef = useRef(pose);
+  poseRef.current = pose;
   const overdriveRef = useRef(overdrive);
   overdriveRef.current = overdrive;
   const konamiIndexRef = useRef(0);
   const hudMoverRef = useRef<HTMLDivElement>(null);
+
+  // Drag & toss state refs so tap clicks never trigger accidental drag
+  const dragOriginRef = useRef<{ startX: number; startY: number; boxX: number; boxY: number } | null>(null);
+  const didDragRef = useRef(false);
 
   const showBubble = useCallback((custom?: { sfx: string; text: string }, duration = 2200) => {
     const pick =
@@ -210,7 +249,12 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
       const cx = Math.min(window.innerWidth - 2, Math.max(2, p.x + p.boxW * 0.5));
       const cy = Math.min(window.innerHeight - 2, Math.max(2, p.y + p.boxH * 0.5));
       setAttireTone(sampleBackdropAttire(cx, cy));
-      setPose(detectSectionPose(pathnameRef.current, window.innerHeight));
+      const nextPose = detectSectionPose(pathnameRef.current, window.innerHeight);
+      if (nextPose !== poseRef.current) {
+        poseRef.current = nextPose;
+        setPose(nextPose);
+        window.dispatchEvent(new CustomEvent("ja-ninja-smoke"));
+      }
     },
     []
   );
@@ -219,6 +263,7 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
     const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReducedMotion(rm);
     setSfxState(isSfxEnabled());
+    setTimeOfDay(getLagosTimeOfDay());
 
     let contrastTimer: number | null = null;
     const updateLayout = (fireCheckpoints: boolean) => {
@@ -231,12 +276,25 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
           ? scrollProgress
           : Math.min(1, Math.max(0, window.scrollY / maxScroll));
 
+      // Detect chapter reading completion near footer on case studies
+      setChapterEnd(pathnameRef.current.startsWith("/projects/") && t > 0.82);
+
+      // Compute scroll speed for Mach-Dash Naruto run
+      const now = performance.now();
+      let isMach = false;
+      const prevSample = lastScrollSampleRef.current;
+      if (prevSample && now - prevSample.at < 180) {
+        const speed = Math.abs(t - prevSample.t) / Math.max(16, now - prevSample.at) * 1000;
+        if (speed > 1.35) isMach = true;
+      }
+      lastScrollSampleRef.current = { t, at: now };
+
       const next = interpolatePos(t, vw, vh, mobile);
       if (lastXRef.current !== null && !rm) {
         const dx = next.x - lastXRef.current;
         if (Math.abs(dx) > 4) {
           window.dispatchEvent(
-            new CustomEvent("ja-ninja-dash", { detail: { dir: dx > 0 ? 1 : -1 } })
+            new CustomEvent("ja-ninja-dash", { detail: { dir: dx > 0 ? 1 : -1, mach: isMach } })
           );
         }
       }
@@ -244,7 +302,6 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
       setPos(next);
       refreshBackdropAndPose(next);
 
-      // Re-sample once CSS translate3d settles on the destination section
       if (contrastTimer !== null) window.clearTimeout(contrastTimer);
       contrastTimer = window.setTimeout(() => {
         contrastTimer = null;
@@ -282,6 +339,12 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
     };
     const onHoverSlash = () => {
       showBubble({ sfx: "シュッ!", text: "Preview slice" }, 1050);
+    };
+    const onParried = () => {
+      showBubble({ sfx: "ガキン!", text: "PARRY!" }, 1350);
+    };
+    const onContactCelebrate = () => {
+      showBubble({ sfx: "祝!", text: "Sent!" }, 2400);
     };
     const onOverdriveEvent = (e: Event) => {
       const detail = (e as CustomEvent<{ active?: boolean }>).detail;
@@ -335,6 +398,8 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
     window.addEventListener(THEME_CHANGE_EVENT, onThemeSync);
     window.addEventListener(SFX_CHANGE_EVENT, onSfxSync);
     window.addEventListener("ja-hover-slash", onHoverSlash);
+    window.addEventListener("ja-ninja-parried", onParried);
+    window.addEventListener("ja-contact-celebrate", onContactCelebrate);
     window.addEventListener("ja-ninja-overdrive", onOverdriveEvent);
     window.addEventListener("keydown", onKonamiKey);
 
@@ -344,12 +409,72 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
       window.removeEventListener(THEME_CHANGE_EVENT, onThemeSync);
       window.removeEventListener(SFX_CHANGE_EVENT, onSfxSync);
       window.removeEventListener("ja-hover-slash", onHoverSlash);
+      window.removeEventListener("ja-ninja-parried", onParried);
+      window.removeEventListener("ja-contact-celebrate", onContactCelebrate);
       window.removeEventListener("ja-ninja-overdrive", onOverdriveEvent);
       window.removeEventListener("keydown", onKonamiKey);
       classObserver.disconnect();
       if (contrastTimer !== null) window.clearTimeout(contrastTimer);
     };
   }, [scrollProgress, refreshBackdropAndPose, showBubble, menuOpen]);
+
+  // Grab, drag & toss window listeners when active
+  const handleScenePointerDown = useCallback((e: ReactPointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    didDragRef.current = false;
+    dragOriginRef.current = {
+      startX: e.clientX,
+      startY: e.clientY,
+      boxX: posRef.current.x,
+      boxY: posRef.current.y,
+    };
+  }, []);
+
+  useEffect(() => {
+    const onWindowPointerMove = (e: PointerEvent) => {
+      const origin = dragOriginRef.current;
+      if (!origin) return;
+      const dx = e.clientX - origin.startX;
+      const dy = e.clientY - origin.startY;
+      if (!didDragRef.current && Math.hypot(dx, dy) > 8) {
+        didDragRef.current = true;
+        setDragging(true);
+        setMenuOpen(false);
+      }
+      if (didDragRef.current) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const { boxW, boxH } = posRef.current;
+        const nextX = Math.max(8, Math.min(vw - boxW - 8, Math.round(origin.boxX + dx)));
+        const nextY = Math.max(72, Math.min(vh - boxH - 80, Math.round(origin.boxY + dy)));
+        setDragPos({ x: nextX, y: nextY });
+      }
+    };
+
+    const onWindowPointerUp = () => {
+      if (!dragOriginRef.current) return;
+      dragOriginRef.current = null;
+      if (didDragRef.current) {
+        setDragging(false);
+        setDragPos(null);
+        window.dispatchEvent(new CustomEvent("ja-ninja-smoke"));
+        showBubble({ sfx: "ポイッ!", text: "Wheee!" }, 1400);
+        // Reset flag cleanly after click event cycle
+        window.setTimeout(() => {
+          didDragRef.current = false;
+        }, 50);
+      }
+    };
+
+    window.addEventListener("pointermove", onWindowPointerMove, { passive: true });
+    window.addEventListener("pointerup", onWindowPointerUp);
+    window.addEventListener("pointercancel", onWindowPointerUp);
+    return () => {
+      window.removeEventListener("pointermove", onWindowPointerMove);
+      window.removeEventListener("pointerup", onWindowPointerUp);
+      window.removeEventListener("pointercancel", onWindowPointerUp);
+    };
+  }, [showBubble]);
 
   // Close radial menu on outside click
   useEffect(() => {
@@ -364,16 +489,22 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
     return () => window.removeEventListener("pointerdown", onPointerDown);
   }, [menuOpen]);
 
-  // Re-sample contrast and pose after route transitions settle
+  // Re-sample contrast, pose, and smoke puff on route transitions
+  const firstRouteRef = useRef(true);
   useEffect(() => {
     setMenuOpen(false);
+    setChapterEnd(false);
+    if (!firstRouteRef.current) {
+      window.dispatchEvent(new CustomEvent("ja-ninja-smoke"));
+    }
+    firstRouteRef.current = false;
     const id = window.setTimeout(() => {
       refreshBackdropAndPose(posRef.current);
     }, 120);
     return () => window.clearTimeout(id);
   }, [pathname, refreshBackdropAndPose]);
 
-  // Defer WebGL mount until after initial paint / idle so LCP & TBT stay unblocked
+  // Defer WebGL mount until after initial paint / idle
   useEffect(() => {
     let cancelled = false;
     let timeoutId: number | null = null;
@@ -412,6 +543,7 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
   }, []);
 
   const handleNinjaClick = () => {
+    if (didDragRef.current) return;
     setMenuOpen((prev) => !prev);
     const roll = Math.random();
     if (roll < 0.34) {
@@ -486,7 +618,9 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
     window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   };
 
-  const onLeftSide = pos.rx < 0.45;
+  const renderX = dragPos ? dragPos.x : pos.x;
+  const renderY = dragPos ? dragPos.y : pos.y;
+  const onLeftSide = dragPos ? dragPos.x < window.innerWidth * 0.45 : pos.rx < 0.45;
   const quickActions = [
     { id: "work", label: "Work", icon: Briefcase, onClick: handleJumpWork, offset: 0 },
     { id: "palette", label: "Ctrl+K", icon: Command, onClick: handleOpenPalette, offset: 14 },
@@ -515,6 +649,8 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
       data-samurai-pose={pose}
       data-samurai-overdrive={overdrive ? "true" : "false"}
       data-samurai-sfx={sfxEnabled ? "on" : "off"}
+      data-samurai-time={timeOfDay}
+      data-samurai-chapter-end={chapterEnd ? "true" : "false"}
       data-samurai-last-reaction={lastReaction}
       className="samurai-hud-dock pointer-events-none fixed inset-0 z-[45] overflow-hidden bg-transparent"
     >
@@ -525,10 +661,11 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
         style={{
           width: `${pos.boxW}px`,
           height: `${pos.boxH}px`,
-          transform: `translate3d(${pos.x}px, ${pos.y}px, 0)`,
-          transition: reducedMotion
-            ? "none"
-            : "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)",
+          transform: `translate3d(${renderX}px, ${renderY}px, 0)`,
+          transition:
+            reducedMotion || dragging
+              ? "none"
+              : "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
       >
         {/* Decorative Canvas & Speech Bubble remain strictly aria-hidden="true" */}
@@ -542,6 +679,18 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
               style={{ fontFamily: "var(--font-mono)" }}
             >
               超覚醒 OVERDRIVE
+            </div>
+          )}
+
+          {chapterEnd && !overdrive && !reaction && (
+            <div
+              data-samurai-chapter-badge="true"
+              className={`pointer-events-none absolute -top-6 z-20 whitespace-nowrap bg-[#0A0A0A] text-[#FAFAF8] border-2 border-[#FAFAF8] shadow-[3px_3px_0_#9A3221] px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.1em] ${
+                onLeftSide ? "left-0" : "right-0"
+              }`}
+              style={{ fontFamily: "var(--font-mono)" }}
+            >
+              終 CHAPTER END
             </div>
           )}
 
@@ -581,6 +730,9 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
                   attireTone={attireTone}
                   pose={pose}
                   overdrive={overdrive}
+                  timeOfDay={timeOfDay}
+                  dragging={dragging}
+                  onDragStart={handleScenePointerDown}
                   onSamuraiClick={handleNinjaClick}
                 />
               </Suspense>

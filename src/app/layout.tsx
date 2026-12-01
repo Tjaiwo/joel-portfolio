@@ -61,7 +61,7 @@ const fraunces = Fraunces({
 
 const rootTitle = "Joel Akinlosotu — Web Developer & Designer in Lagos";
 const rootDescription =
-  "Lagos-based web developer and designer building fast Next.js, WordPress, and headless CMS sites with motion and design systems. Explore 9 live case studies.";
+  "Lagos-based web developer Joel Akinlosotu builds custom Next.js & WordPress sites (10+ yrs, 50+ launches, 95% retention). Explore 9 live case studies.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -95,6 +95,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/og/home.png`,
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: rootTitle,
       },
     ],
