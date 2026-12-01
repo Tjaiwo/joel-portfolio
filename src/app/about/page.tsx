@@ -32,6 +32,7 @@ export const metadata: Metadata = {
         url: `${SITE_URL}/og/about.png`,
         width: 1200,
         height: 630,
+        type: "image/png",
         alt: "About Joel Akinlosotu — Web Developer & Digital Studio",
       },
     ],
@@ -127,8 +128,8 @@ export default function AboutPage() {
 
       {/* Founder Profile */}
       <section className="lp-content mb-28 pt-4">
-        <div className="grid grid-cols-12 gap-y-8 md:gap-0 items-start">
-          <div className="col-span-12 md:col-span-4 relative z-20 md:-mr-12 md:mt-12">
+        <div className="grid grid-cols-12 gap-y-8 md:gap-0 items-center">
+          <div className="col-span-12 md:col-span-4 relative z-20 md:-mr-12">
             <CharacterCard
               src="/joel-photo.jpg"
               alt="Joel Akinlosotu, web developer and designer based in Lagos, Nigeria"

@@ -126,6 +126,7 @@ export default function ContactPage() {
         return;
       }
       setStatus("success");
+      window.dispatchEvent(new CustomEvent("ja-contact-celebrate"));
       setForm({ name: "", email: "", projectTypes: [], assets: [], budget: "", message: "", hearAbout: "", signup: false });
       setTimeout(() => setStatus("idle"), 6000);
     } catch (error) {
