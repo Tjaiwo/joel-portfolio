@@ -465,13 +465,13 @@ export function ProjectWheel({ projects }: { projects: WheelProject[] }) {
           </div>
 
           <div className="project-wheel-center" aria-hidden="true">
+            <span className="project-wheel-jp jp-accent">選択</span>
             <span className="project-wheel-index">
               {String(ariaActiveIndex + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
             </span>
             <span className="project-wheel-current">
               {projects[ariaActiveIndex]?.title ?? ""}
             </span>
-            <span className="project-wheel-jp jp-accent">現在</span>
           </div>
 
           {projects.map((project, i) => {
