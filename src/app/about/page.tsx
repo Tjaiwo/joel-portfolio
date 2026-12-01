@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CharacterCard } from "@/components/character-card";
+import { SamuraiAvatar } from "@/components/samurai-avatar";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { RevealText } from "@/components/reveal-text";
 import { IndustriesMarquee } from "@/components/industries-marquee";
@@ -129,13 +129,7 @@ export default function AboutPage() {
       <section className="lp-content mb-28 pt-4">
         <div className="grid grid-cols-12 gap-y-8 md:gap-0 items-start">
           <div className="col-span-12 md:col-span-4 relative z-20 md:-mr-12 md:mt-12">
-            <CharacterCard
-              src="/joel-photo.jpg"
-              alt="Joel Akinlosotu - Web Developer"
-              width={768}
-              height={1020}
-              sizes="(max-width: 768px) 100vw, 34vw"
-              priority
+            <SamuraiAvatar
               roleKanji="開発者"
               codeLabel="DEV // LAGOS"
             />

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import { Title as DialogTitle, Description as DialogDescription } from "@radix-ui/react-dialog";
@@ -44,6 +44,12 @@ export default function CommandPalette({
 }: CommandPaletteProps) {
   const router = useRouter();
   const navigatingRef = useRef(false);
+
+  useEffect(() => {
+    if (open) {
+      window.dispatchEvent(new CustomEvent("ja-slash-trigger"));
+    }
+  }, [open]);
 
   const closeAndRestoreFocus = () => {
     onOpenChange(false);

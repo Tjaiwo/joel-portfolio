@@ -150,7 +150,7 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
             type="button"
             onClick={openFromDesktopPill}
             aria-label="Open command palette"
-            className="inline-flex items-center justify-center gap-1 min-w-[44px] min-h-[44px] px-2.5 border border-[var(--border)]/40 text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--border)] transition-colors text-xs cursor-pointer"
+            className="inline-flex items-center justify-center gap-1 min-w-[44px] min-h-[44px] px-2.5 border border-[var(--border)]/40 text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--border)] text-xs cursor-pointer"
             style={{ fontFamily: "var(--font-mono)" }}
           >
             {platform === "mac" && (
