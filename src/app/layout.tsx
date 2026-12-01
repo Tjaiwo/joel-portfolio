@@ -11,6 +11,7 @@ import { EditorialFooter } from "@/components/editorial-footer";
 import { MotionProvider } from "@/components/motion-provider";
 import { RouteCurtain } from "@/components/route-curtain";
 import { NinjaPreloader } from "@/components/ninja-preloader";
+import { SamuraiAvatar } from "@/components/samurai-avatar";
 import { CASE_STUDIES } from "@/data/case-studies";
 import { motionCssVars } from "@/motion/tokens";
 import { JsonLd } from "@/components/json-ld";
@@ -152,6 +153,7 @@ export default function RootLayout({
           <EditorialFooter />
           <RouteCurtain projectTitles={projectTitles} />
         </MotionProvider>
+        <SamuraiAvatar />
       <JsonLd
         schema={{
           "@context": "https://schema.org",

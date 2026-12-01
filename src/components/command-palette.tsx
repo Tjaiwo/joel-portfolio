@@ -47,7 +47,7 @@ export default function CommandPalette({
 
   useEffect(() => {
     if (open) {
-      window.dispatchEvent(new CustomEvent("ja-slash-trigger"));
+      window.dispatchEvent(new CustomEvent("ja-samurai-bow"));
     }
   }, [open]);
 
