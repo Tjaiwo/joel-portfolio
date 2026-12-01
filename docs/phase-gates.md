@@ -516,3 +516,26 @@ Branch `design/anime-overdrive` (`1f7444d`) merged `--no-ff` into `main` at **`5
   - `tsc --noEmit` & `npm run build` PASS (`21/21` static pages).
   - `verify-b8.mjs` PASS (`0` overflow at `1440×900` and `390×844`; `0` axe violations on `/`, `/about`, `/projects/elin-group` dark + light; overlap geometry, focus lines, stickers, `+1deg`/`-1deg` mosaic, `64px` SFX, and `::before` `"PANEL 01"` verified).
   - Regressions (local `127.0.0.1:3099`): `verify-seo.mjs` PASS (`15` routes, `12` axe checks), `rsc-safety-net.mjs` PASS (`16` axe checks, updated for `ProcessSequence`), `verify-wheel-v3.mjs` PASS (`20` axe checks, updated for `ProcessSequence`), `verify-b1.mjs` PASS.
+
+---
+
+## Tier B9 — The Immersive Experience
+
+Branch `design/immersive-experience` (`3b3543d`) merged `--no-ff` into `main` at **`0843d91`** (Vercel Production `DEP 8189410728: success` at `https://joel-portfolio-86toxvmrc-tjaiwos-projects.vercel.app`).
+
+- **Ninja Slash Preloader (`src/components/ninja-preloader.tsx`, `src/app/layout.tsx`, `src/app/globals.css`):**
+  - Pure CSS `clip-path`, inline blade SVG accents, and Framer Motion (`m.div` / `AnimatePresence` under `LazyMotion strict`) sequence completing in `~1.42s` (`<= 1.5s`): `charge` (`[JA]` in `Anton` + `覚醒`), `slash` (diagonal crimson/white katana blade line), and `split` (top-left/bottom-right triangular halves sliding diagonally apart with `clipPath: "inset(0)"`).
+  - Plays once per browser session via `sessionStorage` key `ja:intro-played`, locks body scroll via `html[data-preloader-lock="1"]` (unclobbered by `TopNav`), unmounts cleanly at `done`, and bypasses completely under `prefers-reduced-motion: reduce`.
+- **Hanko Stamp Logo (`src/components/top-nav.tsx`, `src/app/globals.css`):**
+  - Replaced plain desktop and mobile drawer `<JA/>` monograms with `.hanko-stamp` (`3px solid var(--primary)`, `-5deg` rotation, `2px 2px 0 var(--primary)` hard shadow, `Anton` bold chop seal) with `scale(1.05)` and ink glow bleed on hover while preserving `44px` tap targets.
+- **Full-Screen RPG Command Palette (`src/components/command-palette.tsx`, `src/app/globals.css`):**
+  - Redesigned `Ctrl+K` modal into a full-viewport `#0A0A0A` tactical RPG overlay with halftone dot backdrop, `系統メニュー // TACTICAL COMMAND` header bar, `36px` `Anton` search input with crimson underline, weight-`900` Japanese + English group headers (`移動 · PAGES`, `案件 · PROJECTS`, `操作 · ACTIONS`), crimson clipped-chevron active row highlight (`.rpg-item-active[data-selected="true"]`), and `.rpg-palette-enter` screen-shake animation (disabled under reduced motion). All `16` `[cmdk-item]` commands intact.
+- **Manga Character Card (`src/components/character-card.tsx`, `src/app/about/page.tsx`):**
+  - Wrapped `/joel-photo.jpg` on `/about` in `<CharacterCard>` featuring `grayscale(100%) contrast(150%)`, `.halftone` texture finish, bevelled `clip-path`, `DEV // LAGOS` corner index tag, vertical `writing-mode: vertical-rl` `開発者` dossier strip, and hover focus-lines + target lock reticle while preserving the Tier B8 `48px` physical `grid-cols-12` overlap (`portraitRight: 544`, `bioLeft: 496`).
+- **Tactile Mechanical `.manga-button` CTAs (`src/app/globals.css`, `about/page.tsx`, `case-study/hero.tsx`, `contact/page.tsx`, `page.tsx`):**
+  - Styled primary actions (`"Work with me"`, `"Start a conversation"`, `"View live site"`, `"SUBMIT ENQUIRY"`) with `.manga-button` (`0px` radius, `3px solid var(--border)`, `4px 4px 0 var(--border)` shadow, `Anton` uppercase display) and mechanical `:active` press (`translate(4px, 4px)`, shadow removal).
+- **Verification (local `http://127.0.0.1:3099`):**
+  - `npx tsc --noEmit` & `npm run build` PASS (`21/21` static pages).
+  - `verify-b9.mjs` PASS (`phase: "slash"` -> scroll locked `overflow: "hidden"` -> unmounted `count: 0` & `ja:intro-played = "1"` -> `reloadCount: 0` -> reduced-motion bypassed; Hanko `borderRadius: 0px` rotated matrix; RPG palette `16` items + `36px` `Anton` input; CharacterCard grayscale/contrast/halftone/`開発者`/`overlapPx: 48`; `0` mobile overflow across `/`, `/about`, `/projects/elin-group`, `/contact`; `0` `axe-core` violations across all 9 sweeps including open RPG Command Palette in Dark and Light modes).
+  - Regressions (local `127.0.0.1:3099`): `verify-b8.mjs` PASS (`6` `axe` checks `0`, `0` mobile overflow), `verify-b1.mjs` PASS (`p95: 16.7 ms`, `axe` `0`), `verify-seo.mjs` PASS (`15` routes, `12` `axe` checks `0`), `rsc-safety-net.mjs` PASS (`16` `axe` checks `0`). `verify-wheel-v3.mjs` entry timing check at `L268` hit SwiftShader 6 FPS compositor variance (`got -41.09` / `-46.45` under SwiftShader frame skip vs `[-140, -100]`); standard headless Chromium 60fps trace verified exact curve (`-133.44°` at `87 ms`, `-123.22°` at `103 ms`, `-104.28°` at `137 ms`), with zero code changes made to `project-wheel.tsx`.
+  - **Screenshots (`C:\Users\Lenovo\.gemini\antigravity\brain\44d40d08-9a97-4d2b-9fce-2ae1fc596168\`):** `b9-preloader-mid.png`, `b9-palette-open.png`, `b9-about-character-card.png`, `b9-hero-buttons-1440.png`.
