@@ -28,10 +28,13 @@ const CONTACT_EMAIL = "joelakinlosotu@gmail.com";
 const GITHUB_URL = "https://github.com/Tjaiwo";
 
 const ITEM_CLASS =
-  "group rpg-item-active flex items-center justify-between gap-3 px-4 py-3 text-base font-medium cursor-pointer select-none transition-colors text-[#FAFAF8] border-l-4 border-transparent data-[selected=true]:border-[#FAFAF8] focus-visible:outline-2 focus-visible:outline-[#E06B56] focus-visible:outline-offset-[-2px]";
+  "group rpg-item-active flex items-center justify-between gap-3 px-5 py-3 text-sm sm:text-base font-bold uppercase tracking-[0.04em] cursor-pointer select-none transition-colors text-[#FAFAF8] focus-visible:outline-2 focus-visible:outline-[var(--primary)] focus-visible:outline-offset-[-2px]";
+
+const GROUP_HEADING_TOP_CLASS =
+  "mb-4 [&_[cmdk-group-heading]]:px-5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-sm [&_[cmdk-group-heading]]:font-black [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-[var(--primary)]";
 
 const GROUP_HEADING_CLASS =
-  "mb-3 pt-3 border-t-2 border-dashed border-[#FAFAF8]/20 [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-sm [&_[cmdk-group-heading]]:font-black [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-[#E06B56]";
+  "mb-4 pt-3 border-t-2 border-dashed border-[#FAFAF8]/20 [&_[cmdk-group-heading]]:px-5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-sm [&_[cmdk-group-heading]]:font-black [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-[var(--primary)]";
 
 export default function CommandPalette({
   open,
@@ -104,8 +107,8 @@ export default function CommandPalette({
         open={open}
         onOpenChange={handleOpenChange}
         label="Command palette"
-        overlayClassName="fixed inset-0 z-[110] bg-[#0A0A0A]/95"
-        contentClassName="fixed inset-0 z-[120] flex flex-col justify-start pt-6 sm:pt-12 md:pt-16 px-4 sm:px-8 md:px-12 pb-6 outline-none"
+        overlayClassName="fixed inset-0 z-[110] bg-[#0A0A0A]"
+        contentClassName="rpg-palette-surface fixed inset-0 z-[120] flex flex-col justify-start pt-6 sm:pt-10 md:pt-14 px-4 sm:px-8 md:px-12 pb-6 outline-none"
       >
         <DialogTitle className="sr-only">Command palette</DialogTitle>
         <DialogDescription className="sr-only">
@@ -127,20 +130,20 @@ export default function CommandPalette({
           initial={{ opacity: 0, y: -16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: durations.fast, ease: easings.editorial }}
-          className="rpg-palette-enter relative z-10 w-full max-w-[920px] mx-auto max-h-[calc(100vh-3rem)] flex flex-col border-4 border-[#FAFAF8] bg-[#0A0A0A] text-[#FAFAF8] shadow-[8px_8px_0_#9A3221] overflow-hidden"
+          className="rpg-palette-enter relative z-10 w-full max-w-[960px] mx-auto max-h-[calc(100vh-3rem)] flex flex-col border-4 border-[#FAFAF8] bg-[#0A0A0A] text-[#FAFAF8] shadow-[8px_8px_0_#9A3221] overflow-hidden"
           style={{ fontFamily: "var(--font-sans)" }}
         >
           {/* RPG HUD Top Strip */}
-          <div className="flex items-center justify-between px-5 py-2.5 bg-[#9A3221] text-[#FAFAF8] border-b-4 border-[#FAFAF8]">
-            <div className="flex items-center gap-3">
+          <div className="flex items-center justify-between gap-2 px-4 sm:px-5 py-2.5 bg-[#9A3221] text-[#FAFAF8] border-b-4 border-[#FAFAF8]">
+            <div className="flex items-center gap-3 min-w-0">
               <span
-                className="text-sm font-black tracking-[0.18em]"
+                className="text-sm font-black tracking-[0.16em] whitespace-nowrap shrink-0"
                 style={{ fontFamily: "var(--font-manga-jp)" }}
               >
                 系統メニュー
               </span>
               <span
-                className="text-xs uppercase tracking-[0.14em]"
+                className="hidden sm:inline text-xs uppercase tracking-[0.14em] whitespace-nowrap"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
                 // TACTICAL COMMAND
@@ -157,12 +160,12 @@ export default function CommandPalette({
             </button>
           </div>
 
-          {/* Massive Anton Search Bar with Red Underline */}
-          <div className="flex items-center gap-4 px-5 py-4 border-b-4 border-[#E06B56] bg-[#0A0A0A]">
-            <Search size={24} className="text-[#E06B56] shrink-0" aria-hidden="true" />
+          {/* Massive Anton Search Bar with 4px var(--primary) Underline */}
+          <div className="flex items-center gap-4 px-5 py-4 border-b-4 border-[var(--primary)] bg-[#0A0A0A]">
+            <Search size={28} className="text-[var(--primary)] shrink-0" aria-hidden="true" />
             <Command.Input
               placeholder="SEARCH TARGETS OR COMMANDS..."
-              className="w-full bg-transparent text-2xl sm:text-3xl md:text-4xl uppercase tracking-[0.02em] text-[#FAFAF8] placeholder:text-[#B0AFA9] focus:outline-none"
+              className="w-full bg-transparent text-4xl sm:text-5xl leading-none uppercase tracking-[0.02em] text-[#FAFAF8] placeholder:text-[#B0AFA9] focus:outline-none"
               style={{ fontFamily: "var(--font-manga-heading)" }}
             />
           </div>
@@ -174,8 +177,8 @@ export default function CommandPalette({
             </Command.Empty>
 
             <Command.Group
-              heading="移動 · PAGES"
-              className="mb-4 [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-sm [&_[cmdk-group-heading]]:font-black [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-[#E06B56]"
+              heading="移動 (Navigation)"
+              className={GROUP_HEADING_TOP_CLASS}
               style={{ fontFamily: "var(--font-manga-jp)" }}
             >
               <Command.Item
@@ -186,7 +189,7 @@ export default function CommandPalette({
               >
                 <span>Home</span>
                 <span
-                  className="text-xs text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
+                  className="text-xs font-bold text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
                   /
@@ -200,7 +203,7 @@ export default function CommandPalette({
               >
                 <span>About</span>
                 <span
-                  className="text-xs text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
+                  className="text-xs font-bold text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
                   /about
@@ -214,7 +217,7 @@ export default function CommandPalette({
               >
                 <span>Archive</span>
                 <span
-                  className="text-xs text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
+                  className="text-xs font-bold text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
                   /archive
@@ -228,7 +231,7 @@ export default function CommandPalette({
               >
                 <span>Contact</span>
                 <span
-                  className="text-xs text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
+                  className="text-xs font-bold text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
                   /contact
@@ -237,7 +240,7 @@ export default function CommandPalette({
             </Command.Group>
 
             <Command.Group
-              heading="案件 · PROJECTS"
+              heading="実績 (Works)"
               className={GROUP_HEADING_CLASS}
               style={{ fontFamily: "var(--font-manga-jp)" }}
             >
@@ -250,20 +253,20 @@ export default function CommandPalette({
                   className={ITEM_CLASS}
                   style={{ fontFamily: "var(--font-sans)" }}
                 >
-                  <span className="truncate">{project.title}</span>
+                  <span className="truncate min-w-0 flex-1">{project.title}</span>
                   <span
-                    className="inline-flex items-center gap-1.5 text-xs text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8] shrink-0"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8] max-w-[44%] sm:max-w-none shrink-0"
                     style={{ fontFamily: "var(--font-mono)" }}
                   >
-                    {project.industry}
-                    <ArrowUpRight size={13} aria-hidden="true" />
+                    <span className="truncate">{project.industry}</span>
+                    <ArrowUpRight size={13} className="shrink-0" aria-hidden="true" />
                   </span>
                 </Command.Item>
               ))}
             </Command.Group>
 
             <Command.Group
-              heading="操作 · ACTIONS"
+              heading="実行 (Execute)"
               className={GROUP_HEADING_CLASS}
               style={{ fontFamily: "var(--font-manga-jp)" }}
             >
@@ -279,7 +282,7 @@ export default function CommandPalette({
                   Copy email
                 </span>
                 <span
-                  className="text-xs text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
+                  className="text-xs font-bold text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
                   {CONTACT_EMAIL}
@@ -298,7 +301,7 @@ export default function CommandPalette({
                   Toggle theme
                 </span>
                 <span
-                  className="text-xs text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
+                  className="text-xs font-bold text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
                   Dark / Light
