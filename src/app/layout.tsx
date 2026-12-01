@@ -143,7 +143,7 @@ export default function RootLayout({
     >
       <body>
         <MotionProvider>
-          <NinjaPreloader />
+          <NinjaPreloader projectTitles={projectTitles} />
           <TopNav projects={commandProjects} />
           <ThemeProvider>{children}</ThemeProvider>
           <Analytics />

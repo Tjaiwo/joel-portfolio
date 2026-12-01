@@ -114,7 +114,9 @@ function ProjectCard({ project, index }: { project: CaseStudy; index: number }) 
           ))}
         </div>
         <p className="text-[11px] text-primary mb-2 leading-relaxed">{project.cardResults}</p>
-        <Link href={`/projects/${project.slug}`} className="lp-card-cta">View Case Study <ArrowUpRight size={11} /></Link>
+        <Link href={`/projects/${project.slug}`} className="lp-card-cta">
+          View Case Study <ArrowUpRight size={13} aria-hidden="true" />
+        </Link>
         {project.designer && (
           <p className="text-[9px] text-muted-foreground mt-2 pt-2 border-t border-dashed border-border">
             UI/UX - <a href={DESIGNER.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">{DESIGNER.name}</a>
@@ -140,50 +142,88 @@ function ProjectCard({ project, index }: { project: CaseStudy; index: number }) 
 
 function ProjectDenseIndex({ projects }: { projects: CaseStudy[] }) {
   return (
-    <div className="manga-gutter p-5 md:p-8">
-      <div className="index-table-wrap">
+    <div className="rpg-palette-surface relative overflow-hidden border-4 border-[var(--border)] bg-[#0A0A0A] text-[#FAFAF8] shadow-[8px_8px_0_#9A3221]">
       <div
-        className="hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_56px_minmax(0,1.8fr)_24px] gap-4 pb-3 border-b border-dashed border-[var(--primary)] text-[11px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]"
         aria-hidden="true"
-      >
-        <span>Project</span>
-        <span>Client</span>
-        <span>Year</span>
-        <span>Stack</span>
-        <span className="text-right">→</span>
+        className="halftone"
+        style={{
+          backgroundImage: "radial-gradient(rgba(250, 250, 248, 0.25) 1.25px, transparent 1.25px)",
+          backgroundSize: "8px 8px",
+          opacity: 0.22,
+        }}
+      />
+
+      <div className="relative z-10 flex items-center justify-between gap-2 px-4 sm:px-6 py-2.5 bg-[#9A3221] text-[#FAFAF8] border-b-4 border-[#FAFAF8]">
+        <div className="flex items-center gap-3 min-w-0">
+          <span
+            className="text-sm font-black tracking-[0.16em] whitespace-nowrap"
+            style={{ fontFamily: "var(--font-manga-jp)" }}
+          >
+            実戦目録
+          </span>
+          <span
+            className="hidden sm:inline text-xs uppercase tracking-[0.14em]"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            // TACTICAL INDEX
+          </span>
+        </div>
+        <span
+          className="px-2.5 py-0.5 bg-[#0A0A0A] text-[#FAFAF8] border-2 border-[#FAFAF8] text-[11px] font-bold uppercase tracking-[0.1em] shrink-0"
+          style={{ fontFamily: "var(--font-mono)" }}
+        >
+          {String(projects.length).padStart(2, "0")} RECORDS
+        </span>
       </div>
 
-      <ul data-index-rows="">
-        {projects.map((cs) => (
-          <li key={cs.slug}>
-            <Link
-              href={`/projects/${cs.slug}`}
-              data-index-row=""
-              data-preview={cs.cardImage}
-              className="group grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_56px_minmax(0,1.8fr)_24px] items-center gap-x-4 gap-y-1 py-3.5 min-h-[48px] border-b border-dashed border-[var(--border)]/50 hover:bg-[var(--secondary)]/60 transition-colors px-2 -mx-2"
-            >
-              <span className="font-sans text-base font-medium text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
-                {cs.title}
-              </span>
-              <span className="text-xs text-[var(--muted-foreground)] col-span-2 md:col-span-1">
-                {cs.meta.industry}
-              </span>
-              <span className="text-xs text-[var(--muted-foreground)] tabular-nums row-start-1 col-start-2 md:row-start-auto md:col-start-auto justify-self-end md:justify-self-start">
-                {extractYear(cs.meta.date)}
-              </span>
-              <span className="text-xs text-[var(--muted-foreground)] col-span-2 md:col-span-1">
-                {cs.cardTags.slice(0, 3).join(" / ")}
-              </span>
-              <span
-                className="hidden md:inline-flex justify-self-end text-[var(--muted-foreground)] group-hover:text-[var(--primary)] transition-colors"
-                aria-hidden="true"
+      <div className="index-table-wrap relative z-10 p-4 sm:p-6">
+        <div
+          className="hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_56px_minmax(0,1.8fr)_24px] gap-4 pb-3 border-b-4 border-[#E06B56] text-xs font-black uppercase tracking-[0.12em] text-[#E06B56]"
+          style={{ fontFamily: "var(--font-manga-jp)" }}
+          aria-hidden="true"
+        >
+          <span>案件 Project</span>
+          <span>業界 Sector</span>
+          <span>年 Year</span>
+          <span>技術 Stack</span>
+          <span className="text-right">→</span>
+        </div>
+
+        <ul data-index-rows="" className="mt-2">
+          {projects.map((cs) => (
+            <li key={cs.slug}>
+              <Link
+                href={`/projects/${cs.slug}`}
+                data-index-row=""
+                data-preview={cs.cardImage}
+                className="group rpg-item-active rpg-index-row grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_56px_minmax(0,1.8fr)_24px] items-center gap-x-4 gap-y-1 py-3.5 min-h-[48px] border-b-2 border-dashed border-[#FAFAF8]/20 transition-colors px-4 -mx-1 focus-visible:outline-2 focus-visible:outline-[#E06B56] focus-visible:outline-offset-[-2px]"
+                style={{ fontFamily: "var(--font-sans)" }}
               >
-                <ArrowUpRight size={14} />
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+                <span className="text-base font-bold uppercase tracking-[0.04em] text-[#FAFAF8] transition-colors">
+                  {cs.title}
+                </span>
+                <span className="text-xs font-bold uppercase tracking-[0.05em] text-[#B0AFA9] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] col-span-2 md:col-span-1 transition-colors">
+                  {cs.meta.industry}
+                </span>
+                <span
+                  className="text-xs font-bold tabular-nums text-[#B0AFA9] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] row-start-1 col-start-2 md:row-start-auto md:col-start-auto justify-self-end md:justify-self-start transition-colors"
+                  style={{ fontFamily: "var(--font-mono)" }}
+                >
+                  {extractYear(cs.meta.date)}
+                </span>
+                <span className="text-xs font-bold uppercase tracking-[0.04em] text-[#B0AFA9] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] col-span-2 md:col-span-1 transition-colors">
+                  {cs.cardTags.slice(0, 3).join(" / ")}
+                </span>
+                <span
+                  className="hidden md:inline-flex justify-self-end text-[#E06B56] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] transition-colors"
+                  aria-hidden="true"
+                >
+                  <ArrowUpRight size={15} />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );
@@ -282,9 +322,9 @@ export default function Page() {
             </a>
             <a
               href="/about"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-dotted border-border text-sm font-medium hover:bg-secondary transition-colors"
+              className="manga-button-secondary text-base"
             >
-              Read my story <ArrowRight size={14} />
+              Read my story <ArrowRight size={15} />
             </a>
           </div>
         </div>
