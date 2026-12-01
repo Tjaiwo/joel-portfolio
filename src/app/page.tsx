@@ -8,7 +8,7 @@ import { RevealText } from "@/components/reveal-text";
 import { ProjectViewSwitcher } from "@/components/project-view-switcher";
 import { ProjectHoverPreview } from "@/components/project-hover-preview";
 import { ProjectWheel, type WheelProject } from "@/components/project-wheel";
-import { HowIWorkDrum } from "@/components/how-i-work-drum";
+import { ProcessSequence } from "@/components/process-sequence";
 import { JsonLd } from "@/components/json-ld";
 import { AUTHOR_NAME, SITE_URL } from "@/lib/seo";
 import { getFeaturedCaseStudies, type CaseStudy } from "@/data/case-studies";
@@ -70,6 +70,7 @@ const SFX_LABELS = ["ドン！", "バン！", "ゴゴ！"] as const;
 function ProjectCard({ project, index }: { project: CaseStudy; index: number }) {
   const sfxLabel = SFX_LABELS[index % SFX_LABELS.length];
   const spanClass = MOSAIC_SPANS[index] ?? "md:col-span-2";
+  const tiltClass = index % 2 === 0 ? "rotate-[1deg]" : "-rotate-[1deg]";
   const cardContent = (
     <>
       <span className="lp-card-halftone" aria-hidden="true" />
@@ -124,13 +125,13 @@ function ProjectCard({ project, index }: { project: CaseStudy; index: number }) 
   );
 
   if (index < 3) {
-    return <div className={`lp-card group flex flex-col justify-between ${spanClass}`}>{cardContent}</div>;
+    return <div className={`lp-card group flex flex-col justify-between ${spanClass} ${tiltClass}`}>{cardContent}</div>;
   }
 
   return (
     <RevealOnScroll
       delayMs={40 * Math.min(index, 6)}
-      className={`lp-card group flex flex-col justify-between ${spanClass}`}
+      className={`lp-card group flex flex-col justify-between ${spanClass} ${tiltClass}`}
     >
       {cardContent}
     </RevealOnScroll>
@@ -202,7 +203,7 @@ export default function Page() {
   }));
 
   const stageSlot = (
-    <div data-stage-grid="" className="grid grid-cols-1 md:grid-cols-4 gap-6">
+    <div data-stage-grid="" className="grid grid-cols-1 md:grid-cols-4 gap-6 px-1 py-2 overflow-x-clip">
       {featuredProjects.map((project, i) => (
         <ProjectCard key={project.slug} project={project} index={i} />
       ))}
@@ -231,17 +232,17 @@ export default function Page() {
       <JsonLd schema={homeItemListSchema} />
       <EditorialHero />
 
-      <HowIWorkDrum />
+      <ProcessSequence />
 
-      <section className="lp-section !pt-[100px] lg:!pt-[180px]">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
-          <div className="flex items-baseline gap-3">
+      <section className="lp-section pt-16 lg:pt-24">
+        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+          <div className="relative inline-block">
+            <span className="jp-sticker jp-accent -top-4 -right-9 rotate-3" aria-hidden="true">
+              実績
+            </span>
             <RevealText as="h2" className="lp-heading !mb-0">
               Selected work: 100% shipped by Joel
             </RevealText>
-            <span className="jp-accent text-sm font-black text-primary" aria-hidden="true">
-              実績
-            </span>
           </div>
           <Link
             href="/archive"

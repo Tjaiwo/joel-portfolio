@@ -22,16 +22,16 @@ const TESTIMONIALS = [
 export function Testimonials() {
   return (
     <section className="lp-section border-t-4 border-[var(--border)]">
-      <p className="lp-section-label">
-        CH.04 // PEOPLE TALK*{" "}
-        <span className="jp-accent ml-2 font-black text-primary" aria-hidden="true">
+      <p className="lp-section-label">CH.04 // PEOPLE TALK*</p>
+      <div className="relative inline-block">
+        <span className="jp-sticker jp-accent -top-3 -right-8 -rotate-3" aria-hidden="true">
           評価
         </span>
-      </p>
-      <RevealText as="h2" className="lp-heading">
-        Feedback from recent<br />
-        <em>client collaborations.</em>
-      </RevealText>
+        <RevealText as="h2" className="lp-heading">
+          Feedback from recent<br />
+          <em>client collaborations.</em>
+        </RevealText>
+      </div>
 
       <div className="grid md:grid-cols-3 gap-8">
         {TESTIMONIALS.map((t, i) => (

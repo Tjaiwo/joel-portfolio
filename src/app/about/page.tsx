@@ -127,18 +127,15 @@ export default function AboutPage() {
 
       {/* Founder Profile */}
       <section className="lp-content mb-28 pt-4">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-0 items-start">
-          <div className="md:col-start-1 md:col-span-5 md:row-start-1 relative z-20 md:mt-6">
-            <div
-              className="manga-gutter relative overflow-hidden bg-card !p-2"
-              style={{ boxShadow: "10px 10px 0px var(--border)" }}
-            >
+        <div className="grid grid-cols-12 gap-y-8 md:gap-0 items-start">
+          <div className="col-span-12 md:col-span-4 relative z-20 md:-mr-12 md:mt-12">
+            <div className="manga-panel relative overflow-hidden bg-card !p-2">
               <Image
                 src="/joel-photo.jpg"
                 alt="Joel Akinlosotu - Web Developer"
                 width={768}
                 height={1020}
-                sizes="(max-width: 768px) 100vw, 42vw"
+                sizes="(max-width: 768px) 100vw, 34vw"
                 priority
                 fetchPriority="high"
                 className="w-full h-auto object-cover"
@@ -146,8 +143,14 @@ export default function AboutPage() {
             </div>
           </div>
 
-          <div className="md:col-start-5 md:col-span-8 md:row-start-1 relative z-10 manga-panel text-lg text-muted-foreground leading-relaxed">
-            <div className="md:pl-36 lg:pl-44 xl:pl-52 space-y-6">
+          <div className="col-span-12 md:col-span-8 relative z-10 manga-panel overflow-hidden md:pl-16 text-lg text-muted-foreground leading-relaxed">
+            <span
+              className="jp-accent pointer-events-none select-none absolute right-4 bottom-2 text-[9rem] md:text-[13rem] font-black leading-none text-[var(--foreground)] opacity-[0.05]"
+              aria-hidden="true"
+            >
+              経歴
+            </span>
+            <div className="relative z-10 space-y-6">
               <RevealText as="h2" className="text-4xl md:text-6xl text-foreground mb-8">
                 Hey! I&apos;m Joel.
               </RevealText>
@@ -179,11 +182,11 @@ export default function AboutPage() {
         >
           能
         </span>
-        <p className="lp-section-label">
-          Capabilities{" "}
-          <span className="jp-accent ml-2 font-black text-primary" aria-hidden="true">能力</span>
-        </p>
-        <RevealText as="h2" className="lp-heading">What I can do for you.</RevealText>
+        <p className="lp-section-label">Capabilities</p>
+        <div className="relative inline-block">
+          <span className="jp-sticker jp-accent -top-3 -right-8 rotate-3" aria-hidden="true">能力</span>
+          <RevealText as="h2" className="lp-heading">What I can do for you.</RevealText>
+        </div>
         
         <div className="grid md:grid-cols-3 gap-8 mt-12 py-8">
           <div className="space-y-4">
@@ -212,10 +215,10 @@ export default function AboutPage() {
         >
           経
         </span>
-        <p className="lp-section-label">
-          Experience{" "}
-          <span className="jp-accent ml-2 font-black text-primary" aria-hidden="true">経歴</span>
-        </p>
+        <div className="relative flex items-center gap-3">
+          <p className="lp-section-label">Experience</p>
+          <span className="jp-sticker jp-accent static relative -top-1 -rotate-2" aria-hidden="true">経歴</span>
+        </div>
         <RevealText as="h2" className="lp-heading">Where I&apos;ve worked.</RevealText>
 
         <div className="mt-8">
@@ -257,11 +260,11 @@ export default function AboutPage() {
         >
           学
         </span>
-        <p className="lp-section-label">
-          Education{" "}
-          <span className="jp-accent ml-2 font-black text-primary" aria-hidden="true">学歴</span>
-        </p>
-        <RevealText as="h2" className="lp-heading">Where I studied.</RevealText>
+        <p className="lp-section-label">Education</p>
+        <div className="relative inline-block">
+          <span className="jp-sticker jp-accent -top-3 -right-8 -rotate-3" aria-hidden="true">学歴</span>
+          <RevealText as="h2" className="lp-heading">Where I studied.</RevealText>
+        </div>
         <div className="grid md:grid-cols-4 gap-4 mt-8">
           <div className="md:col-span-2">
             <h3 className="text-lg">Federal University of Technology, Akure</h3>
@@ -279,11 +282,11 @@ export default function AboutPage() {
         >
           技
         </span>
-        <p className="lp-section-label">
-          Skills{" "}
-          <span className="jp-accent ml-2 font-black text-primary" aria-hidden="true">技術</span>
-        </p>
-        <RevealText as="h2" className="lp-heading">What I work with.</RevealText>
+        <p className="lp-section-label">Skills</p>
+        <div className="relative inline-block">
+          <span className="jp-sticker jp-accent -top-3 -right-8 rotate-2" aria-hidden="true">技術</span>
+          <RevealText as="h2" className="lp-heading">What I work with.</RevealText>
+        </div>
 
         <div className="space-y-8 mt-8">
           {Object.entries(SKILLS).map(([category, items]) => (
