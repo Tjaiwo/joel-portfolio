@@ -125,6 +125,7 @@ export function NinjaPreloader() {
     const strikeTimer = window.setTimeout(() => {
       setPhase("strike");
       setRedFlash(true);
+      window.dispatchEvent(new CustomEvent("ja-slash-trigger"));
     }, 400);
 
     const flashOffTimer = window.setTimeout(() => {

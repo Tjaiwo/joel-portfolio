@@ -120,6 +120,9 @@ export function ProjectViewSwitcher({ stage, wheel, index }: ProjectViewSwitcher
 
   const selectView = (next: ProjectViewMode) => {
     setView(next);
+    if (next === "wheel") {
+      window.dispatchEvent(new CustomEvent("ja-slash-trigger"));
+    }
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
