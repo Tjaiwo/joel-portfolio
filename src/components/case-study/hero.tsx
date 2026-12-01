@@ -16,9 +16,9 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
   const stack = cs.cardTags.slice(0, 2).join(", ");
 
   return (
-    <section className="cs-hero relative w-full min-h-[560px] lg:min-h-[680px] border-b-4 border-[var(--border)] pt-[68px] md:pt-[76px] overflow-hidden bg-[#0A0A0A]">
+    <section className="cs-hero relative w-full min-h-[560px] lg:min-h-[680px] border-b-4 border-[var(--border)] pt-[68px] md:pt-[76px] overflow-hidden bg-[#1C1C20]">
       {/* Full-bleed manga monochrome background layer */}
-      <figure className="cs-hero-frame absolute inset-0 w-full h-full bg-[#0A0A0A]">
+      <figure className="cs-hero-frame absolute inset-0 w-full h-full bg-[#1C1C20]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={cs.heroImage}

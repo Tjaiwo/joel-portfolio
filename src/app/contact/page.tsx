@@ -79,6 +79,7 @@ export default function ContactPage() {
   };
 
   const handlePillClick = (type: string, field: "projectTypes" | "assets" = "projectTypes") => {
+    window.dispatchEvent(new CustomEvent("ja-contact-focus"));
     setForm(prev => {
       const currentList = prev[field];
       const isSelected = currentList.includes(type);
@@ -197,7 +198,11 @@ export default function ContactPage() {
         </section>
 
         <section className="md:col-span-8">
-          <form onSubmit={handleSubmit} className="space-y-12">
+          <form
+            onSubmit={handleSubmit}
+            onFocusCapture={() => window.dispatchEvent(new CustomEvent("ja-contact-focus"))}
+            className="space-y-12"
+          >
             <div className="grid md:grid-cols-2 gap-10">
               <div>
                 <label className="text-sm font-mono uppercase tracking-widest font-bold mb-4 block text-foreground">Name *</label>

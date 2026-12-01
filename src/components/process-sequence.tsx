@@ -12,16 +12,16 @@ const STEP_JP = ["傾聴", "構想", "設計", "実装"] as const;
 export function ProcessSequence() {
   return (
     <section
-      className="process-sequence relative isolate overflow-hidden border-t-4 border-b-4 border-[var(--border)] bg-[#0A0A0A] px-5 py-16 text-[#FAFAF8] md:px-12 md:py-24"
+      className="process-sequence relative isolate overflow-hidden border-t-4 border-b-4 border-[var(--border)] bg-[#1C1C20] px-5 py-16 text-[#EDEAE2] md:px-12 md:py-24"
       style={
         {
-          "--background": "#0A0A0A",
-          "--foreground": "#FAFAF8",
-          "--card": "#121212",
+          "--background": "#1C1C20",
+          "--foreground": "#EDEAE2",
+          "--card": "#242429",
           "--primary": "#E06B56",
-          "--primary-foreground": "#0A0A0A",
-          "--muted-foreground": "#B0AFA9",
-          "--border": "#FAFAF8",
+          "--primary-foreground": "#18181B",
+          "--muted-foreground": "#B8B5AD",
+          "--border": "#DCD8CE",
         } as React.CSSProperties
       }
       aria-labelledby="how-i-work-heading"
@@ -56,7 +56,7 @@ export function ProcessSequence() {
           {HOW_I_WORK_STEPS.map((step, i) => (
             <article
               key={step.number}
-              className={`manga-panel relative bg-[#121212] text-[#FAFAF8] border-[#FAFAF8] shadow-[8px_8px_0_#E06B56] ${STEP_OFFSETS[i] ?? ""}`}
+              className={`manga-panel relative bg-[#242429] text-[#EDEAE2] border-[#DCD8CE] shadow-[8px_8px_0_#E06B56] ${STEP_OFFSETS[i] ?? ""}`}
             >
               <div className="mb-3 flex items-center justify-between gap-2 border-b-2 border-dashed border-[#FAFAF8]/35 pb-2 font-mono text-xs uppercase tracking-[0.12em]">
                 <span className="font-bold text-[#E06B56]">{step.code}</span>

@@ -103,6 +103,7 @@ export default function ArchivePage() {
             <li key={cs.slug}>
               <Link
                 href={`/projects/${cs.slug}`}
+                data-archive-row="true"
                 className="group grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)_72px_minmax(0,2fr)_32px] items-center gap-x-4 gap-y-1 py-4 min-h-[48px] border-b border-dashed border-border/50 hover:bg-secondary/60 transition-colors px-2 -mx-2"
               >
                 <span className="font-sans text-base font-medium text-foreground group-hover:text-primary transition-colors">

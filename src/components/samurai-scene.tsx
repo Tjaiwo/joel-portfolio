@@ -1139,6 +1139,12 @@ export default function SamuraiScene({
       invalidateRef.current?.();
     };
 
+    const onContactFocus = () => {
+      bumpActivity();
+      hoverLookUntilRef.current = performance.now() + 700;
+      invalidateRef.current?.();
+    };
+
     const onIdleTrigger = (e: Event) => {
       const mode = (e as CustomEvent<{ mode?: IdleAction }>).detail?.mode || "sharpen";
       const now = performance.now();
@@ -1204,6 +1210,7 @@ export default function SamuraiScene({
     window.addEventListener("ja-samurai-bow", onBowTrigger);
     window.addEventListener("ja-curtain-track", onCurtainTrack);
     window.addEventListener("ja-ninja-smoke", triggerSmoke);
+    window.addEventListener("ja-contact-focus", onContactFocus);
     window.addEventListener("ja-contact-celebrate", triggerCelebrate);
     window.addEventListener("ja-ninja-idle-trigger", onIdleTrigger);
     window.addEventListener("ja-ninja-overdrive", onOverdriveEvent);
@@ -1221,6 +1228,7 @@ export default function SamuraiScene({
       window.removeEventListener("ja-samurai-bow", onBowTrigger);
       window.removeEventListener("ja-curtain-track", onCurtainTrack);
       window.removeEventListener("ja-ninja-smoke", triggerSmoke);
+      window.removeEventListener("ja-contact-focus", onContactFocus);
       window.removeEventListener("ja-contact-celebrate", triggerCelebrate);
       window.removeEventListener("ja-ninja-idle-trigger", onIdleTrigger);
       window.removeEventListener("ja-ninja-overdrive", onOverdriveEvent);

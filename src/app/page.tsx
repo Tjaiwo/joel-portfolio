@@ -143,7 +143,7 @@ function ProjectCard({ project, index }: { project: CaseStudy; index: number }) 
 
 function ProjectDenseIndex({ projects }: { projects: CaseStudy[] }) {
   return (
-    <div className="rpg-palette-surface relative overflow-hidden border-4 border-[var(--border)] bg-[#0A0A0A] text-[#FAFAF8] shadow-[8px_8px_0_#9A3221]">
+    <div className="rpg-palette-surface relative overflow-hidden border-4 border-[var(--border)] bg-[#1C1C20] text-[#EDEAE2] shadow-[8px_8px_0_#9A3221]">
       <div
         aria-hidden="true"
         className="halftone"

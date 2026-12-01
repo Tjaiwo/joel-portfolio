@@ -176,11 +176,51 @@ function visibleOverlap(el: Element | null, topBound: number, bottomBound: numbe
 }
 
 function detectSectionPose(pathname: string, vh: number): SamuraiPose {
-  if (pathname === "/about") return "meditate";
-  if (pathname.startsWith("/projects/")) return "guard";
-
   const topBound = 72;
   const bottomBound = Math.max(topBound + 100, vh - 40);
+
+  if (pathname === "/about") {
+    const bioOverlap = visibleOverlap(document.querySelector(".character-card-stage"), topBound, bottomBound);
+    const capOverlap = Math.max(
+      visibleOverlap(document.querySelector("[data-about-capabilities]"), topBound, bottomBound),
+      visibleOverlap(document.querySelector("[data-about-skills]"), topBound, bottomBound)
+    );
+    const expOverlap = visibleOverlap(document.querySelector("[data-about-experience]"), topBound, bottomBound);
+    if (capOverlap > bioOverlap && capOverlap > 120) return "architect";
+    if (expOverlap > bioOverlap && expOverlap > 120) return "guard";
+    return "meditate";
+  }
+
+  if (pathname.startsWith("/projects/")) {
+    const heroOverlap = visibleOverlap(document.querySelector(".cs-hero"), topBound, bottomBound);
+    const nextOverlap = visibleOverlap(document.querySelector(".next-project-rail"), topBound, bottomBound);
+    let maxPanelOverlap = 0;
+    document.querySelectorAll("section.manga-panel-labeled").forEach((el) => {
+      const ov = visibleOverlap(el, topBound, bottomBound);
+      if (ov > maxPanelOverlap) maxPanelOverlap = ov;
+    });
+    if (maxPanelOverlap > heroOverlap && maxPanelOverlap > nextOverlap && maxPanelOverlap > 140) {
+      return "architect";
+    }
+    return "guard";
+  }
+
+  if (pathname === "/archive") {
+    const archiveList = document.querySelector("[data-archive-row]")?.closest("ul");
+    if (visibleOverlap(archiveList || null, topBound, bottomBound) > 220 && window.scrollY > 100) {
+      return "guard";
+    }
+    return "ready";
+  }
+
+  if (pathname === "/contact") {
+    const form = document.querySelector("form");
+    if (visibleOverlap(form, topBound, bottomBound) > 220 && window.scrollY > 120) {
+      return "architect";
+    }
+    return "ready";
+  }
+
   const heroOverlap = visibleOverlap(document.querySelector(".editorial-hero"), topBound, bottomBound);
   const processOverlap = visibleOverlap(document.querySelector(".process-sequence"), topBound, bottomBound);
   const workOverlap = visibleOverlap(document.getElementById("selected-work"), topBound, bottomBound);
@@ -224,6 +264,7 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
   poseRef.current = pose;
   const overdriveRef = useRef(overdrive);
   overdriveRef.current = overdrive;
+  const contactGreetedRef = useRef(false);
   const konamiIndexRef = useRef(0);
   const hudMoverRef = useRef<HTMLDivElement>(null);
 
@@ -337,11 +378,22 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
       const enabled = (e as CustomEvent<boolean>).detail;
       setSfxState(typeof enabled === "boolean" ? enabled : isSfxEnabled());
     };
-    const onHoverSlash = () => {
-      showBubble({ sfx: "シュッ!", text: "Preview slice" }, 1050);
+    const onHoverSlash = (e: Event) => {
+      const label = (e as CustomEvent<{ label?: string }>).detail?.label || "Preview slice";
+      showBubble({ sfx: "シュッ!", text: label }, 1050);
     };
     const onParried = () => {
       showBubble({ sfx: "ガキン!", text: "PARRY!" }, 1350);
+    };
+    const onContactFocus = () => {
+      if (poseRef.current !== "architect") {
+        poseRef.current = "architect";
+        setPose("architect");
+      }
+      if (!contactGreetedRef.current) {
+        contactGreetedRef.current = true;
+        showBubble({ sfx: "筆!", text: "Listening." }, 1500);
+      }
     };
     const onContactCelebrate = () => {
       showBubble({ sfx: "祝!", text: "Sent!" }, 2400);
@@ -399,9 +451,36 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
     window.addEventListener(SFX_CHANGE_EVENT, onSfxSync);
     window.addEventListener("ja-hover-slash", onHoverSlash);
     window.addEventListener("ja-ninja-parried", onParried);
+    window.addEventListener("ja-contact-focus", onContactFocus);
     window.addEventListener("ja-contact-celebrate", onContactCelebrate);
     window.addEventListener("ja-ninja-overdrive", onOverdriveEvent);
     window.addEventListener("keydown", onKonamiKey);
+
+    // Sitewide delegated hover slash for Archive rows, Next Project rail, and Manga CTAs
+    let lastSiteHoverEl: Element | null = null;
+    let lastSiteHoverAt = 0;
+    const onSitePointerOver = (e: PointerEvent) => {
+      if (e.pointerType === "touch" || window.innerWidth < 768) return;
+      const el = (e.target as Element | null)?.closest(
+        "a.manga-button, a.manga-button-secondary, [data-archive-row], .next-project-rail"
+      );
+      if (!el) {
+        lastSiteHoverEl = null;
+        return;
+      }
+      if (el === lastSiteHoverEl) return;
+      const now = performance.now();
+      if (now - lastSiteHoverAt < 420) return;
+      lastSiteHoverEl = el;
+      lastSiteHoverAt = now;
+      const label = el.hasAttribute("data-archive-row")
+        ? "Archive slice"
+        : el.classList.contains("next-project-rail")
+          ? "Next chapter"
+          : "Let's go!";
+      window.dispatchEvent(new CustomEvent("ja-hover-slash", { detail: { label } }));
+    };
+    document.addEventListener("pointerover", onSitePointerOver, { passive: true });
 
     return () => {
       window.removeEventListener("scroll", onScroll);
@@ -410,9 +489,11 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
       window.removeEventListener(SFX_CHANGE_EVENT, onSfxSync);
       window.removeEventListener("ja-hover-slash", onHoverSlash);
       window.removeEventListener("ja-ninja-parried", onParried);
+      window.removeEventListener("ja-contact-focus", onContactFocus);
       window.removeEventListener("ja-contact-celebrate", onContactCelebrate);
       window.removeEventListener("ja-ninja-overdrive", onOverdriveEvent);
       window.removeEventListener("keydown", onKonamiKey);
+      document.removeEventListener("pointerover", onSitePointerOver);
       classObserver.disconnect();
       if (contrastTimer !== null) window.clearTimeout(contrastTimer);
     };
@@ -489,11 +570,14 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
     return () => window.removeEventListener("pointerdown", onPointerDown);
   }, [menuOpen]);
 
-  // Re-sample contrast, pose, and smoke puff on route transitions
+  // Re-sample contrast, pose, scroll checkpoint bands, and smoke puff on route transitions
   const firstRouteRef = useRef(true);
   useEffect(() => {
     setMenuOpen(false);
     setChapterEnd(false);
+    lastBandRef.current = 0;
+    lastXRef.current = null;
+    contactGreetedRef.current = false;
     if (!firstRouteRef.current) {
       window.dispatchEvent(new CustomEvent("ja-ninja-smoke"));
     }
