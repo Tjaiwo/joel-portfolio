@@ -51,7 +51,7 @@ export function BackToTop() {
           exit={{ opacity: 0, scale: 0.4, rotate: 180 }}
           transition={{ type: "spring", stiffness: 300, damping: 25 }}
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 lg:bottom-10 lg:right-10 z-[90] group cursor-pointer"
+          className="fixed bottom-6 left-6 lg:bottom-10 lg:left-10 z-[90] group cursor-pointer"
           aria-label="Back to top"
         >
           {/* Outer glow on hover */}

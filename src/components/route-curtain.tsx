@@ -128,6 +128,14 @@ export function RouteCurtain({
     timersRef.current.push(slashId, splitId, doneId);
   }, [pathname]);
 
+  useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("ja-curtain-track", {
+        detail: { active: curtain.visible, phase: curtain.phase },
+      })
+    );
+  }, [curtain.visible, curtain.phase]);
+
   if (!curtain.visible) return null;
 
   return (
