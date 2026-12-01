@@ -2,9 +2,18 @@
 
 import { Component, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { Briefcase, Command, Volume2, VolumeX, SunMoon, Zap, ArrowUp } from "lucide-react";
 import { THEME_CHANGE_EVENT } from "@/components/coffee-toggle";
-import type { AttireTone } from "@/components/samurai-scene";
+import type { AttireTone, SamuraiPose } from "@/components/samurai-scene";
+import {
+  SFX_CHANGE_EVENT,
+  isSfxEnabled,
+  playClickBlip,
+  playOverdrivePowerup,
+  playThemeChime,
+  setSfxEnabled,
+} from "@/lib/ninja-sfx";
 
 class SamuraiErrorBoundary extends Component<
   { fallback: ReactNode; children: ReactNode },
@@ -45,6 +54,19 @@ const REACTION_BUBBLES = [
   { sfx: "ドン!", text: "Let's ship." },
   { sfx: "シャキーン!", text: "Stay sharp." },
 ];
+
+const KONAMI_SEQUENCE = [
+  "ArrowUp",
+  "ArrowUp",
+  "ArrowDown",
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight",
+  "ArrowLeft",
+  "ArrowRight",
+  "b",
+  "a",
+] as const;
 
 // Waypoints sweep cleanly left <-> right across sections on scroll (0..1)
 const SCROLL_WAYPOINTS = [
@@ -119,10 +141,40 @@ function sampleBackdropAttire(cx: number, cy: number): AttireTone {
   return isDarkTheme ? "white" : "black";
 }
 
+function visibleOverlap(el: Element | null, topBound: number, bottomBound: number): number {
+  if (!el) return 0;
+  const r = el.getBoundingClientRect();
+  return Math.max(0, Math.min(r.bottom, bottomBound) - Math.max(r.top, topBound));
+}
+
+function detectSectionPose(pathname: string, vh: number): SamuraiPose {
+  if (pathname === "/about") return "meditate";
+  if (pathname.startsWith("/projects/")) return "guard";
+
+  const topBound = 72;
+  const bottomBound = Math.max(topBound + 100, vh - 40);
+  const heroOverlap = visibleOverlap(document.querySelector(".editorial-hero"), topBound, bottomBound);
+  const processOverlap = visibleOverlap(document.querySelector(".process-sequence"), topBound, bottomBound);
+  const workOverlap = visibleOverlap(document.getElementById("selected-work"), topBound, bottomBound);
+
+  if (workOverlap > processOverlap && workOverlap > heroOverlap && workOverlap > 120) {
+    return "guard";
+  }
+  if (processOverlap > heroOverlap && processOverlap > 120) {
+    return "architect";
+  }
+  return "ready";
+}
+
 export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
   const pathname = usePathname();
+  const router = useRouter();
   const [sceneReady, setSceneReady] = useState(false);
   const [attireTone, setAttireTone] = useState<AttireTone>("black");
+  const [pose, setPose] = useState<SamuraiPose>("ready");
+  const [overdrive, setOverdrive] = useState(false);
+  const [sfxEnabled, setSfxState] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [reaction, setReaction] = useState<{ sfx: string; text: string } | null>(null);
   const [lastReaction, setLastReaction] = useState<"idle" | "flip" | "slash" | "bubble">("idle");
   const [pos, setPos] = useState({ x: 1120, y: 460, boxW: 148, boxH: 176, rx: 0.86 });
@@ -133,16 +185,40 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
   const lastXRef = useRef<number | null>(null);
   const posRef = useRef(pos);
   posRef.current = pos;
+  const pathnameRef = useRef(pathname);
+  pathnameRef.current = pathname;
+  const overdriveRef = useRef(overdrive);
+  overdriveRef.current = overdrive;
+  const konamiIndexRef = useRef(0);
+  const hudMoverRef = useRef<HTMLDivElement>(null);
 
-  const refreshContrastAt = useCallback((p: { x: number; y: number; boxW: number; boxH: number }) => {
-    const cx = Math.min(window.innerWidth - 2, Math.max(2, p.x + p.boxW * 0.5));
-    const cy = Math.min(window.innerHeight - 2, Math.max(2, p.y + p.boxH * 0.5));
-    setAttireTone(sampleBackdropAttire(cx, cy));
+  const showBubble = useCallback((custom?: { sfx: string; text: string }, duration = 2200) => {
+    const pick =
+      custom ||
+      REACTION_BUBBLES[Math.floor(Math.random() * REACTION_BUBBLES.length)] ||
+      REACTION_BUBBLES[0];
+    setReaction(pick);
+    if (bubbleTimerRef.current !== null) window.clearTimeout(bubbleTimerRef.current);
+    bubbleTimerRef.current = window.setTimeout(() => {
+      bubbleTimerRef.current = null;
+      setReaction(null);
+    }, duration);
   }, []);
+
+  const refreshBackdropAndPose = useCallback(
+    (p: { x: number; y: number; boxW: number; boxH: number }) => {
+      const cx = Math.min(window.innerWidth - 2, Math.max(2, p.x + p.boxW * 0.5));
+      const cy = Math.min(window.innerHeight - 2, Math.max(2, p.y + p.boxH * 0.5));
+      setAttireTone(sampleBackdropAttire(cx, cy));
+      setPose(detectSectionPose(pathnameRef.current, window.innerHeight));
+    },
+    []
+  );
 
   useEffect(() => {
     const rm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setReducedMotion(rm);
+    setSfxState(isSfxEnabled());
 
     let contrastTimer: number | null = null;
     const updateLayout = (fireCheckpoints: boolean) => {
@@ -166,13 +242,13 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
       }
       lastXRef.current = next.x;
       setPos(next);
-      refreshContrastAt(next);
+      refreshBackdropAndPose(next);
 
       // Re-sample once CSS translate3d settles on the destination section
       if (contrastTimer !== null) window.clearTimeout(contrastTimer);
       contrastTimer = window.setTimeout(() => {
         contrastTimer = null;
-        refreshContrastAt(next);
+        refreshBackdropAndPose(next);
       }, 300);
 
       if (fireCheckpoints && !rm) {
@@ -193,10 +269,61 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
 
     const onScroll = () => updateLayout(true);
     const onResize = () => updateLayout(false);
-    const onThemeSync = () => refreshContrastAt(posRef.current);
+    const onThemeSync = (e: Event) => {
+      refreshBackdropAndPose(posRef.current);
+      const nextDark = (e as CustomEvent<boolean>).detail;
+      if (typeof nextDark === "boolean") {
+        playThemeChime(nextDark);
+      }
+    };
+    const onSfxSync = (e: Event) => {
+      const enabled = (e as CustomEvent<boolean>).detail;
+      setSfxState(typeof enabled === "boolean" ? enabled : isSfxEnabled());
+    };
+    const onHoverSlash = () => {
+      showBubble({ sfx: "シュッ!", text: "Preview slice" }, 1050);
+    };
+    const onOverdriveEvent = (e: Event) => {
+      const detail = (e as CustomEvent<{ active?: boolean }>).detail;
+      const next = typeof detail?.active === "boolean" ? detail.active : !overdriveRef.current;
+      setOverdrive(next);
+      if (next) {
+        playOverdrivePowerup();
+        window.dispatchEvent(new CustomEvent("ja-ninja-flip"));
+        window.dispatchEvent(new CustomEvent("ja-slash-trigger"));
+        showBubble({ sfx: "覚醒!", text: "BOSS MODE" }, 2400);
+      } else {
+        showBubble({ sfx: "休!", text: "Standby." }, 1400);
+      }
+    };
+
+    const onKonamiKey = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase();
+      if (tag === "input" || tag === "textarea" || (e.target as HTMLElement | null)?.isContentEditable) {
+        return;
+      }
+      if (e.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+        return;
+      }
+
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      const expected = KONAMI_SEQUENCE[konamiIndexRef.current];
+      if (key === expected) {
+        konamiIndexRef.current += 1;
+        if (konamiIndexRef.current === KONAMI_SEQUENCE.length) {
+          konamiIndexRef.current = 0;
+          window.dispatchEvent(
+            new CustomEvent("ja-ninja-overdrive", { detail: { active: !overdriveRef.current } })
+          );
+        }
+      } else {
+        konamiIndexRef.current = key === KONAMI_SEQUENCE[0] ? 1 : 0;
+      }
+    };
 
     const classObserver = new MutationObserver(() => {
-      refreshContrastAt(posRef.current);
+      refreshBackdropAndPose(posRef.current);
     });
     classObserver.observe(document.documentElement, {
       attributes: true,
@@ -206,23 +333,45 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener(THEME_CHANGE_EVENT, onThemeSync);
+    window.addEventListener(SFX_CHANGE_EVENT, onSfxSync);
+    window.addEventListener("ja-hover-slash", onHoverSlash);
+    window.addEventListener("ja-ninja-overdrive", onOverdriveEvent);
+    window.addEventListener("keydown", onKonamiKey);
 
     return () => {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
       window.removeEventListener(THEME_CHANGE_EVENT, onThemeSync);
+      window.removeEventListener(SFX_CHANGE_EVENT, onSfxSync);
+      window.removeEventListener("ja-hover-slash", onHoverSlash);
+      window.removeEventListener("ja-ninja-overdrive", onOverdriveEvent);
+      window.removeEventListener("keydown", onKonamiKey);
       classObserver.disconnect();
       if (contrastTimer !== null) window.clearTimeout(contrastTimer);
     };
-  }, [scrollProgress, refreshContrastAt]);
+  }, [scrollProgress, refreshBackdropAndPose, showBubble, menuOpen]);
 
-  // Re-sample contrast after route transitions settle
+  // Close radial menu on outside click
   useEffect(() => {
+    if (!menuOpen) return;
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (hudMoverRef.current && target && !hudMoverRef.current.contains(target)) {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("pointerdown", onPointerDown);
+    return () => window.removeEventListener("pointerdown", onPointerDown);
+  }, [menuOpen]);
+
+  // Re-sample contrast and pose after route transitions settle
+  useEffect(() => {
+    setMenuOpen(false);
     const id = window.setTimeout(() => {
-      refreshContrastAt(posRef.current);
+      refreshBackdropAndPose(posRef.current);
     }, 120);
     return () => window.clearTimeout(id);
-  }, [pathname, refreshContrastAt]);
+  }, [pathname, refreshBackdropAndPose]);
 
   // Defer WebGL mount until after initial paint / idle so LCP & TBT stay unblocked
   useEffect(() => {
@@ -262,19 +411,8 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
     };
   }, []);
 
-  const showBubble = () => {
-    const pick =
-      REACTION_BUBBLES[Math.floor(Math.random() * REACTION_BUBBLES.length)] ||
-      REACTION_BUBBLES[0];
-    setReaction(pick);
-    if (bubbleTimerRef.current !== null) window.clearTimeout(bubbleTimerRef.current);
-    bubbleTimerRef.current = window.setTimeout(() => {
-      bubbleTimerRef.current = null;
-      setReaction(null);
-    }, 2200);
-  };
-
   const handleNinjaClick = () => {
+    setMenuOpen((prev) => !prev);
     const roll = Math.random();
     if (roll < 0.34) {
       setLastReaction("flip");
@@ -291,17 +429,97 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
     showBubble();
   };
 
+  const handleJumpWork = () => {
+    playClickBlip();
+    setMenuOpen(false);
+    const workEl = document.getElementById("selected-work");
+    if (workEl) {
+      workEl.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
+    } else {
+      router.push("/#selected-work");
+    }
+  };
+
+  const handleOpenPalette = () => {
+    playClickBlip();
+    setMenuOpen(false);
+    window.dispatchEvent(new CustomEvent("ja-open-palette"));
+  };
+
+  const handleToggleTheme = () => {
+    playClickBlip();
+    setMenuOpen(false);
+    const isCurrentlyDark = document.documentElement.classList.contains("dark");
+    const nextDark = !isCurrentlyDark;
+    if (nextDark) {
+      document.documentElement.classList.add("dark");
+      document.documentElement.style.colorScheme = "dark";
+    } else {
+      document.documentElement.classList.remove("dark");
+      document.documentElement.style.colorScheme = "light";
+    }
+    try {
+      window.localStorage.setItem("theme", nextDark ? "dark" : "light");
+    } catch {
+      // Ignore storage access errors
+    }
+    window.dispatchEvent(new CustomEvent(THEME_CHANGE_EVENT, { detail: nextDark }));
+  };
+
+  const handleToggleSfx = () => {
+    const next = !sfxEnabled;
+    setSfxEnabled(next);
+    setSfxState(next);
+    showBubble({ sfx: next ? "音ON!" : "消音", text: next ? "SFX Active" : "SFX Muted" }, 1400);
+  };
+
+  const handleToggleOverdrive = () => {
+    setMenuOpen(false);
+    window.dispatchEvent(
+      new CustomEvent("ja-ninja-overdrive", { detail: { active: !overdrive } })
+    );
+  };
+
+  const handleScrollTop = () => {
+    playClickBlip();
+    setMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+  };
+
   const onLeftSide = pos.rx < 0.45;
+  const quickActions = [
+    { id: "work", label: "Work", icon: Briefcase, onClick: handleJumpWork, offset: 0 },
+    { id: "palette", label: "Ctrl+K", icon: Command, onClick: handleOpenPalette, offset: 14 },
+    { id: "theme", label: "Theme", icon: SunMoon, onClick: handleToggleTheme, offset: 20 },
+    {
+      id: "sfx",
+      label: sfxEnabled ? "SFX On" : "SFX Off",
+      icon: sfxEnabled ? Volume2 : VolumeX,
+      onClick: handleToggleSfx,
+      offset: 20,
+    },
+    {
+      id: "overdrive",
+      label: overdrive ? "Chill" : "Boss Mode",
+      icon: Zap,
+      onClick: handleToggleOverdrive,
+      offset: 14,
+    },
+    { id: "top", label: "Top", icon: ArrowUp, onClick: handleScrollTop, offset: 0 },
+  ];
 
   return (
     <div
-      aria-hidden="true"
       data-samurai-hud="true"
       data-samurai-attire={attireTone}
+      data-samurai-pose={pose}
+      data-samurai-overdrive={overdrive ? "true" : "false"}
+      data-samurai-sfx={sfxEnabled ? "on" : "off"}
       data-samurai-last-reaction={lastReaction}
       className="samurai-hud-dock pointer-events-none fixed inset-0 z-[45] overflow-hidden bg-transparent"
     >
       <div
+        ref={hudMoverRef}
         data-samurai-mover="true"
         className="pointer-events-none absolute top-0 left-0 bg-transparent"
         style={{
@@ -313,48 +531,102 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
             : "transform 280ms cubic-bezier(0.22, 1, 0.36, 1)",
         }}
       >
-        {/* Side-aware floating comic speech bubble */}
-        {reaction && (
+        {/* Decorative Canvas & Speech Bubble remain strictly aria-hidden="true" */}
+        <div aria-hidden="true" className="pointer-events-none relative w-full h-full">
+          {overdrive && !reaction && (
+            <div
+              data-samurai-overdrive-badge="true"
+              className={`pointer-events-none absolute -top-7 z-20 whitespace-nowrap bg-[#9A3221] text-[#FAFAF8] border-2 border-[#0A0A0A] shadow-[3px_3px_0_#0A0A0A] px-2 py-0.5 text-[10px] font-black uppercase tracking-[0.1em] ${
+                onLeftSide ? "left-0" : "right-0"
+              }`}
+              style={{ fontFamily: "var(--font-mono)" }}
+            >
+              超覚醒 OVERDRIVE
+            </div>
+          )}
+
+          {reaction && (
+            <div
+              data-samurai-speech-bubble="true"
+              className={`pointer-events-none absolute -top-11 z-30 whitespace-nowrap bg-[var(--card)] text-[var(--foreground)] border-[3px] border-[var(--border)] shadow-[4px_4px_0_var(--border)] px-2.5 py-1 ${
+                onLeftSide ? "left-0" : "right-0"
+              }`}
+            >
+              <span
+                className="jp-accent mr-1.5 text-xs font-black text-[var(--primary)]"
+                style={{ fontFamily: "var(--font-manga-jp)" }}
+              >
+                {reaction.sfx}
+              </span>
+              <span
+                className="text-[11px] font-bold uppercase tracking-[0.06em]"
+                style={{ fontFamily: "var(--font-sans)" }}
+              >
+                {reaction.text}
+              </span>
+              <span
+                aria-hidden="true"
+                className={`absolute -bottom-2 w-2.5 h-2.5 bg-[var(--card)] border-r-[3px] border-b-[3px] border-[var(--border)] rotate-45 ${
+                  onLeftSide ? "left-6" : "right-6"
+                }`}
+              />
+            </div>
+          )}
+
+          {sceneReady ? (
+            <SamuraiErrorBoundary fallback={<NinjaStandby />}>
+              <Suspense fallback={<NinjaStandby />}>
+                <LazySamuraiScene
+                  scrollProgress={scrollProgress}
+                  attireTone={attireTone}
+                  pose={pose}
+                  overdrive={overdrive}
+                  onSamuraiClick={handleNinjaClick}
+                />
+              </Suspense>
+            </SamuraiErrorBoundary>
+          ) : (
+            <NinjaStandby />
+          )}
+        </div>
+
+        {/* Diegetic Radial Manga Quick-Action Menu (accessible outside aria-hidden) */}
+        {menuOpen && (
           <div
-            data-samurai-speech-bubble="true"
-            className={`pointer-events-none absolute -top-11 z-30 whitespace-nowrap bg-[var(--card)] text-[var(--foreground)] border-[3px] border-[var(--border)] shadow-[4px_4px_0_var(--border)] px-2.5 py-1 ${
-              onLeftSide ? "left-0" : "right-0"
+            role="region"
+            aria-label="Ninja quick actions"
+            data-samurai-quick-menu="true"
+            className={`pointer-events-auto absolute top-1/2 -translate-y-1/2 z-40 flex flex-col gap-1.5 ${
+              onLeftSide
+                ? "left-[calc(100%+8px)] items-start"
+                : "right-[calc(100%+8px)] items-end"
             }`}
           >
-            <span
-              className="jp-accent mr-1.5 text-xs font-black text-[var(--primary)]"
-              style={{ fontFamily: "var(--font-manga-jp)" }}
-            >
-              {reaction.sfx}
-            </span>
-            <span
-              className="text-[11px] font-bold uppercase tracking-[0.06em]"
-              style={{ fontFamily: "var(--font-sans)" }}
-            >
-              {reaction.text}
-            </span>
-            <span
-              aria-hidden="true"
-              className={`absolute -bottom-2 w-2.5 h-2.5 bg-[var(--card)] border-r-[3px] border-b-[3px] border-[var(--border)] rotate-45 ${
-                onLeftSide ? "left-6" : "right-6"
-              }`}
-            />
+            {quickActions.map((act) => {
+              const Icon = act.icon;
+              const shiftX = onLeftSide ? act.offset : -act.offset;
+              const isOverdriveItem = act.id === "overdrive" && overdrive;
+              return (
+                <button
+                  key={act.id}
+                  type="button"
+                  onClick={act.onClick}
+                  style={{
+                    transform: `translateX(${shiftX}px)`,
+                    fontFamily: "var(--font-mono)",
+                  }}
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1.5 min-h-[30px] text-[11px] font-bold uppercase tracking-[0.08em] border-2 border-[#FAFAF8] shadow-[3px_3px_0_#9A3221] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#E06B56] ${
+                    isOverdriveItem
+                      ? "bg-[#9A3221] text-[#FAFAF8] hover:bg-[#0A0A0A]"
+                      : "bg-[#0A0A0A] text-[#FAFAF8] hover:bg-[#9A3221]"
+                  }`}
+                >
+                  <Icon size={12} aria-hidden="true" />
+                  <span>{act.label}</span>
+                </button>
+              );
+            })}
           </div>
-        )}
-
-        {/* Transparent Floating Interactive 3D Ninja Canvas */}
-        {sceneReady ? (
-          <SamuraiErrorBoundary fallback={<NinjaStandby />}>
-            <Suspense fallback={<NinjaStandby />}>
-              <LazySamuraiScene
-                scrollProgress={scrollProgress}
-                attireTone={attireTone}
-                onSamuraiClick={handleNinjaClick}
-              />
-            </Suspense>
-          </SamuraiErrorBoundary>
-        ) : (
-          <NinjaStandby />
         )}
       </div>
     </div>

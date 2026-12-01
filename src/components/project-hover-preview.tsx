@@ -199,6 +199,14 @@ export function ProjectHoverPreview() {
     let lerpRafId: number | null = null;
     let lastLerpTime = 0;
     let activeCardEl: HTMLElement | null = null;
+    let lastHoverSlashAt = 0;
+
+    const emitHoverSlash = (src: string) => {
+      const now = performance.now();
+      if (now - lastHoverSlashAt < 240) return;
+      lastHoverSlashAt = now;
+      window.dispatchEvent(new CustomEvent("ja-hover-slash", { detail: { src } }));
+    };
 
     const stopLerp = () => {
       if (lerpRafId !== null) {
@@ -298,6 +306,7 @@ export function ProjectHoverPreview() {
           imgEl.style.opacity = "1";
           imgEl.src = previewSrc;
           currentSrc = previewSrc;
+          emitHoverSlash(previewSrc);
           void imgEl.offsetWidth;
 
           panelEl.style.opacity = "1";
@@ -322,6 +331,7 @@ export function ProjectHoverPreview() {
           imgEl.style.opacity = "0";
           imgEl.src = previewSrc;
           currentSrc = previewSrc;
+          emitHoverSlash(previewSrc);
           void imgEl.offsetWidth;
           imgEl.style.transition = "opacity var(--duration-fast) var(--ease-editorial)";
           imgEl.style.opacity = "1";
@@ -723,6 +733,7 @@ export function ProjectHoverPreview() {
         panelEl.style.transform = `translate3d(0, ${clampedY.toFixed(2)}px, 0)`;
         panelEl.style.opacity = "1";
         currentSrc = previewSrc;
+        emitHoverSlash(previewSrc);
         lastMouseMoveAt = performance.now();
         void activateCardTexture(previewSrc, true);
         return;
@@ -734,6 +745,7 @@ export function ProjectHoverPreview() {
 
       if (previewSrc !== currentSrc) {
         currentSrc = previewSrc;
+        emitHoverSlash(previewSrc);
         void activateCardTexture(previewSrc, false);
       }
     };
