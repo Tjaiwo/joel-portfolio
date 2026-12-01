@@ -83,7 +83,7 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
                   href={cs.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="cs-live-cta inline-flex items-center gap-2 border-2 border-[var(--border)] bg-[var(--primary)] px-6 py-3 text-xs font-bold uppercase tracking-[0.08em] text-[var(--primary-foreground)] shadow-[6px_6px_0_var(--border)] transition-opacity hover:opacity-90"
+                  className="cs-live-cta manga-button text-sm"
                 >
                   View live site <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>

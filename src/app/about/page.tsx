@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { CharacterCard } from "@/components/character-card";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { RevealText } from "@/components/reveal-text";
 import { IndustriesMarquee } from "@/components/industries-marquee";
@@ -120,7 +120,7 @@ export default function AboutPage() {
           </span>{" "}
           building fast, reliable websites for growing brands.
         </h1>
-        <a href="/contact" className="inline-flex items-center gap-2 mt-8 text-primary underline decoration-dotted underline-offset-4 text-lg font-medium">
+        <a href="/contact" className="manga-button mt-8 text-base">
           Work with me →
         </a>
       </section>
@@ -129,18 +129,16 @@ export default function AboutPage() {
       <section className="lp-content mb-28 pt-4">
         <div className="grid grid-cols-12 gap-y-8 md:gap-0 items-start">
           <div className="col-span-12 md:col-span-4 relative z-20 md:-mr-12 md:mt-12">
-            <div className="manga-panel relative overflow-hidden bg-card !p-2">
-              <Image
-                src="/joel-photo.jpg"
-                alt="Joel Akinlosotu - Web Developer"
-                width={768}
-                height={1020}
-                sizes="(max-width: 768px) 100vw, 34vw"
-                priority
-                fetchPriority="high"
-                className="w-full h-auto object-cover"
-              />
-            </div>
+            <CharacterCard
+              src="/joel-photo.jpg"
+              alt="Joel Akinlosotu - Web Developer"
+              width={768}
+              height={1020}
+              sizes="(max-width: 768px) 100vw, 34vw"
+              priority
+              roleKanji="開発者"
+              codeLabel="DEV // LAGOS"
+            />
           </div>
 
           <div className="col-span-12 md:col-span-8 relative z-10 manga-panel overflow-hidden md:pl-16 text-lg text-muted-foreground leading-relaxed">
@@ -311,7 +309,7 @@ export default function AboutPage() {
         </RevealText>
         <a
           href="/contact"
-          className="inline-flex items-center gap-2 mt-6 text-primary underline decoration-dotted underline-offset-4 text-lg"
+          className="manga-button mt-6 text-base"
         >
           Start a conversation →
         </a>
