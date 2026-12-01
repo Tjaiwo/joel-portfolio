@@ -1244,6 +1244,60 @@ body::before {
   .rpg-item-active[data-selected="true"] {
     color: #FAFAF8;
   }
+
+  /* Tier B10 Case Study Chapter Utilities */
+  .cs-hero-splash-img {
+    filter: grayscale(100%) contrast(150%);
+    opacity: 0.55;
+  }
+
+  .manga-img-shadow {
+    position: relative;
+  }
+
+  .manga-img-shadow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translate(8px, 8px);
+    background: var(--border);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .manga-img-frame {
+    position: relative;
+    z-index: 1;
+    background: var(--border);
+    padding: 4px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
+  }
+
+  .manga-img-inner {
+    overflow: hidden;
+    background: var(--card);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 25px), calc(100% - 25px) 100%, 0 100%);
+  }
+
+  .manga-sfx-corner {
+    position: absolute;
+    top: -12px;
+    right: -8px;
+    z-index: 20;
+    background: #0A0A0A;
+    color: #FAFAF8;
+    border: 3px solid #E06B56;
+    box-shadow: 4px 4px 0 var(--border);
+    padding: 4px 10px;
+    font-family: var(--font-manga-jp);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.08em;
+    pointer-events: none;
+    user-select: none;
+    transform: rotate(3deg);
+  }
 }
 
 html[data-preloader-lock="1"],
