@@ -142,8 +142,8 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body>
+        <NinjaPreloader />
         <MotionProvider>
-          <NinjaPreloader projectTitles={projectTitles} />
           <TopNav projects={commandProjects} />
           <ThemeProvider>{children}</ThemeProvider>
           <Analytics />
