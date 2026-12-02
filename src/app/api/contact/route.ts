@@ -34,8 +34,11 @@ export async function POST(request: NextRequest) {
       signup: result.data.signup,
     };
 
+    const fromEmail =
+      process.env.RESEND_FROM_EMAIL || "Portfolio Contact <onboarding@resend.dev>";
+
     const { data: emailData, error: emailError } = await resend.emails.send({
-      from: "Portfolio Contact <onboarding@resend.dev>",
+      from: fromEmail,
       to: ["joelakinlosotu@gmail.com"],
       replyTo: data.email,
       subject: `New project inquiry from ${data.name}`,
