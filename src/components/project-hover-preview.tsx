@@ -143,7 +143,7 @@ async function loadCappedImageSource(
 }
 
 /**
- * Single desktop-only right-side hover preview panel for STAGE project cards.
+ * Single desktop-only right-side hover preview panel for INDEX project rows.
  * Uses OGL ink-press WebGL shader when supported, falling back seamlessly to Item 6's
  * CSS clip-path <img> path on WebGL absence, initialization failure, or context loss.
  */
@@ -181,7 +181,7 @@ export function ProjectHoverPreview() {
 
     const panelEl = panelRef.current;
     const containers = Array.from(
-      document.querySelectorAll<HTMLElement>("[data-stage-grid], [data-index-rows]")
+      document.querySelectorAll<HTMLElement>("[data-index-rows]")
     );
     if (!panelEl || containers.length === 0) return;
 
@@ -256,7 +256,7 @@ export function ProjectHoverPreview() {
       const container = containers.find((c) => c.contains(el));
       if (!container || container.closest("[hidden]")) return null;
 
-      const target = el?.closest<HTMLElement>(".lp-card, [data-index-row]");
+      const target = el?.closest<HTMLElement>("[data-index-row]");
       if (!target || !container.contains(target)) return null;
 
       const previewSrc =

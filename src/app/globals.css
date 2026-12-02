@@ -245,7 +245,11 @@
   box-shadow: 8px 8px 0 var(--border);
   border-radius: 0;
   overflow: hidden;
-  transition: background 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+  transition:
+    background 220ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    rotate 240ms cubic-bezier(0.23, 1, 0.32, 1),
+    box-shadow 220ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 @media (max-width: 639px) {
   .lp-card {
@@ -261,15 +265,15 @@
   opacity: 0;
   background: repeating-conic-gradient(
     from 12deg at 88% 18%,
-    rgba(154, 50, 33, 0.16) 0deg 4deg,
+    rgba(154, 50, 33, 0.18) 0deg 4deg,
     transparent 4deg 14deg
   );
-  transition: opacity 0.18s ease;
+  transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .dark .lp-card-burst {
   background: repeating-conic-gradient(
     from 12deg at 88% 18%,
-    rgba(224, 107, 86, 0.22) 0deg 4deg,
+    rgba(224, 107, 86, 0.24) 0deg 4deg,
     transparent 4deg 14deg
   );
 }
@@ -281,12 +285,12 @@
   background-image: radial-gradient(var(--border) 1.25px, transparent 1.25px);
   background-size: 6px 6px;
   opacity: 0.14;
-  transition: opacity 0.2s ease;
+  transition: opacity 220ms ease;
 }
 .lp-card-sfx {
   position: absolute;
-  top: 0.5rem;
-  right: 0.75rem;
+  top: 0.65rem;
+  right: 0.85rem;
   z-index: 10;
   pointer-events: none;
   user-select: none;
@@ -301,30 +305,96 @@
     2px -2px 0 var(--background),
     -2px 2px 0 var(--background);
   opacity: 0;
-  transform: scale(0.8) rotate(0deg);
-  transition: opacity 0.2s var(--ease-editorial), transform 0.22s var(--ease-editorial);
+  transform: scale(0.78) rotate(2deg) translateY(4px);
+  transition:
+    opacity 200ms cubic-bezier(0.23, 1, 0.32, 1),
+    transform 240ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-@media (hover: hover) {
-  .lp-card:hover {
-    background: var(--secondary);
-  }
-  .lp-card:hover .lp-card-burst {
-    opacity: 1;
-  }
-  .lp-card:hover .lp-card-halftone {
-    opacity: 0;
-  }
-  .lp-card:hover .lp-card-sfx {
-    opacity: 1;
-    transform: scale(1.06) rotate(-6deg);
-  }
+.lp-card-media {
+  position: relative;
+  border-bottom: 4px solid var(--border);
+  background: var(--background);
 }
-.lp-card-image { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-bottom: 4px solid var(--border); }
+.lp-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(255, 255, 255, 0.22) 48%,
+    transparent 68%
+  );
+  transform: translateX(-120%);
+  transition: transform 520ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+.lp-card-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16/10;
+  object-fit: cover;
+  object-position: top;
+  transition:
+    transform 320ms cubic-bezier(0.23, 1, 0.32, 1),
+    filter 260ms ease;
+}
 @media (min-width: 768px) {
   .lp-card-image { height: 280px; aspect-ratio: auto; }
 }
 .lp-card-body { position: relative; z-index: 5; padding: 1.25rem 1.5rem; }
-.lp-card-title { font-family: var(--font-manga-heading); font-size: 24px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; color: var(--foreground); margin-bottom: 6px; }
+.lp-card-title {
+  font-family: var(--font-manga-heading);
+  font-size: 24px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--foreground);
+  margin-bottom: 6px;
+  transition: color 180ms ease;
+}
+.lp-card-ext,
+.lp-card-cta-arrow {
+  transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms ease;
+}
+@media (hover: hover) {
+  .lp-card.group:hover {
+    z-index: 20;
+    rotate: 0deg;
+    transform: translate3d(-4px, -6px, 0);
+    background: var(--secondary);
+    box-shadow: 12px 12px 0 var(--primary);
+  }
+  .lp-card.group:hover .lp-card-image {
+    transform: scale(1.06);
+    filter: contrast(1.05);
+  }
+  .lp-card.group:hover .lp-card-media::after {
+    transform: translateX(120%);
+  }
+  .lp-card.group:hover .lp-card-title {
+    color: var(--primary);
+  }
+  .lp-card.group:hover .lp-card-ext,
+  .lp-card.group:hover .lp-card-cta-arrow {
+    color: var(--primary);
+    transform: translate3d(2px, -2px, 0);
+  }
+  .lp-card.group:hover .lp-card-cta .lp-card-cta-arrow {
+    color: inherit;
+  }
+  .lp-card.group:hover .lp-card-burst {
+    opacity: 1;
+  }
+  .lp-card.group:hover .lp-card-halftone {
+    opacity: 0;
+  }
+  .lp-card.group:hover .lp-card-sfx {
+    opacity: 1;
+    transform: scale(1.12) rotate(-8deg) translateY(-2px);
+  }
+}
 .lp-card-url { font-size: 11px; color: var(--muted-foreground); }
 .lp-card-cta {
   display: inline-flex;
@@ -1400,6 +1470,16 @@ html[data-preloader-lock="1"] body {
   .hanko-stamp,
   .group:hover .hanko-stamp,
   .hanko-stamp:hover,
+  .lp-card,
+  .lp-card.group:hover,
+  .lp-card-image,
+  .lp-card.group:hover .lp-card-image,
+  .lp-card-media::after,
+  .lp-card.group:hover .lp-card-media::after,
+  .lp-card-ext,
+  .lp-card.group:hover .lp-card-ext,
+  .lp-card-cta-arrow,
+  .lp-card.group:hover .lp-card-cta-arrow,
   .lp-card-cta,
   .lp-card-cta:hover,
   .lp-card-cta:active,

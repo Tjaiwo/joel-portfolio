@@ -83,8 +83,7 @@ function ProjectCard({ project, index }: { project: CaseStudy; index: number }) 
         href={project.liveUrl}
         target="_blank"
         rel="noopener noreferrer"
-        data-preview={project.cardImage}
-        className="block overflow-hidden"
+        className="lp-card-media block overflow-hidden"
       >
         <Image
           src={project.cardImage}
@@ -100,11 +99,11 @@ function ProjectCard({ project, index }: { project: CaseStudy; index: number }) 
       </a>
       <div className="lp-card-body">
         <div className="flex items-start justify-between gap-2 mb-1.5">
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
+          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="transition-colors">
             <h3 className="lp-card-title">{project.title}</h3>
           </a>
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label={`Visit ${project.title}`}>
-            <ExternalLink size={12} />
+          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="lp-card-ext text-muted-foreground transition-all" aria-label={`Visit ${project.title}`}>
+            <ExternalLink size={13} />
           </a>
         </div>
         <div className="flex flex-wrap gap-1.5 mb-2 text-[10px] text-muted-foreground">
@@ -116,7 +115,7 @@ function ProjectCard({ project, index }: { project: CaseStudy; index: number }) 
         </div>
         <p className="text-[11px] text-primary mb-2 leading-relaxed">{project.cardResults}</p>
         <Link href={`/projects/${project.slug}`} className="lp-card-cta">
-          View Case Study <ArrowUpRight size={13} aria-hidden="true" />
+          View Case Study <ArrowUpRight size={13} className="lp-card-cta-arrow" aria-hidden="true" />
         </Link>
         {project.designer && (
           <p className="text-[9px] text-muted-foreground mt-2 pt-2 border-t border-dashed border-border">
@@ -244,7 +243,7 @@ export default function Page() {
   }));
 
   const stageSlot = (
-    <div data-stage-grid="" className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-10 px-1 py-2 overflow-x-clip">
+    <div data-stage-grid="" className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-10 px-2 py-4 overflow-x-clip">
       {featuredProjects.map((project, i) => (
         <ProjectCard key={project.slug} project={project} index={i} />
       ))}

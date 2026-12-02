@@ -462,7 +462,7 @@ export function SamuraiAvatar({ scrollProgress }: { scrollProgress?: number }) {
     const onSitePointerOver = (e: PointerEvent) => {
       if (e.pointerType === "touch" || window.innerWidth < 768) return;
       const el = (e.target as Element | null)?.closest(
-        "a.manga-button, a.manga-button-secondary, [data-archive-row], .next-project-rail"
+        "a.manga-button, a.manga-button-secondary, a.lp-card-cta, [data-archive-row], .next-project-rail"
       );
       if (!el) {
         lastSiteHoverEl = null;
