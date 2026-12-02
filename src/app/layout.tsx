@@ -158,7 +158,7 @@ export default function RootLayout({
           description: rootDescription,
           url: SITE_URL,
           image: `${SITE_URL}/joel-photo.jpg`,
-          email: "joelakinlosotu@gmail.com",
+          email: "hello@joelakinlosotu.xyz",
           knowsAbout: [
             "Next.js",
             "WordPress",
@@ -217,7 +217,7 @@ export default function RootLayout({
           description: rootDescription,
           url: SITE_URL,
           image: `${SITE_URL}/og/home.png`,
-          email: "joelakinlosotu@gmail.com",
+          email: "hello@joelakinlosotu.xyz",
           founder: { "@id": PERSON_ID },
           address: {
             "@type": "PostalAddress",

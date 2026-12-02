@@ -17,7 +17,7 @@ export function EditorialFooter() {
         {/* Contact */}
         <div className="lp-footer-section">
           <span className="label">Contact</span>
-          <a href="mailto:joelakinlosotu@gmail.com">joelakinlosotu@gmail.com</a>
+          <a href="mailto:hello@joelakinlosotu.xyz">hello@joelakinlosotu.xyz</a>
         </div>
 
         {/* Elsewhere */}

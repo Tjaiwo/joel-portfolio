@@ -25,7 +25,7 @@ interface CommandPaletteProps {
   returnFocusTo?: RefObject<HTMLElement | null>;
 }
 
-const CONTACT_EMAIL = "joelakinlosotu@gmail.com";
+const CONTACT_EMAIL = "hello@joelakinlosotu.xyz";
 const GITHUB_URL = "https://github.com/Tjaiwo";
 
 const ITEM_CLASS =

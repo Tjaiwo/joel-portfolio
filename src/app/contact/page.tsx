@@ -9,7 +9,7 @@ import {
 } from "@/lib/currency";
 
 const CONTACT_INFO = [
-  { label: "Email", value: "joelakinlosotu@gmail.com", href: "mailto:joelakinlosotu@gmail.com", icon: Mail },
+  { label: "Email", value: "hello@joelakinlosotu.xyz", href: "mailto:hello@joelakinlosotu.xyz", icon: Mail },
   { label: "Based in", value: "Lagos, Nigeria", icon: MapPin },
 ];
 

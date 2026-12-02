@@ -56,7 +56,7 @@ export const FAQ_ITEMS = [
   {
     question: "How quickly can we start a website or speed optimization project?",
     answer:
-      "Use the project brief form on /contact or email joelakinlosotu@gmail.com to get a scoped reply within 24 hours, clear milestones, and transparent fixed-scope or retainer pricing.",
+      "Use the project brief form on /contact or email hello@joelakinlosotu.xyz to get a scoped reply within 24 hours, clear milestones, and transparent fixed-scope or retainer pricing.",
   },
 ] as const;
 
