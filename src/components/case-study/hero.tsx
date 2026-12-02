@@ -42,7 +42,7 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
       <div aria-hidden="true" className="absolute inset-0 bg-[#0A0A0A]/45 pointer-events-none" />
 
       {/* Overlapping foreground Manga Splash Cover Panel */}
-      <div className="relative z-10 mx-auto max-w-6xl px-4 py-10 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
+      <div className="relative z-10 mx-auto max-w-6xl px-5 py-[90px] sm:px-8 lg:px-12 lg:py-[120px]">
         <div className="manga-panel relative overflow-hidden">
           {/* Massive JP Case File Watermark */}
           <span

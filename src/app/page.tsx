@@ -244,7 +244,7 @@ export default function Page() {
   }));
 
   const stageSlot = (
-    <div data-stage-grid="" className="grid grid-cols-1 md:grid-cols-4 gap-6 px-1 py-2 overflow-x-clip">
+    <div data-stage-grid="" className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-10 px-1 py-2 overflow-x-clip">
       {featuredProjects.map((project, i) => (
         <ProjectCard key={project.slug} project={project} index={i} />
       ))}
@@ -290,8 +290,8 @@ export default function Page() {
 
       <ProcessSequence />
 
-      <section id="selected-work" className="lp-section pt-16 lg:pt-24">
-        <div className="flex flex-wrap items-baseline justify-between gap-2 mb-6">
+      <section id="selected-work" className="lp-section">
+        <div className="flex flex-wrap items-baseline justify-between gap-4 mb-10 lg:mb-12">
           <div className="relative inline-block">
             <span className="jp-sticker jp-accent -top-4 -right-9 rotate-3" aria-hidden="true">
               実績
@@ -302,7 +302,7 @@ export default function Page() {
           </div>
           <Link
             href="/archive"
-            className="text-xs uppercase tracking-[0.05em] text-primary underline decoration-dashed underline-offset-4 hover:opacity-80 transition-opacity"
+            className="text-xs uppercase tracking-[0.06em] text-primary underline decoration-dashed underline-offset-4 hover:opacity-80 transition-opacity"
           >
             Full archive →
           </Link>
@@ -320,7 +320,7 @@ export default function Page() {
 
       {/* CH.05 // High-Intent Buyer & Agentic FAQ */}
       <section className="lp-section border-t-4 border-[var(--border)] bg-card/30" aria-label="Frequently asked questions">
-        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div className="mb-10 lg:mb-12 flex flex-wrap items-end justify-between gap-4">
           <div className="relative inline-block">
             <span className="jp-sticker jp-accent -top-4 -right-9 -rotate-3" aria-hidden="true">
               質問
@@ -338,28 +338,33 @@ export default function Page() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {FAQ_ITEMS.map((item, i) => (
-            <article
-              key={item.question}
-              className="manga-panel bg-[var(--card)] text-[var(--foreground)] p-6 flex flex-col justify-between gap-3"
-            >
-              <div>
-                <div
-                  className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary mb-2"
-                  style={{ fontFamily: "var(--font-mono)" }}
-                >
-                  Q.0{i + 1} // DIRECT ANSWER
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+          {FAQ_ITEMS.map((item, i) => {
+            const isOddTrailing = FAQ_ITEMS.length % 2 === 1 && i === FAQ_ITEMS.length - 1;
+            return (
+              <article
+                key={item.question}
+                className={`manga-panel bg-[var(--card)] text-[var(--foreground)] p-6 sm:p-8 flex flex-col justify-between gap-4 ${
+                  isOddTrailing ? "md:col-span-2" : ""
+                }`}
+              >
+                <div>
+                  <div
+                    className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary mb-3"
+                    style={{ fontFamily: "var(--font-mono)" }}
+                  >
+                    Q.0{i + 1} // DIRECT ANSWER
+                  </div>
+                  <h3 className="text-xl sm:text-[22px] font-normal leading-[1.35] tracking-[0.06em] text-[var(--foreground)] mb-3">
+                    {item.question}
+                  </h3>
+                  <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-[1.65] max-w-[65ch]">
+                    {item.answer}
+                  </p>
                 </div>
-                <h3 className="text-lg font-bold tracking-tight text-[var(--foreground)] mb-2">
-                  {item.question}
-                </h3>
-                <p className="text-sm text-[var(--muted-foreground)] leading-relaxed">
-                  {item.answer}
-                </p>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </section>
 
@@ -367,11 +372,11 @@ export default function Page() {
       <section className="lp-section border-t border-dashed border-primary">
         <div className="text-center">
           <p className="lp-section-label">Your turn</p>
-          <RevealText as="h2" className="lp-heading" style={{ marginBottom: "1.5rem" }}>
+          <RevealText as="h2" className="lp-heading" style={{ marginBottom: "1.75rem" }}>
             Have a project<br />
             <em>in mind?</em>
           </RevealText>
-          <p className="text-sm text-muted-foreground max-w-md mx-auto mb-8">
+          <p className="text-base text-muted-foreground max-w-md mx-auto mb-10 leading-relaxed">
             Available for freelance WordPress and Next.js work. Tell me what you&apos;re building and I&apos;ll reply within 24 hours.
           </p>
           <div className="flex flex-wrap gap-4 justify-center">

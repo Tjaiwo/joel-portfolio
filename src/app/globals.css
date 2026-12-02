@@ -97,11 +97,15 @@
     color: var(--foreground);
     -webkit-font-smoothing: antialiased;
   }
+  p {
+    text-wrap: pretty;
+  }
   h1, h2, h3, .manga-heading {
     font-family: var(--font-manga-heading);
     font-weight: 400;
     text-transform: uppercase;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.03em;
+    text-wrap: balance;
   }
   h4 {
     font-family: var(--font-sans);
@@ -184,10 +188,10 @@
 .editorial-hero h1 {
   font-family: var(--font-manga-heading);
   font-size: clamp(2.85rem, 6.4vw, 6.25rem);
-  line-height: 0.92;
+  line-height: 0.96;
   font-weight: 400;
   text-transform: uppercase;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.025em;
   text-align: left;
   white-space: pre-wrap;
   text-wrap: balance;
@@ -202,10 +206,10 @@
   font-size: clamp(1rem, 1.8vw, 1.35rem);
   font-weight: 600;
   font-style: normal;
-  line-height: 1.35;
+  line-height: 1.4;
   color: var(--primary);
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 
 @media (min-width: 768px) {
@@ -241,10 +245,7 @@
   box-shadow: 8px 8px 0 var(--border);
   border-radius: 0;
   overflow: hidden;
-  transition: background 0.15s ease, transform 0.15s ease;
-}
-.lp-card:hover {
-  background: var(--secondary);
+  transition: background 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 @media (max-width: 639px) {
   .lp-card {
@@ -272,9 +273,6 @@
     transparent 4deg 14deg
   );
 }
-.lp-card:hover .lp-card-burst {
-  opacity: 1;
-}
 .lp-card-halftone {
   position: absolute;
   inset: 0;
@@ -284,9 +282,6 @@
   background-size: 6px 6px;
   opacity: 0.14;
   transition: opacity 0.2s ease;
-}
-.lp-card:hover .lp-card-halftone {
-  opacity: 0;
 }
 .lp-card-sfx {
   position: absolute;
@@ -309,24 +304,35 @@
   transform: scale(0.8) rotate(0deg);
   transition: opacity 0.2s var(--ease-editorial), transform 0.22s var(--ease-editorial);
 }
-.lp-card:hover .lp-card-sfx {
-  opacity: 1;
-  transform: scale(1.06) rotate(-6deg);
+@media (hover: hover) {
+  .lp-card:hover {
+    background: var(--secondary);
+  }
+  .lp-card:hover .lp-card-burst {
+    opacity: 1;
+  }
+  .lp-card:hover .lp-card-halftone {
+    opacity: 0;
+  }
+  .lp-card:hover .lp-card-sfx {
+    opacity: 1;
+    transform: scale(1.06) rotate(-6deg);
+  }
 }
 .lp-card-image { width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-bottom: 4px solid var(--border); }
 @media (min-width: 768px) {
   .lp-card-image { height: 280px; aspect-ratio: auto; }
 }
-.lp-card-body { position: relative; z-index: 5; padding: 1rem 1.25rem; }
-.lp-card-title { font-family: var(--font-manga-heading); font-size: 24px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.02em; color: var(--foreground); margin-bottom: 4px; }
+.lp-card-body { position: relative; z-index: 5; padding: 1.25rem 1.5rem; }
+.lp-card-title { font-family: var(--font-manga-heading); font-size: 24px; font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; color: var(--foreground); margin-bottom: 6px; }
 .lp-card-url { font-size: 11px; color: var(--muted-foreground); }
 .lp-card-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  margin-top: 12px;
-  padding: 8px 14px;
+  margin-top: 16px;
+  padding: 10px 16px;
   border-radius: 0;
   border: 3px solid var(--border);
   background-color: var(--primary);
@@ -337,11 +343,14 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   line-height: 1.1;
-  transition: transform 90ms ease, box-shadow 90ms ease;
+  user-select: none;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 140ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.lp-card-cta:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0 var(--border);
+@media (hover: hover) {
+  .lp-card-cta:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--border);
+  }
 }
 .lp-card-cta:active {
   transform: translate(4px, 4px);
@@ -399,25 +408,33 @@
   font-family: var(--font-manga-heading);
   font-size: clamp(1.75rem, 4vw, 3rem);
   font-weight: 400;
-  line-height: 1.05;
+  line-height: 1.08;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  margin-bottom: 2rem;
+  margin-bottom: 2.5rem;
+}
+@media (min-width: 1024px) {
+  .lp-heading {
+    margin-bottom: 3rem;
+  }
 }
 .lp-heading em { font-style: italic; color: var(--primary); text-transform: none; }
 
 .lp-section {
-  padding: 4rem 1.25rem;
+  padding: 90px 1.25rem;
   width: 100%;
   max-width: none;
   margin: 0;
 }
-@media (min-width: 768px) { .lp-section { padding: 5rem 3rem; } }
+@media (min-width: 768px) { .lp-section { padding: 90px 3rem; } }
+@media (min-width: 1024px) { .lp-section { padding: 120px 3rem; } }
 
 .lp-content { width: 100%; max-width: none; margin: 0; padding: 0 1.25rem; }
 @media (min-width: 768px) { .lp-content { padding: 0 3rem; } }
 
-.lp-footer { border-top: 1px dashed var(--primary); padding: 3rem 1.5rem 2rem; }
+.lp-footer { border-top: 1px dashed var(--primary); padding: 90px 1.25rem; }
+@media (min-width: 768px) { .lp-footer { padding: 90px 3rem; } }
+@media (min-width: 1024px) { .lp-footer { padding: 120px 3rem; } }
 .lp-footer-inner {
   max-width: 1400px; margin: 0 auto;
   display: flex; flex-wrap: wrap; gap: 2rem;
@@ -1007,7 +1024,7 @@ body::before {
     background: var(--card);
     box-shadow: 8px 8px 0 var(--border);
     border-radius: 0;
-    padding: 2rem;
+    padding: 2.25rem;
   }
 
   @media (max-width: 639px) {
@@ -1017,7 +1034,7 @@ body::before {
     }
     .manga-panel {
       border-width: 3px;
-      padding: 1.25rem;
+      padding: 1.5rem;
       box-shadow: 5px 5px 0 var(--border);
     }
   }
@@ -1142,16 +1159,18 @@ body::before {
     line-height: 1;
     transform: rotate(-5deg);
     box-shadow: 2px 2px 0 var(--primary);
-    transition: transform 160ms ease, box-shadow 160ms ease;
+    transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 160ms cubic-bezier(0.23, 1, 0.32, 1);
     user-select: none;
   }
 
-  .group:hover .hanko-stamp,
-  .hanko-stamp:hover {
-    transform: rotate(-5deg) scale(1.05);
-    box-shadow:
-      3px 3px 0 var(--primary),
-      0 0 10px color-mix(in srgb, var(--primary) 45%, transparent);
+  @media (hover: hover) {
+    .group:hover .hanko-stamp,
+    .hanko-stamp:hover {
+      transform: rotate(-5deg) scale(1.05);
+      box-shadow:
+        3px 3px 0 var(--primary),
+        0 0 10px color-mix(in srgb, var(--primary) 45%, transparent);
+    }
   }
 
   .manga-button {
@@ -1168,14 +1187,17 @@ body::before {
     text-transform: uppercase;
     letter-spacing: 0.06em;
     line-height: 1.1;
-    padding: 0.75rem 1.5rem;
+    padding: 0.85rem 1.6rem;
     cursor: pointer;
-    transition: transform 90ms ease, box-shadow 90ms ease, opacity 120ms ease;
+    user-select: none;
+    transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 140ms cubic-bezier(0.23, 1, 0.32, 1), opacity 140ms ease;
   }
 
-  .manga-button:hover:not(:disabled) {
-    transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0 var(--border);
+  @media (hover: hover) {
+    .manga-button:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--border);
+    }
   }
 
   .manga-button:active:not(:disabled) {
@@ -1202,16 +1224,19 @@ body::before {
     text-transform: uppercase;
     letter-spacing: 0.06em;
     line-height: 1.1;
-    padding: 0.75rem 1.5rem;
+    padding: 0.85rem 1.6rem;
     cursor: pointer;
-    transition: transform 90ms ease, box-shadow 90ms ease, background-color 120ms ease, color 120ms ease;
+    user-select: none;
+    transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 140ms cubic-bezier(0.23, 1, 0.32, 1), background-color 140ms ease, color 140ms ease;
   }
 
-  .manga-button-secondary:hover:not(:disabled) {
-    background-color: var(--foreground);
-    color: var(--background);
-    transform: translate(-1px, -1px);
-    box-shadow: 5px 5px 0 var(--primary);
+  @media (hover: hover) {
+    .manga-button-secondary:hover:not(:disabled) {
+      background-color: var(--foreground);
+      color: var(--background);
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--primary);
+    }
   }
 
   .manga-button-secondary:active:not(:disabled) {
@@ -1238,10 +1263,6 @@ body::before {
     transition: opacity 220ms ease;
   }
 
-  .character-card-stage:hover .character-card-focus {
-    opacity: 0.22;
-  }
-
   .character-card {
     position: relative;
     z-index: 1;
@@ -1258,11 +1279,6 @@ body::before {
     transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
   }
 
-  .character-card-stage:hover .character-card-img {
-    transform: scale(1.04);
-    filter: grayscale(100%) contrast(165%);
-  }
-
   .character-card-reticle {
     position: absolute;
     inset: 12px;
@@ -1274,9 +1290,18 @@ body::before {
     transform: scale(0.96);
   }
 
-  .character-card-stage:hover .character-card-reticle {
-    opacity: 1;
-    transform: scale(1);
+  @media (hover: hover) {
+    .character-card-stage:hover .character-card-focus {
+      opacity: 0.22;
+    }
+    .character-card-stage:hover .character-card-img {
+      transform: scale(1.04);
+      filter: grayscale(100%) contrast(165%);
+    }
+    .character-card-stage:hover .character-card-reticle {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
 
   .rpg-palette-enter {

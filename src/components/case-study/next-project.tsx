@@ -30,7 +30,7 @@ export function NextProject({
           }}
         />
         <Link href="/archive" className="next-project-rail group relative z-10 block">
-          <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-12 lg:py-24">
+          <div className="mx-auto max-w-7xl px-6 py-[90px] lg:px-12 lg:py-[120px]">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <div className="min-w-0">
                 <p

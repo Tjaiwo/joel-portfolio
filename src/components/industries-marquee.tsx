@@ -37,7 +37,7 @@ export function IndustriesMarquee() {
   }, []);
 
   return (
-    <section className="relative flex w-full items-stretch bg-[var(--primary)] text-[var(--primary-foreground)] my-20 overflow-hidden" style={{ fontFamily: "var(--font-mono)" }}>
+    <section className="relative flex w-full items-stretch bg-[var(--primary)] text-[var(--primary-foreground)] border-t-4 border-[var(--border)] overflow-hidden" style={{ fontFamily: "var(--font-mono)" }}>
       {/* Fixed label container on the left */}
       <div className="relative z-10 flex items-center bg-[var(--primary)] px-6 py-4 md:px-8 lg:px-12 shrink-0">
         <span className="text-xs md:text-sm font-bold uppercase tracking-[0.1em] whitespace-nowrap">

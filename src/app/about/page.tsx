@@ -109,12 +109,12 @@ const SKILLS = {
 
 export default function AboutPage() {
   return (
-    <main style={{ paddingTop: "6rem", paddingBottom: "4rem" }}>
+    <main className="pt-[68px] md:pt-[76px]">
       <JsonLd schema={profilePageSchema} />
       <JsonLd schema={aboutBreadcrumbSchema} />
       {/* Hero */}
-      <section className="lp-content mb-20">
-        <h1 className="lp-heading" style={{ fontSize: "clamp(2.25rem, 5.2vw, 4.25rem)", lineHeight: "1.06", letterSpacing: "0.01em", marginTop: "2rem" }}>
+      <section className="lp-section">
+        <h1 className="lp-heading" style={{ fontSize: "clamp(2.25rem, 5.2vw, 4.25rem)", lineHeight: "1.08", letterSpacing: "0.025em" }}>
           I am more than a freelance web developer. I operate as a full-service{" "}
           <span className="inline-flex items-center justify-center mx-2 px-4 py-1 border-2 border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] text-[clamp(1.2rem,3vw,2.2rem)] align-middle -translate-y-1 shadow-[4px_4px_0_var(--border)] font-normal">
             digital studio
@@ -127,8 +127,8 @@ export default function AboutPage() {
       </section>
 
       {/* Founder Profile */}
-      <section className="lp-content mb-28 pt-4">
-        <div className="grid grid-cols-12 gap-y-8 md:gap-0 items-center">
+      <section className="lp-section border-t border-dashed border-primary">
+        <div className="grid grid-cols-12 gap-y-10 md:gap-0 items-center">
           <div className="col-span-12 md:col-span-4 relative z-20 md:-mr-12">
             <CharacterCard
               src="/joel-photo.jpg"
@@ -187,20 +187,20 @@ export default function AboutPage() {
           <RevealText as="h2" className="lp-heading">What I can do for you.</RevealText>
         </div>
         
-        <div className="grid md:grid-cols-3 gap-8 mt-12 py-8">
+        <div className="grid md:grid-cols-3 gap-10 mt-6">
           <div className="space-y-4">
-            <div className="text-sm uppercase tracking-widest text-primary mb-6" style={{ fontFamily: "var(--font-mono)" }}>01 // Optimization &amp; SEO</div>
-            <h3 className="text-2xl font-medium">Core Web Vitals &amp; Technical SEO</h3>
+            <div className="text-sm uppercase tracking-widest text-primary mb-5" style={{ fontFamily: "var(--font-mono)" }}>01 // Optimization &amp; SEO</div>
+            <h3 className="text-2xl font-normal tracking-[0.04em]">Core Web Vitals &amp; Technical SEO</h3>
             <p className="text-muted-foreground text-sm leading-relaxed">Cutting load times by up to 60%, enforcing 100 Lighthouse scores, Schema.org JSON-LD entity markup, security hardening, and uptime reliability so search engines and AI assistants rank and recommend your business.</p>
           </div>
           <div className="space-y-4 md:border-l border-dashed border-primary md:pl-8">
-            <div className="text-sm uppercase tracking-widest text-primary mb-6" style={{ fontFamily: "var(--font-mono)" }}>02 // Development</div>
-            <h3 className="text-2xl font-medium">Next.js, Headless CMS &amp; WordPress</h3>
+            <div className="text-sm uppercase tracking-widest text-primary mb-5" style={{ fontFamily: "var(--font-mono)" }}>02 // Development</div>
+            <h3 className="text-2xl font-normal tracking-[0.04em]">Next.js, Headless CMS &amp; WordPress</h3>
             <p className="text-muted-foreground text-sm leading-relaxed">Shipping fast Next.js App Router sites, decoupled headless WordPress + Astro frontends (REST API / WPGraphQL), and clean custom Elementor / ACF builds you can scale and manage effortlessly.</p>
           </div>
           <div className="space-y-4 md:border-l border-dashed border-primary md:pl-8">
-            <div className="text-sm uppercase tracking-widest text-primary mb-6" style={{ fontFamily: "var(--font-mono)" }}>03 // E-Commerce</div>
-            <h3 className="text-2xl font-medium">WooCommerce Catalogs &amp; Stripe</h3>
+            <div className="text-sm uppercase tracking-widest text-primary mb-5" style={{ fontFamily: "var(--font-mono)" }}>03 // E-Commerce</div>
+            <h3 className="text-2xl font-normal tracking-[0.04em]">WooCommerce Catalogs &amp; Stripe</h3>
             <p className="text-muted-foreground text-sm leading-relaxed">Engineering high-converting online stores with 150–200+ structured SKUs, product bundles, global payment gateways (Paystack, Flutterwave, Stripe), and mobile-first checkout flows.</p>
           </div>
         </div>
@@ -225,20 +225,20 @@ export default function AboutPage() {
             <RevealOnScroll
               key={exp.company}
               delayMs={100 * i}
-              className="mb-12 pb-12 border-b border-dashed border-primary last:border-0"
+              className="mb-12 pb-12 border-b border-dashed border-primary last:border-0 last:mb-0 last:pb-0"
             >
               <div className="grid md:grid-cols-4 gap-4 mb-4">
                 <div className="md:col-span-2">
-                  <h3 className="text-lg">{exp.company}</h3>
-                  <p className="text-sm text-muted-foreground">{exp.role}</p>
+                  <h3 className="text-xl tracking-[0.04em]">{exp.company}</h3>
+                  <p className="text-sm text-muted-foreground mt-1">{exp.role}</p>
                 </div>
                 <div className="text-sm text-muted-foreground">{exp.period}</div>
                 <div className="text-sm text-muted-foreground">{exp.location}</div>
               </div>
-              <p className="text-sm text-muted-foreground leading-relaxed mb-4 max-w-2xl">
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed mb-4 max-w-2xl">
                 {exp.description}
               </p>
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 {exp.achievements.map((a) => (
                   <p key={a} className="text-sm text-primary flex gap-2">
                     <span className="opacity-50">✳</span>
@@ -264,10 +264,10 @@ export default function AboutPage() {
           <span className="jp-sticker jp-accent -top-3 -right-8 -rotate-3" aria-hidden="true">学歴</span>
           <RevealText as="h2" className="lp-heading">Where I studied.</RevealText>
         </div>
-        <div className="grid md:grid-cols-4 gap-4 mt-8">
+        <div className="grid md:grid-cols-4 gap-6 mt-8">
           <div className="md:col-span-2">
-            <h3 className="text-lg">Federal University of Technology, Akure</h3>
-            <p className="text-sm text-muted-foreground">B.Tech. Statistics</p>
+            <h3 className="text-xl tracking-[0.04em]">Federal University of Technology, Akure</h3>
+            <p className="text-sm text-muted-foreground mt-1">B.Tech. Statistics</p>
           </div>
           <div className="text-sm text-muted-foreground">2012 — 2017</div>
         </div>
@@ -287,11 +287,11 @@ export default function AboutPage() {
           <RevealText as="h2" className="lp-heading">What I work with.</RevealText>
         </div>
 
-        <div className="space-y-8 mt-8">
+        <div className="space-y-10 mt-8">
           {Object.entries(SKILLS).map(([category, items]) => (
             <div key={category}>
               <p className="lp-section-label mb-3">{category}</p>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2.5">
                 {items.map((skill) => (
                   <span key={skill} className="lp-skill-tag">{skill}</span>
                 ))}

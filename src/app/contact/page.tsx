@@ -137,18 +137,19 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="lp-content" style={{ paddingTop: "6rem", paddingBottom: "4rem" }}>
-      <section className="mb-24 border-y border-dashed border-primary py-12 md:py-16 relative flex items-center">
-        <div className="absolute top-4 right-4 hidden md:flex items-center gap-2 text-[10px] uppercase font-mono tracking-widest text-primary border border-primary px-3 py-1 rounded-full">
+    <main className="pt-[68px] md:pt-[76px]">
+      <section className="lp-section border-b border-dashed border-primary relative flex items-center">
+        <div className="hidden md:flex items-center gap-2 text-[10px] uppercase font-mono tracking-widest text-primary border border-primary px-3 py-1 rounded-full absolute top-8 right-12">
           Based in Lagos, Nigeria
         </div>
-        <h1 className="text-left text-[clamp(4rem,14vw,12rem)] font-bold leading-none tracking-tighter text-primary uppercase">
+        <h1 className="text-left text-[clamp(4rem,14vw,12rem)] font-normal leading-none tracking-tight text-primary uppercase">
           Contact
         </h1>
       </section>
 
-      <div className="grid md:grid-cols-12 gap-16">
-        <section className="md:col-span-4 space-y-12">
+      <section className="lp-section">
+        <div className="grid md:grid-cols-12 gap-16">
+          <div className="md:col-span-4 space-y-12">
           <div>
             <p className="lp-section-label mb-4">Get in touch</p>
             <div className="space-y-4">
@@ -195,9 +196,9 @@ export default function ContactPage() {
             <p className="text-sm text-primary">Open for freelance work</p>
             <p className="text-xs text-muted-foreground mt-1">Response time: within 24 hours</p>
           </div>
-        </section>
+        </div>
 
-        <section className="md:col-span-8">
+        <div className="md:col-span-8">
           <form
             onSubmit={handleSubmit}
             onFocusCapture={() => window.dispatchEvent(new CustomEvent("ja-contact-focus"))}
@@ -312,8 +313,9 @@ export default function ContactPage() {
               )}
             </button>
           </form>
-        </section>
+        </div>
       </div>
+      </section>
     </main>
   );
 }

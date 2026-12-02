@@ -126,7 +126,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
 
         <CaseStudyIntro cs={cs} />
 
-        <div className="flex w-full flex-col gap-8 px-4 py-12 md:px-10">
+        <div className="flex w-full flex-col gap-12 lg:gap-16 px-5 py-[90px] md:px-12 lg:py-[120px]">
           {cs.blocks.map((block, i) => (
             <BlockRenderer key={block.id} block={block} index={i} />
           ))}
@@ -136,7 +136,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
       </article>
 
       <nav aria-label="Case study navigation" className="border-t border-dotted border-border">
-        <div className="mx-auto max-w-5xl px-6 py-8 lg:px-12">
+        <div className="mx-auto max-w-5xl px-6 py-10 lg:px-12 lg:py-12">
           <div className="flex justify-between items-center">
             <a href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">← Back to work</a>
             <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Joel Akinlosotu</p>

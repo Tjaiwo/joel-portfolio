@@ -36,12 +36,12 @@ export const FAQ_ITEMS = [
   {
     question: "Who is Joel Akinlosotu and what does he build?",
     answer:
-      "Joel Akinlosotu is a Lagos-based senior web developer and designer with 10+ years of experience and 50+ shipped websites across Next.js, custom WordPress, headless CMS, and WooCommerce — delivering a 95% client retention rate.",
+      "Joel Akinlosotu is a Lagos-based senior web developer and designer with 10+ years of experience and 50+ shipped websites across Next.js, custom WordPress, headless CMS, and WooCommerce, with a 95% client retention rate.",
   },
   {
     question: "Can you migrate a slow WordPress site to headless Next.js or Astro?",
     answer:
-      "Yes. Joel decouples sluggish WordPress themes into headless REST or WPGraphQL APIs paired with Next.js or Astro frontends on Vercel, lifting Core Web Vitals and cutting page load times by up to 60%.",
+      "Yes. Joel decouples slow WordPress themes into headless REST or WPGraphQL APIs paired with Next.js or Astro frontends on Vercel, lifting Core Web Vitals and cutting page load times by up to 60%.",
   },
   {
     question: "What industries and store sizes do you support?",

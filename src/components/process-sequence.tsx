@@ -12,7 +12,7 @@ const STEP_JP = ["傾聴", "構想", "設計", "実装"] as const;
 export function ProcessSequence() {
   return (
     <section
-      className="process-sequence relative isolate overflow-hidden border-t-4 border-b-4 border-[var(--border)] bg-[#1C1C20] px-5 py-16 text-[#EDEAE2] md:px-12 md:py-24"
+      className="process-sequence relative isolate overflow-hidden border-t-4 border-b-4 border-[var(--border)] bg-[#1C1C20] px-5 py-[90px] text-[#EDEAE2] md:px-12 lg:py-[120px]"
       style={
         {
           "--background": "#1C1C20",
@@ -29,7 +29,7 @@ export function ProcessSequence() {
       <div className="relative z-10 isolate mx-auto w-full max-w-6xl">
         <div className="anime-focus-lines" aria-hidden="true" />
 
-        <div className="mb-10 flex flex-wrap items-end justify-between gap-4 border-b-4 border-[#FAFAF8] pb-4">
+        <div className="mb-12 lg:mb-14 flex flex-wrap items-end justify-between gap-4 border-b-4 border-[#FAFAF8] pb-5">
           <div className="relative inline-block">
             <span
               className="jp-sticker jp-accent -top-4 -right-10 -rotate-3"
@@ -52,7 +52,7 @@ export function ProcessSequence() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 pb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 pb-8">
           {HOW_I_WORK_STEPS.map((step, i) => (
             <article
               key={step.number}
@@ -71,11 +71,11 @@ export function ProcessSequence() {
                 >
                   {step.number}
                 </span>
-                <h3 className="text-3xl sm:text-4xl font-normal uppercase tracking-[0.02em] text-[#FAFAF8]">
+                <h3 className="text-3xl sm:text-4xl font-normal uppercase tracking-[0.04em] text-[#FAFAF8]">
                   {step.title}
                 </h3>
               </div>
-              <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#B0AFA9]">
+              <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#B0AFA9]">
                 {step.body}
               </p>
             </article>

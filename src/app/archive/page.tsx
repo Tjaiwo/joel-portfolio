@@ -73,20 +73,19 @@ function extractYear(date: string): string {
 
 export default function ArchivePage() {
   return (
-    <main style={{ paddingTop: "6rem", paddingBottom: "4rem" }}>
+    <main className="pt-[68px] md:pt-[76px]">
       <JsonLd schema={archiveCollectionSchema} />
       <JsonLd schema={archiveBreadcrumbSchema} />
-      <section className="lp-content pt-8 pb-10">
-        <p className="lp-section-label">Index</p>
-        <h1 className="lp-heading mb-4">
-          Project <em>archive.</em>
-        </h1>
-        <p className="text-sm text-muted-foreground max-w-xl">
-          Complete index of shipped case studies — featured and archived.
-        </p>
-      </section>
-
-      <section className="lp-content pb-16" aria-label="All shipped projects">
+      <section className="lp-section" aria-label="All shipped projects">
+        <div className="mb-12 lg:mb-16">
+          <p className="lp-section-label">Index</p>
+          <h1 className="lp-heading mb-4">
+            Project <em>archive.</em>
+          </h1>
+          <p className="text-sm sm:text-base text-muted-foreground max-w-xl">
+            Complete index of shipped case studies — featured and archived.
+          </p>
+        </div>
         <div
           className="hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)_72px_minmax(0,2fr)_32px] gap-4 pb-3 border-b border-dashed border-primary text-[11px] uppercase tracking-[0.06em] text-muted-foreground"
           aria-hidden="true"
@@ -138,7 +137,7 @@ export default function ArchivePage() {
           ))}
         </ul>
 
-        <div className="mt-10">
+        <div className="mt-12">
           <Link
             href="/"
             className="text-xs uppercase tracking-[0.05em] text-primary underline decoration-dashed underline-offset-4 hover:opacity-80 transition-opacity"

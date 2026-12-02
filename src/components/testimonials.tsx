@@ -33,7 +33,7 @@ export function Testimonials() {
         </RevealText>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-8">
+      <div className="grid md:grid-cols-3 gap-8 lg:gap-10">
         {TESTIMONIALS.map((t, i) => (
           <RevealOnScroll
             key={t.name}
@@ -51,7 +51,7 @@ export function Testimonials() {
         ))}
       </div>
 
-      <p className="text-xs text-muted-foreground mt-6 italic">
+      <p className="text-xs text-muted-foreground mt-10 italic">
         * Real client feedback from collaborations across Designed Spaces, EvanMicky Photography, and Meedyianexus.
       </p>
     </section>
