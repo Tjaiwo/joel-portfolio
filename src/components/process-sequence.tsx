@@ -1,12 +1,5 @@
 import { HOW_I_WORK_STEPS } from "@/data/how-i-work";
 
-const STEP_OFFSETS = [
-  "md:-translate-x-4 md:-rotate-[1deg]",
-  "md:translate-x-6 md:translate-y-8 md:rotate-[1deg]",
-  "md:-translate-x-6 md:-translate-y-2 md:rotate-[1deg]",
-  "md:translate-x-4 md:translate-y-6 md:-rotate-[1deg]",
-] as const;
-
 const STEP_JP = ["傾聴", "構想", "設計", "実装"] as const;
 
 export function ProcessSequence() {
@@ -52,11 +45,11 @@ export function ProcessSequence() {
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 pb-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
           {HOW_I_WORK_STEPS.map((step, i) => (
             <article
               key={step.number}
-              className={`manga-panel relative bg-[#242429] text-[#EDEAE2] border-[#DCD8CE] shadow-[8px_8px_0_#E06B56] ${STEP_OFFSETS[i] ?? ""}`}
+              className="manga-panel relative bg-[#242429] text-[#EDEAE2] border-[#DCD8CE] shadow-[8px_8px_0_#E06B56]"
             >
               <div className="mb-3 flex items-center justify-between gap-2 border-b-2 border-dashed border-[#FAFAF8]/35 pb-2 font-mono text-xs uppercase tracking-[0.12em]">
                 <span className="font-bold text-[#E06B56]">{step.code}</span>

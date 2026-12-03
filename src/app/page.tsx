@@ -66,19 +66,12 @@ const MOSAIC_SPANS = [
   "md:col-span-2",
 ] as const;
 
-const SFX_LABELS = ["ドン！", "バン！", "ゴゴ！"] as const;
-
 function ProjectCard({ project, index }: { project: CaseStudy; index: number }) {
-  const sfxLabel = SFX_LABELS[index % SFX_LABELS.length];
   const spanClass = MOSAIC_SPANS[index] ?? "md:col-span-2";
-  const tiltClass = index % 2 === 0 ? "rotate-[1deg]" : "-rotate-[1deg]";
   const cardContent = (
     <>
       <span className="lp-card-halftone" aria-hidden="true" />
       <span className="lp-card-burst" aria-hidden="true" />
-      <span className="lp-card-sfx jp-accent" aria-hidden="true">
-        {sfxLabel}
-      </span>
       <a
         href={project.liveUrl}
         target="_blank"
@@ -127,13 +120,13 @@ function ProjectCard({ project, index }: { project: CaseStudy; index: number }) 
   );
 
   if (index < 3) {
-    return <div className={`lp-card group flex flex-col justify-between ${spanClass} ${tiltClass}`}>{cardContent}</div>;
+    return <div className={`lp-card group flex flex-col justify-between ${spanClass}`}>{cardContent}</div>;
   }
 
   return (
     <RevealOnScroll
       delayMs={40 * Math.min(index, 6)}
-      className={`lp-card group flex flex-col justify-between ${spanClass} ${tiltClass}`}
+      className={`lp-card group flex flex-col justify-between ${spanClass}`}
     >
       {cardContent}
     </RevealOnScroll>
