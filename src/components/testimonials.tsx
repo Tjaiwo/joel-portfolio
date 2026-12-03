@@ -21,33 +21,38 @@ const TESTIMONIALS = [
 
 export function Testimonials() {
   return (
-    <section className="lp-section border-t-2 border-[var(--border)]">
-      <p className="lp-section-label">CLIENT FEEDBACK</p>
+    <section className="lp-section border-t-4 border-[var(--border)]">
+      <p className="lp-section-label">CH.04 // PEOPLE TALK*</p>
       <div className="relative inline-block">
+        <span className="jp-sticker jp-accent -top-3 -right-8 -rotate-3" aria-hidden="true">
+          評価
+        </span>
         <RevealText as="h2" className="lp-heading">
           Feedback from recent<br />
           <em>client collaborations.</em>
         </RevealText>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-6 lg:gap-8">
+      <div className="grid md:grid-cols-3 gap-8 lg:gap-10">
         {TESTIMONIALS.map((t, i) => (
           <RevealOnScroll
             key={t.name}
             delayMs={100 * i}
-            className="lp-testimonial"
+            className="manga-shout-wrap"
           >
-            <p className="lp-testimonial-quote">&ldquo;{t.quote}&rdquo;</p>
-            <div className="lp-testimonial-attribution">
-              <span className="lp-testimonial-name">{t.name}</span>
-              <span className="lp-testimonial-role">{t.role}</span>
+            <div className="manga-shout-bubble">
+              <p className="lp-testimonial-quote">&ldquo;{t.quote}&rdquo;</p>
+              <div className="lp-testimonial-attribution">
+                <span className="lp-testimonial-name">{t.name}</span>
+                <span className="lp-testimonial-role">{t.role}</span>
+              </div>
             </div>
           </RevealOnScroll>
         ))}
       </div>
 
-      <p className="text-xs text-muted-foreground mt-8">
-        Client feedback from engagements with Designed Spaces, EvanMicky Photography, and Meedyianexus.
+      <p className="text-xs text-muted-foreground mt-10 italic">
+        * Real client feedback from collaborations across Designed Spaces, EvanMicky Photography, and Meedyianexus.
       </p>
     </section>
   );

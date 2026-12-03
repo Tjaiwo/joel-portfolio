@@ -137,11 +137,18 @@ export default function AboutPage() {
               height={1067}
               priority
               sizes="(max-width: 768px) 100vw, 420px"
-              codeLabel="FOUNDER // LAGOS"
+              roleKanji="開発者"
+              codeLabel="DEV // LAGOS"
             />
           </div>
 
           <div className="col-span-12 md:col-span-8 relative z-10 manga-panel overflow-hidden md:pl-16 text-lg text-muted-foreground leading-relaxed">
+            <span
+              className="jp-accent pointer-events-none select-none absolute right-4 bottom-2 text-[9rem] md:text-[13rem] font-black leading-none text-[var(--foreground)] opacity-[0.05]"
+              aria-hidden="true"
+            >
+              経歴
+            </span>
             <div className="relative z-10 space-y-6">
               <RevealText as="h2" className="text-4xl md:text-6xl text-foreground mb-8">
                 Hey! I&apos;m Joel.
@@ -167,9 +174,16 @@ export default function AboutPage() {
       <IndustriesMarquee />
 
       {/* Services */}
-      <section data-about-capabilities="true" className="lp-section relative overflow-hidden border-t-2 border-[var(--border)] bg-card/40">
+      <section data-about-capabilities="true" className="lp-section relative overflow-hidden border-t-4 border-[var(--border)] bg-card/30">
+        <span
+          className="jp-accent pointer-events-none select-none absolute right-6 top-4 text-[7rem] md:text-[11rem] font-black leading-none text-foreground opacity-[0.06]"
+          aria-hidden="true"
+        >
+          能
+        </span>
         <p className="lp-section-label">Capabilities</p>
         <div className="relative inline-block">
+          <span className="jp-sticker jp-accent -top-3 -right-8 rotate-3" aria-hidden="true">能力</span>
           <RevealText as="h2" className="lp-heading">What I can do for you.</RevealText>
         </div>
         
@@ -193,8 +207,17 @@ export default function AboutPage() {
       </section>
 
       {/* Experience */}
-      <section data-about-experience="true" className="lp-section relative overflow-hidden border-t-2 border-[var(--border)]">
-        <p className="lp-section-label">Experience</p>
+      <section data-about-experience="true" className="lp-section relative overflow-hidden border-t-4 border-[var(--border)]">
+        <span
+          className="jp-accent pointer-events-none select-none absolute right-6 top-4 text-[7rem] md:text-[11rem] font-black leading-none text-foreground opacity-[0.06]"
+          aria-hidden="true"
+        >
+          経
+        </span>
+        <div className="relative flex items-center gap-3">
+          <p className="lp-section-label">Experience</p>
+          <span className="jp-sticker jp-accent static relative -top-1 -rotate-2" aria-hidden="true">経歴</span>
+        </div>
         <RevealText as="h2" className="lp-heading">Where I&apos;ve worked.</RevealText>
 
         <div className="mt-8">
@@ -229,9 +252,16 @@ export default function AboutPage() {
       </section>
 
       {/* Education */}
-      <section className="lp-section relative overflow-hidden border-t-2 border-[var(--border)]">
+      <section className="lp-section relative overflow-hidden border-t-4 border-[var(--border)]">
+        <span
+          className="jp-accent pointer-events-none select-none absolute right-6 top-4 text-[7rem] md:text-[11rem] font-black leading-none text-foreground opacity-[0.06]"
+          aria-hidden="true"
+        >
+          学
+        </span>
         <p className="lp-section-label">Education</p>
         <div className="relative inline-block">
+          <span className="jp-sticker jp-accent -top-3 -right-8 -rotate-3" aria-hidden="true">学歴</span>
           <RevealText as="h2" className="lp-heading">Where I studied.</RevealText>
         </div>
         <div className="grid md:grid-cols-4 gap-6 mt-8">
@@ -244,9 +274,16 @@ export default function AboutPage() {
       </section>
 
       {/* Skills */}
-      <section data-about-skills="true" className="lp-section relative overflow-hidden border-t-2 border-[var(--border)]">
+      <section data-about-skills="true" className="lp-section relative overflow-hidden border-t-4 border-[var(--border)]">
+        <span
+          className="jp-accent pointer-events-none select-none absolute right-6 top-4 text-[7rem] md:text-[11rem] font-black leading-none text-foreground opacity-[0.06]"
+          aria-hidden="true"
+        >
+          技
+        </span>
         <p className="lp-section-label">Skills</p>
         <div className="relative inline-block">
+          <span className="jp-sticker jp-accent -top-3 -right-8 rotate-2" aria-hidden="true">技術</span>
           <RevealText as="h2" className="lp-heading">What I work with.</RevealText>
         </div>
 

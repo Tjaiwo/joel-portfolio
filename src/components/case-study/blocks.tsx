@@ -6,8 +6,16 @@ function panelAlign(index: number): string {
   return index % 2 === 0 ? "lg:mr-auto lg:w-[82%]" : "lg:ml-auto lg:w-[82%]";
 }
 
-function sectionLabel(index: number): string {
-  return `SECTION ${String(index + 1).padStart(2, "0")}`;
+function panelLabel(index: number): string {
+  return `PANEL ${String(index + 1).padStart(2, "0")}`;
+}
+
+function sceneLabel(index: number): string {
+  return `SCENE ${String(index + 1).padStart(2, "0")}`;
+}
+
+function imageSfx(index: number): string {
+  return index % 2 === 0 ? "ドン" : "バン";
 }
 
 export function BlockRenderer({ block, index }: { block: CaseStudyBlock; index: number }) {
@@ -26,7 +34,7 @@ function TextBlock({ block, index }: { block: Extract<CaseStudyBlock, { type: "t
   return (
     <section
       id={block.id}
-      data-panel-label={sectionLabel(index)}
+      data-panel-label={sceneLabel(index)}
       className={`manga-panel-labeled manga-panel w-full scroll-mt-20 p-6 sm:p-10 ${panelAlign(index)}`}
     >
       <RevealText
@@ -49,7 +57,7 @@ function TextImageBlock({ block, index }: { block: Extract<CaseStudyBlock, { typ
   return (
     <section
       id={block.id}
-      data-panel-label={sectionLabel(index)}
+      data-panel-label={panelLabel(index)}
       className={`manga-panel-labeled manga-gutter w-full scroll-mt-20 space-y-8 p-6 sm:p-10 ${panelAlign(index)}`}
     >
       <div>
@@ -67,13 +75,16 @@ function TextImageBlock({ block, index }: { block: Extract<CaseStudyBlock, { typ
         </RevealOnScroll>
       </div>
       <RevealOnScroll as="figure" className="relative">
+        <span aria-hidden="true" className="manga-sfx-corner text-2xl sm:text-3xl">
+          {imageSfx(index)}
+        </span>
         <div className="manga-img-shadow">
           <div className="manga-img-frame">
             <div className="manga-img-inner">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={block.image.src} alt={block.image.alt} className="w-full h-auto object-cover block" loading="lazy" />
               {block.image.caption && (
-                <figcaption className="border-t-2 border-[var(--border)] bg-[var(--card)] px-4 py-3 text-sm text-muted-foreground">
+                <figcaption className="border-t-4 border-[var(--border)] bg-[var(--card)] px-4 py-3 text-sm text-muted-foreground">
                   {block.image.caption}
                 </figcaption>
               )}
@@ -88,17 +99,20 @@ function TextImageBlock({ block, index }: { block: Extract<CaseStudyBlock, { typ
 function ImageBlock({ block, index }: { block: Extract<CaseStudyBlock, { type: "image" }>; index: number }) {
   return (
     <section
-      data-panel-label={sectionLabel(index)}
+      data-panel-label={panelLabel(index)}
       className={`manga-panel-labeled manga-gutter w-full !p-4 sm:!p-6 ${panelAlign(index)}`}
     >
       <RevealOnScroll as="figure" className="relative">
+        <span aria-hidden="true" className="manga-sfx-corner text-2xl sm:text-4xl">
+          {imageSfx(index)}
+        </span>
         <div className="manga-img-shadow">
           <div className="manga-img-frame">
             <div className="manga-img-inner">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={block.src} alt={block.alt} className="w-full h-auto object-cover block" loading="lazy" />
               {block.caption && (
-                <figcaption className="border-t-2 border-[var(--border)] bg-[var(--card)] px-4 py-3 text-sm text-muted-foreground">
+                <figcaption className="border-t-4 border-[var(--border)] bg-[var(--card)] px-4 py-3 text-sm text-muted-foreground">
                   {block.caption}
                 </figcaption>
               )}
@@ -116,7 +130,7 @@ function GalleryBlock({ block, index }: { block: Extract<CaseStudyBlock, { type:
   return (
     <section
       id={block.id}
-      data-panel-label={sectionLabel(index)}
+      data-panel-label={panelLabel(index)}
       className={`manga-panel-labeled manga-gutter w-full scroll-mt-20 p-6 sm:p-10 ${panelAlign(index)}`}
     >
       <div className={"grid gap-6 " + colClass}>
@@ -127,13 +141,18 @@ function GalleryBlock({ block, index }: { block: Extract<CaseStudyBlock, { type:
             delayMs={100 * i}
             className="relative"
           >
+            {i === 0 && (
+              <span aria-hidden="true" className="manga-sfx-corner text-xl sm:text-2xl">
+                {imageSfx(index + i)}
+              </span>
+            )}
             <div className="manga-img-shadow h-full">
               <div className="manga-img-frame h-full">
                 <div className="manga-img-inner h-full flex flex-col">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={img.src} alt={img.alt} className="w-full h-auto object-cover block" loading="lazy" />
                   {img.caption && (
-                    <figcaption className="px-4 py-3 text-xs text-muted-foreground border-t-2 border-[var(--border)] bg-[var(--card)] mt-auto">
+                    <figcaption className="px-4 py-3 text-xs text-muted-foreground border-t-4 border-[var(--border)] bg-[var(--card)] mt-auto">
                       {img.caption}
                     </figcaption>
                   )}
@@ -150,30 +169,35 @@ function GalleryBlock({ block, index }: { block: Extract<CaseStudyBlock, { type:
 function QuoteBlock({ block, index }: { block: Extract<CaseStudyBlock, { type: "quote" }>; index: number }) {
   return (
     <section
-      data-panel-label={sectionLabel(index)}
+      data-panel-label={panelLabel(index)}
       className={`manga-panel-labeled relative w-full scroll-mt-20 ${panelAlign(index)}`}
     >
-      <div className="manga-panel bg-[var(--card)]">
-        <div className="relative z-10">
-          <span
-            aria-hidden="true"
-            className="block text-6xl sm:text-7xl leading-[0.65] text-[var(--primary)] select-none mb-3"
-            style={{ fontFamily: "var(--font-manga-heading)" }}
-          >
-            &ldquo;
-          </span>
-          <RevealOnScroll
-            as="blockquote"
-            className="text-xl font-semibold leading-snug sm:text-3xl lg:text-[28px] text-[var(--foreground)]"
-            style={{ fontFamily: "var(--font-sans)" }}
-          >
-            {block.text}
-          </RevealOnScroll>
-          {block.attribution && (
-            <p className="mt-6 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
-              — {block.attribution}
-            </p>
-          )}
+      <div className="manga-shout-wrap">
+        <div className="manga-shout-bubble relative overflow-hidden">
+          <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+            <div className="halftone" />
+          </div>
+          <div className="relative z-10">
+            <span
+              aria-hidden="true"
+              className="block text-7xl sm:text-8xl leading-[0.65] text-[var(--primary)] select-none mb-2"
+              style={{ fontFamily: "var(--font-manga-heading)" }}
+            >
+              “
+            </span>
+            <RevealOnScroll
+              as="blockquote"
+              className="text-xl font-bold leading-snug sm:text-3xl lg:text-[30px] text-[var(--foreground)]"
+              style={{ fontFamily: "var(--font-sans)" }}
+            >
+              {block.text}
+            </RevealOnScroll>
+            {block.attribution && (
+              <p className="mt-6 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.08em] text-[var(--muted-foreground)]">
+                — {block.attribution}
+              </p>
+            )}
+          </div>
         </div>
       </div>
     </section>
@@ -184,7 +208,7 @@ function StatsBlock({ block, index }: { block: Extract<CaseStudyBlock, { type: "
   return (
     <section
       id={block.id}
-      data-panel-label={sectionLabel(index)}
+      data-panel-label={panelLabel(index)}
       className={`manga-panel-labeled manga-gutter w-full scroll-mt-20 p-6 sm:p-10 ${panelAlign(index)}`}
     >
       {block.heading && (
@@ -201,7 +225,7 @@ function StatsBlock({ block, index }: { block: Extract<CaseStudyBlock, { type: "
           <RevealOnScroll
             key={stat.label}
             delayMs={100 * i}
-            className="border-2 border-border p-5 sm:p-6 bg-background"
+            className="border-4 border-border p-5 sm:p-6 bg-background"
           >
             <div className="text-3xl font-bold tracking-tight tabular-nums sm:text-4xl" style={{ fontFamily: "var(--font-sans)" }}>
               {stat.value}

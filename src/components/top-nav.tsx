@@ -275,7 +275,7 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
                 className="text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
-                Joel Akinlosotu Studio · Lagos
+                * Coded by hand, backed by coffee
               </p>
             </div>
           </m.div>

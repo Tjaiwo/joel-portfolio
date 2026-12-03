@@ -8,6 +8,8 @@ import { BackToTop } from "@/components/back-to-top";
 import { TopNav } from "@/components/top-nav";
 import { EditorialFooter } from "@/components/editorial-footer";
 import { MotionProvider } from "@/components/motion-provider";
+import { RouteCurtain } from "@/components/route-curtain";
+import { NinjaPreloader } from "@/components/ninja-preloader";
 import { CASE_STUDIES } from "@/data/case-studies";
 import { motionCssVars } from "@/motion/tokens";
 import { JsonLd } from "@/components/json-ld";
@@ -121,6 +123,10 @@ export default function RootLayout({
     services: cs.meta.services,
   }));
 
+  const projectTitles: Record<string, string> = Object.fromEntries(
+    CASE_STUDIES.map((cs) => [cs.slug, cs.title])
+  );
+
   return (
     <html
       lang="en"
@@ -128,6 +134,7 @@ export default function RootLayout({
       style={motionCssVars as CSSProperties}
     >
       <body>
+        <NinjaPreloader />
         <MotionProvider>
           <TopNav projects={commandProjects} />
           {children}
@@ -135,6 +142,7 @@ export default function RootLayout({
           <SpeedInsights />
           <BackToTop />
           <EditorialFooter />
+          <RouteCurtain projectTitles={projectTitles} />
         </MotionProvider>
       <JsonLd
         schema={{
