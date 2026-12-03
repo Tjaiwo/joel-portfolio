@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { Mesh, OGLRenderingContext, Program, Renderer, Texture, Triangle } from "ogl";
-import { THEME_CHANGE_EVENT } from "@/components/coffee-toggle";
 import { easings } from "@/motion/tokens";
 
 const PANEL_FALLBACK_HEIGHT = 240;
@@ -57,7 +56,6 @@ function easeEditorialProgress(x: number): number {
 }
 
 function readPaperToneVec3(): [number, number, number] {
-  const isDark = document.documentElement.classList.contains("dark");
   const raw = getComputedStyle(document.documentElement)
     .getPropertyValue("--background")
     .trim();
@@ -88,7 +86,7 @@ function readPaperToneVec3(): [number, number, number] {
     ];
   }
 
-  return isDark ? [10 / 255, 10 / 255, 10 / 255] : [250 / 255, 250 / 255, 248 / 255];
+  return [250 / 255, 250 / 255, 248 / 255];
 }
 
 function clamp01(v: number): number {
@@ -777,15 +775,6 @@ export function ProjectHoverPreview() {
       startProgress(0, CLOSE_DURATION_MS);
     };
 
-    const onThemeChange = () => {
-      requestAnimationFrame(() => {
-        if (!glState || disposed) return;
-        glState.program.uniforms.uPaperTone.value = readPaperToneVec3();
-        dirty = true;
-        if (isOpen) startGlLoop();
-      });
-    };
-
     const onVisibilityChange = () => {
       if (document.hidden) {
         stopGlLoop();
@@ -825,12 +814,6 @@ export function ProjectHoverPreview() {
       }
     };
 
-    const themeObserver = new MutationObserver(onThemeChange);
-    themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class", "style"],
-    });
-
     const panelObserver = new MutationObserver(() => {
       if (activeCardEl?.closest("[hidden]") || observedPanels.some((p) => p.hasAttribute("hidden"))) {
         clearDipTimer();
@@ -857,7 +840,6 @@ export function ProjectHoverPreview() {
       c.addEventListener("pointermove", onPointerMove);
       c.addEventListener("pointerleave", closePanel);
     });
-    window.addEventListener(THEME_CHANGE_EVENT, onThemeChange);
     document.addEventListener("visibilitychange", onVisibilityChange);
     canvasEl.addEventListener("webglcontextlost", onContextLost);
     window.addEventListener("resize", onResize);
@@ -868,7 +850,6 @@ export function ProjectHoverPreview() {
       stopGlLoop();
       clearDipTimer();
       if (activeAbort) activeAbort.abort();
-      themeObserver.disconnect();
       panelObserver.disconnect();
       resizeObserver.disconnect();
       containers.forEach((c) => {
@@ -876,7 +857,6 @@ export function ProjectHoverPreview() {
         c.removeEventListener("pointermove", onPointerMove);
         c.removeEventListener("pointerleave", closePanel);
       });
-      window.removeEventListener(THEME_CHANGE_EVENT, onThemeChange);
       document.removeEventListener("visibilitychange", onVisibilityChange);
       canvasEl.removeEventListener("webglcontextlost", onContextLost);
       window.removeEventListener("resize", onResize);

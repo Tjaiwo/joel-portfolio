@@ -66,19 +66,10 @@ const MOSAIC_SPANS = [
   "md:col-span-2",
 ] as const;
 
-const SFX_LABELS = ["ドン！", "バン！", "ゴゴ！"] as const;
-
 function ProjectCard({ project, index }: { project: CaseStudy; index: number }) {
-  const sfxLabel = SFX_LABELS[index % SFX_LABELS.length];
   const spanClass = MOSAIC_SPANS[index] ?? "md:col-span-2";
-  const tiltClass = index % 2 === 0 ? "rotate-[1deg]" : "-rotate-[1deg]";
   const cardContent = (
     <>
-      <span className="lp-card-halftone" aria-hidden="true" />
-      <span className="lp-card-burst" aria-hidden="true" />
-      <span className="lp-card-sfx jp-accent" aria-hidden="true">
-        {sfxLabel}
-      </span>
       <a
         href={project.liveUrl}
         target="_blank"
@@ -127,13 +118,13 @@ function ProjectCard({ project, index }: { project: CaseStudy; index: number }) 
   );
 
   if (index < 3) {
-    return <div className={`lp-card group flex flex-col justify-between ${spanClass} ${tiltClass}`}>{cardContent}</div>;
+    return <div className={`lp-card group flex flex-col justify-between ${spanClass}`}>{cardContent}</div>;
   }
 
   return (
     <RevealOnScroll
       delayMs={40 * Math.min(index, 6)}
-      className={`lp-card group flex flex-col justify-between ${spanClass} ${tiltClass}`}
+      className={`lp-card group flex flex-col justify-between ${spanClass}`}
     >
       {cardContent}
     </RevealOnScroll>
@@ -142,34 +133,18 @@ function ProjectCard({ project, index }: { project: CaseStudy; index: number }) 
 
 function ProjectDenseIndex({ projects }: { projects: CaseStudy[] }) {
   return (
-    <div className="rpg-palette-surface relative overflow-hidden border-4 border-[var(--border)] bg-[#1C1C20] text-[#EDEAE2] shadow-[8px_8px_0_#9A3221]">
-      <div
-        aria-hidden="true"
-        className="halftone"
-        style={{
-          backgroundImage: "radial-gradient(rgba(250, 250, 248, 0.25) 1.25px, transparent 1.25px)",
-          backgroundSize: "8px 8px",
-          opacity: 0.22,
-        }}
-      />
-
-      <div className="relative z-10 flex items-center justify-between gap-2 px-4 sm:px-6 py-2.5 bg-[#9A3221] text-[#FAFAF8] border-b-4 border-[#FAFAF8]">
+    <div className="relative overflow-hidden border-2 border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-[4px_4px_0_var(--border)]">
+      <div className="relative z-10 flex items-center justify-between gap-2 px-4 sm:px-6 py-2.5 bg-[var(--primary)] text-[var(--primary-foreground)] border-b-2 border-[var(--border)]">
         <div className="flex items-center gap-3 min-w-0">
           <span
-            className="text-sm font-black tracking-[0.16em] whitespace-nowrap"
-            style={{ fontFamily: "var(--font-manga-jp)" }}
-          >
-            実戦目録
-          </span>
-          <span
-            className="hidden sm:inline text-xs uppercase tracking-[0.14em]"
+            className="text-xs font-bold uppercase tracking-[0.14em] whitespace-nowrap"
             style={{ fontFamily: "var(--font-mono)" }}
           >
-            // TACTICAL INDEX
+            FEATURED INDEX // SHIPPED BUILDS
           </span>
         </div>
         <span
-          className="px-2.5 py-0.5 bg-[#0A0A0A] text-[#FAFAF8] border-2 border-[#FAFAF8] text-[11px] font-bold uppercase tracking-[0.1em] shrink-0"
+          className="px-2.5 py-0.5 bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] text-[11px] font-bold uppercase tracking-[0.1em] shrink-0"
           style={{ fontFamily: "var(--font-mono)" }}
         >
           {String(projects.length).padStart(2, "0")} RECORDS
@@ -178,14 +153,14 @@ function ProjectDenseIndex({ projects }: { projects: CaseStudy[] }) {
 
       <div className="index-table-wrap relative z-10 p-4 sm:p-6">
         <div
-          className="hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_56px_minmax(0,1.8fr)_24px] gap-4 pb-3 border-b-4 border-[#E06B56] text-xs font-black uppercase tracking-[0.12em] text-[#E06B56]"
-          style={{ fontFamily: "var(--font-manga-jp)" }}
+          className="hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_56px_minmax(0,1.8fr)_24px] gap-4 pb-3 border-b-2 border-[var(--border)] text-xs font-bold uppercase tracking-[0.12em] text-[var(--primary)]"
+          style={{ fontFamily: "var(--font-mono)" }}
           aria-hidden="true"
         >
-          <span>案件 Project</span>
-          <span>業界 Sector</span>
-          <span>年 Year</span>
-          <span>技術 Stack</span>
+          <span>Project</span>
+          <span>Sector</span>
+          <span>Year</span>
+          <span>Stack</span>
           <span className="text-right">→</span>
         </div>
 
@@ -196,26 +171,26 @@ function ProjectDenseIndex({ projects }: { projects: CaseStudy[] }) {
                 href={`/projects/${cs.slug}`}
                 data-index-row=""
                 data-preview={cs.cardImage}
-                className="group rpg-item-active rpg-index-row grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_56px_minmax(0,1.8fr)_24px] items-center gap-x-4 gap-y-1 py-3.5 min-h-[48px] border-b-2 border-dashed border-[#FAFAF8]/20 transition-colors px-4 -mx-1 focus-visible:outline-2 focus-visible:outline-[#E06B56] focus-visible:outline-offset-[-2px]"
+                className="group grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_56px_minmax(0,1.8fr)_24px] items-center gap-x-4 gap-y-1 py-3.5 min-h-[48px] border-b border-dashed border-[var(--border)]/25 transition-colors px-4 -mx-1 hover:bg-[var(--secondary)] focus-visible:outline-2 focus-visible:outline-[var(--primary)] focus-visible:outline-offset-[-2px]"
                 style={{ fontFamily: "var(--font-sans)" }}
               >
-                <span className="text-base font-bold uppercase tracking-[0.04em] text-[#FAFAF8] transition-colors">
+                <span className="text-base font-semibold tracking-[0.02em] text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
                   {cs.title}
                 </span>
-                <span className="text-xs font-bold uppercase tracking-[0.05em] text-[#B0AFA9] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] col-span-2 md:col-span-1 transition-colors">
+                <span className="text-xs font-medium uppercase tracking-[0.05em] text-[var(--muted-foreground)] col-span-2 md:col-span-1 transition-colors">
                   {cs.meta.industry}
                 </span>
                 <span
-                  className="text-xs font-bold tabular-nums text-[#B0AFA9] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] row-start-1 col-start-2 md:row-start-auto md:col-start-auto justify-self-end md:justify-self-start transition-colors"
+                  className="text-xs font-medium tabular-nums text-[var(--muted-foreground)] row-start-1 col-start-2 md:row-start-auto md:col-start-auto justify-self-end md:justify-self-start transition-colors"
                   style={{ fontFamily: "var(--font-mono)" }}
                 >
                   {extractYear(cs.meta.date)}
                 </span>
-                <span className="text-xs font-bold uppercase tracking-[0.04em] text-[#B0AFA9] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] col-span-2 md:col-span-1 transition-colors">
+                <span className="text-xs font-medium uppercase tracking-[0.04em] text-[var(--muted-foreground)] col-span-2 md:col-span-1 transition-colors">
                   {cs.cardTags.slice(0, 3).join(" / ")}
                 </span>
                 <span
-                  className="hidden md:inline-flex justify-self-end text-[#E06B56] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] transition-colors"
+                  className="hidden md:inline-flex justify-self-end text-[var(--primary)] transition-transform group-hover:translate-x-0.5"
                   aria-hidden="true"
                 >
                   <ArrowUpRight size={15} />
@@ -292,9 +267,6 @@ export default function Page() {
       <section id="selected-work" className="lp-section">
         <div className="flex flex-wrap items-baseline justify-between gap-4 mb-10 lg:mb-12">
           <div className="relative inline-block">
-            <span className="jp-sticker jp-accent -top-4 -right-9 rotate-3" aria-hidden="true">
-              実績
-            </span>
             <RevealText as="h2" className="lp-heading !mb-0">
               Selected work: 100% shipped by Joel
             </RevealText>
@@ -317,14 +289,11 @@ export default function Page() {
 
       <Testimonials />
 
-      {/* CH.05 // High-Intent Buyer & Agentic FAQ */}
-      <section className="lp-section border-t-4 border-[var(--border)] bg-card/30" aria-label="Frequently asked questions">
+      {/* FAQ */}
+      <section className="lp-section border-t-2 border-[var(--border)] bg-card/40" aria-label="Frequently asked questions">
         <div className="mb-10 lg:mb-12 flex flex-wrap items-end justify-between gap-4">
           <div className="relative inline-block">
-            <span className="jp-sticker jp-accent -top-4 -right-9 -rotate-3" aria-hidden="true">
-              質問
-            </span>
-            <p className="lp-section-label">CH.05 // FAQ &amp; HIRING BRIEF</p>
+            <p className="lp-section-label">FAQ &amp; PROJECT BRIEF</p>
             <RevealText as="h2" className="lp-heading !mb-0">
               Frequently asked <em>questions.</em>
             </RevealText>

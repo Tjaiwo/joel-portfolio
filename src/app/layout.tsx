@@ -4,14 +4,10 @@ import { Anton, Noto_Sans_JP, PT_Mono, Inter_Tight, Fraunces } from "next/font/g
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import { ThemeProvider } from "@/components/theme-provider";
 import { BackToTop } from "@/components/back-to-top";
 import { TopNav } from "@/components/top-nav";
 import { EditorialFooter } from "@/components/editorial-footer";
 import { MotionProvider } from "@/components/motion-provider";
-import { RouteCurtain } from "@/components/route-curtain";
-import { NinjaPreloader } from "@/components/ninja-preloader";
-import { SamuraiAvatar } from "@/components/samurai-avatar";
 import { CASE_STUDIES } from "@/data/case-studies";
 import { motionCssVars } from "@/motion/tokens";
 import { JsonLd } from "@/components/json-ld";
@@ -125,29 +121,21 @@ export default function RootLayout({
     services: cs.meta.services,
   }));
 
-  const projectTitles: Record<string, string> = Object.fromEntries(
-    CASE_STUDIES.map((cs) => [cs.slug, cs.title])
-  );
-
   return (
     <html
       lang="en"
       className={`${anton.variable} ${notoSansJp.variable} ${interTight.variable} ${ptMono.variable} ${fraunces.variable}`}
       style={motionCssVars as CSSProperties}
-      suppressHydrationWarning
     >
       <body>
-        <NinjaPreloader />
         <MotionProvider>
           <TopNav projects={commandProjects} />
-          <ThemeProvider>{children}</ThemeProvider>
+          {children}
           <Analytics />
           <SpeedInsights />
           <BackToTop />
           <EditorialFooter />
-          <RouteCurtain projectTitles={projectTitles} />
         </MotionProvider>
-        <SamuraiAvatar />
       <JsonLd
         schema={{
           "@context": "https://schema.org",

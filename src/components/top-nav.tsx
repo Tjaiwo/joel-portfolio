@@ -6,7 +6,6 @@ import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { Menu, X, Search } from "lucide-react";
 import { m, AnimatePresence } from "framer-motion";
-import { CoffeeToggle } from "@/components/coffee-toggle";
 import { LiveTime } from "@/components/live-time";
 import type { CommandProjectItem } from "@/components/command-palette";
 
@@ -134,7 +133,7 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
           </div>
         </div>
 
-        {/* Zone 3 (Right Desktop): Primary nav + Cmd+K pill + CoffeeToggle */}
+        {/* Zone 3 (Right Desktop): Primary nav + Cmd+K pill */}
         <div className="hidden md:flex items-center gap-5 shrink-0">
           <nav aria-label="Primary" className="flex items-center gap-6">
             {NAV_ITEMS.map((item) => {
@@ -190,13 +189,10 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
               </kbd>
             )}
           </button>
-
-          <CoffeeToggle />
         </div>
 
-        {/* Zone 3 (Right Mobile): CoffeeToggle + Menu button */}
+        {/* Zone 3 (Right Mobile): Menu button */}
         <div className="flex md:hidden items-center gap-2 shrink-0">
-          <CoffeeToggle />
           <button
             ref={mobileMenuBtnRef}
             type="button"
@@ -228,7 +224,6 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
                 <span className="hanko-stamp">JA</span>
               </Link>
               <div className="flex items-center gap-2">
-                <CoffeeToggle className="border-[var(--border)] text-[var(--foreground)]" />
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
@@ -280,7 +275,7 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
                 className="text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]"
                 style={{ fontFamily: "var(--font-mono)" }}
               >
-                * Coded by hand, backed by coffee
+                Joel Akinlosotu Studio · Lagos
               </p>
             </div>
           </m.div>
