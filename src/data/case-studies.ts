@@ -132,6 +132,257 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     nextSlug: "elin-group",
   },
+
+  {
+    slug: "elin-group",
+    featured: true,
+    status: "Live",
+    title: "Elin Group",
+    tagline: "Branding and digital architecture for a diversified African industrial platform.",
+    intro: [
+      "Elin Group operates seven subsidiaries across six sectors. Energy, aviation, mining, construction, real estate, and power. Each business has its own leadership, services, target audience, and brand voice.",
+      "The brief was to build one corporate website that could hold all seven businesses without flattening any of them. The result is a hub-and-spoke architecture with a shared design system that lets each subsidiary tell its own story while keeping the parent platform coherent.",
+    ],
+    meta: {
+      industry: "Industrial Conglomerate",
+      services: ["Web Design", "WordPress Development", "Information Architecture", "SEO", "Design System"],
+      date: "August 2026",
+      duration: "5 weeks",
+    },
+    liveUrl: "https://elin-group.com/",
+    heroImage: "/screenshots/case-studies/elin-group/desktop-businesses.webp",
+    heroImageLink: "https://elin-group.com/businesses/",
+    heroImageAlt: "Elin Group businesses directory with subsidiary cards",
+    cardImage: "/screenshots/elingroup.webp",
+    cardWidth: 800,
+    cardHeight: 450,
+    cardDescription: "Corporate website for a diversified African industrial platform.",
+    cardResults: "7 subsidiary brands unified under one industrial platform",
+    cardTags: ["WordPress", "Elementor", "Corporate", "SEO"],
+    designer: true,
+    blocks: [
+      { type: "image", id: "hero-break", src: "/screenshots/case-studies/elin-group/desktop-oil-gas.webp", alt: "Elin Oil and Gas Services subsidiary landing page", caption: "Elin Oil and Gas Services subsidiary page. One of seven dedicated subsidiary landing pages.", parallax: true },
+      { type: "text", id: "platform", heading: "Seven businesses, one platform", body: [
+        "The trap with multi-business corporate sites is that they either become a confusing directory, where every subsidiary fights for attention on the homepage, or a flattening brochure, where every subsidiary gets the same generic treatment. Neither serves the audience. Investors want clarity, prospective employees want depth, and existing clients want quick access to the specific business they work with.",
+        "The hub-and-spoke architecture gives each subsidiary its own landing page with a shared design system. Typography, color tokens, layout grid, navigation. But each subsidiary gets full control over its own hero imagery, content sections, and call-to-action.",
+      ]},
+      { type: "text-image", id: "architecture", heading: "Hub-and-spoke architecture", body: [
+        "The corporate homepage acts as the entry point, with a clear directory of subsidiaries that each link out to a dedicated landing page. Visitors scanning the homepage see a unified industrial platform with the same visual language and quality bar.",
+        "Clicking into any subsidiary feels like landing on a purpose-built site for that business. Shared elements like leadership, sustainability, and careers sit at the corporate level so they stay consistent across all seven spokes.",
+      ], image: { src: "/screenshots/case-studies/elin-group/desktop-businesses.webp", alt: "Elin Group businesses directory with sector cards", caption: "Businesses directory. Each card links to a dedicated subsidiary site.", link: "https://elin-group.com/businesses/" }, imagePosition: "full" },
+      { type: "text", id: "content-model", heading: "Custom post type for subsidiaries", body: [
+        "A custom post type with fields for sector, services, leadership team, and contact routing means adding a new business later won't require touching the layout. The discipline paid off. Adding an eighth subsidiary would take less than a day of content work, no code changes required.",
+      ]},
+      { type: "image", id: "detail-break-2", src: "/screenshots/case-studies/elin-group/desktop-leadership.webp", alt: "Elin Group leadership team page", parallax: true },
+      { type: "text", id: "seo", heading: "Schema markup for industrial groups", body: [
+        "Each subsidiary could rank for its own branded terms while passing authority up to the parent domain. Schema markup for Organization and SubOrganization relationships was set up so search engines understood the corporate hierarchy from day one.",
+      ]},
+      { type: "text", id: "process", heading: "Five weeks, seven launches", body: [
+        "Week one was information architecture. Weeks two and three were the corporate-level build. Week four was the subsidiary template plus three subsidiary pages populated with real content. Week five was the remaining four subsidiaries, performance pass, and SEO setup.",
+        "Going live with all seven at once meant the template had to be designed once and resist the urge to over-customize per business. The discipline is what made the project scale.",
+      ]},
+      { type: "gallery", id: "gallery", columns: 3, images: [
+        { src: "/screenshots/case-studies/elin-group/mobile-businesses.webp", alt: "Elin Group businesses directory on mobile", caption: "Mobile businesses directory", link: "https://elin-group.com/businesses/" },
+        { src: "/screenshots/case-studies/elin-group/mobile-about.webp", alt: "Elin Group about page on mobile", caption: "Mobile about page", link: "https://elin-group.com/about/" },
+        { src: "/screenshots/case-studies/elin-group/mobile-oil-gas.webp", alt: "Elin Oil and Gas subsidiary on mobile", caption: "Mobile subsidiary page", link: "https://elin-group.com/businesses/elin-oil-and-gas-services/" },
+      ]},
+      { type: "stats", id: "results", heading: "Measurable outcomes", stats: [
+        { value: "99", label: "PageSpeed desktop", sublabel: "audited Sept 2026" },
+        { value: "98", label: "PageSpeed mobile", sublabel: "up from 38" },
+        { value: "0.6s", label: "LCP desktop", sublabel: "0 CLS, 0ms TBT" },
+        { value: "+40%", label: "Organic traffic", sublabel: "in 3 months" },
+      ]},
+      { type: "quote", id: "designer-quote", text: "Seven businesses in five weeks required a developer who could think in systems. Joel built the architecture that let each subsidiary tell its own story while keeping the parent platform coherent.", attribution: "Mayowa Oduntan — UX Designer (thisismayor.webflow.io)" },
+      { type: "quote", id: "closing", text: "The platform gave Elin Group a foundation to communicate as a unified industrial group, critical for investor conversations and partnership discussions where perception of scale matters as much as the actual business footprint." },
+    ],
+    nextSlug: "elin-air",
+  },
+
+  {
+    slug: "elin-air",
+    featured: true,
+    status: "Live",
+    title: "Elin Air",
+    tagline: "Building a private aviation brand's digital front door for direct bookings.",
+    intro: [
+      "Elin Air is a full-service aviation company offering private jet charter, helicopter services, air cargo logistics, FBO operations, and MRO services. Their previous site looked decent, but it didn't convert visitors into charter requests and it didn't feel like the premium service it was supposed to represent.",
+      "Working alongside designer Mayowa Oduntan, I built the production WordPress implementation of her redesign. The goal was to give Elin Air a digital presence that built trust, showcased the fleet, and let prospective clients move from interest to inquiry in under three clicks.",
+    ],
+    meta: {
+      industry: "Aviation & Logistics",
+      services: ["Web Development", "WordPress", "Performance Engineering", "SEO", "Booking System"],
+      date: "March 2026",
+      duration: "3 weeks",
+    },
+    liveUrl: "https://flyelinair.com/",
+    heroImage: "/screenshots/case-studies/elin-air/desktop-fleet.webp",
+    heroImageLink: "https://flyelinair.com/fleet/",
+    heroImageAlt: "Elin Air fleet showcase with aircraft cards",
+    cardImage: "/screenshots/flyelinair.webp",
+    cardWidth: 800,
+    cardHeight: 500,
+    cardDescription: "Aviation company website with booking system.",
+    cardResults: "Integrated booking system with fleet showcase",
+    cardTags: ["WordPress", "Elementor", "Booking System", "SEO"],
+    designer: true,
+    blocks: [
+      { type: "image", id: "hero-break", src: "/screenshots/case-studies/elin-air/desktop-fleet.webp", alt: "Elin Air fleet detail page", caption: "Fleet showcase with aircraft cards", parallax: true },
+      { type: "text", id: "transformation", heading: "From brochure to booking platform", body: [
+        "The legacy Elin Air site looked decent, but it didn't actually convert visitors into charter requests. Five distinct service lines were presented as a flat list of links with no clear hierarchy, and the only conversion path was a generic contact form buried two pages deep.",
+        "The redesign reframed the site around visitor intent. Fly, ship, or service. Each path leads to a focused booking flow instead of a generic contact page, and the homepage gives visitors a clear next step within two clicks of arriving.",
+      ]},
+      { type: "text-image", id: "fleet", heading: "Fleet as a showcase", body: [
+        "Each aircraft now has its own detail page with specifications, capacity, range, and interior photography. Visitors can compare aircraft side by side before submitting a charter request, which means the inquiries that do come through are better qualified and faster to close.",
+        "Micro-animations on the fleet cards, smooth scroll to anchor sections, a sticky mobile CTA. Every interaction got a small detail pass, but none of it at the cost of perceived load time.",
+      ], image: { src: "/screenshots/case-studies/elin-air/desktop-fleet-grid.webp", alt: "Elin Air fleet grid with aircraft cards", caption: "Each aircraft has its own detail page with specifications, capacity, range, and interior photography.", link: "https://flyelinair.com/fleet/" }, imagePosition: "full" },
+      { type: "text", id: "performance", heading: "Performance as a feature", body: [
+        "The legacy site loaded in 4.2 seconds on mobile, unacceptable for a brand selling premium aviation experiences. Hero imagery was re-encoded as WebP and served through Cloudflare. Plugins were audited and stripped to the four that were actually doing work.",
+        "The result was a 92 mobile PageSpeed score at launch, with a 1.4 second LCP on 4G. The site feels premium without making visitors wait for it.",
+      ]},
+      { type: "image", id: "detail-break-2", src: "/screenshots/case-studies/elin-air/desktop-safety.webp", alt: "Elin Air safety protocol page", parallax: true },
+      { type: "text", id: "booking-flow", heading: "Booking flow rebuilt", body: [
+        "The old contact form was a single page with twelve fields. The new flow is multi-step. Service type, dates, passenger count, contact details. Each step takes less than 30 seconds to complete, and submission routes directly to the operations team instead of going through a general inbox.",
+      ]},
+      { type: "text", id: "collaboration", heading: "Three weeks, one blueprint", body: [
+        "Mayowa Oduntan had already validated the homepage in Figma Site before development started, so stakeholders had seen the interactions and approved the direction. Week one was structure. Week two was visual implementation. Week three was the performance pass.",
+        "We launched three days ahead of the original deadline, with the staging site scoring 92 on mobile PageSpeed before any production CDN tuning.",
+      ]},
+      { type: "gallery", id: "gallery", columns: 3, images: [
+        { src: "/screenshots/case-studies/elin-air/mobile-fleet.webp", alt: "Elin Air fleet on mobile", caption: "Mobile charter request" },
+        { src: "/screenshots/case-studies/elin-air/mobile-charter-request.webp", alt: "Elin Air charter request on mobile", caption: "Mobile fleet" },
+        { src: "/screenshots/case-studies/elin-air/mobile-safety.webp", alt: "Elin Air safety protocol on mobile", caption: "Mobile safety", link: "https://flyelinair.com/help/safety-protocol" },
+      ]},
+      { type: "stats", id: "results", heading: "Measurable outcomes", stats: [
+        { value: "92", label: "PageSpeed mobile", sublabel: "up from 41" },
+        { value: "1.4s", label: "LCP on 4G", sublabel: "down from 4.2s" },
+        { value: "9/10", label: "Client satisfaction", sublabel: "post-launch review" },
+        { value: "3 days", label: "Ahead of deadline", sublabel: "2-week build, 11 days" },
+      ]},
+      { type: "quote", id: "designer-quote", text: "Working with Joel meant the redesign didn't stop at handoff. Every interaction, every micro-animation, every performance decision was preserved in the build exactly as designed. That's rare.", attribution: "Mayowa Oduntan — UX Designer (thisismayor.webflow.io)" },
+      { type: "quote", id: "closing", text: "The fastest path to a happy client isn't a fancier design, it's a clearer one. Every decision was measured against the goal of reducing reliance on charter brokers by enabling direct customer acquisition." },
+    ],
+    resultsFootnote: "PageSpeed scores reflect launch state (March 2026). Current scores may differ due to ongoing content and feature additions.",
+    nextSlug: "evan-micky",
+  },
+
+  {
+    slug: "adeleye-associates",
+    featured: true,
+    status: "Live",
+    title: "Adeleye & Associates",
+    tagline: "Clear, client-first web platform for a Nigerian corporate and personal law firm.",
+    intro: [
+      "Adeyanju Adeleye & Associates is a full-service Nigerian law firm headquartered in Ibadan and serving businesses, entrepreneurs, and families nationwide across Lagos, Abuja, and Port Harcourt. They needed a digital home that replaced intimidating legal jargon with approachable clarity.",
+      "Working from UI/UX design by Mayowa (Digisplash), I developed the WordPress build on Hello Elementor and Elementor Pro—engineering the textured cream-and-navy aesthetic, dual Business/Individual service architecture, partner profiles, and structured MetForm intake funnel in two weeks.",
+    ],
+    meta: {
+      industry: "Legal Services / Law Firm",
+      services: ["WordPress Development", "Elementor Pro", "MetForm Intake", "Responsive UI", "SEO"],
+      date: "October 2026",
+      duration: "2 weeks",
+    },
+    liveUrl: "https://adeleyeassociates.ng/",
+    heroImage: "/screenshots/case-studies/adeleye-associates/desktop-home.webp",
+    heroImageAlt: "Adeyanju Adeleye & Associates homepage hero",
+    heroImageLink: "https://adeleyeassociates.ng/",
+    cardImage: "/screenshots/case-studies/adeleye-associates/desktop-home.webp",
+    cardWidth: 1440,
+    cardHeight: 900,
+    cardDescription: "Nigerian corporate and individual law firm website.",
+    cardResults: "15 practice areas structured for business & individual clients",
+    cardTags: ["WordPress", "Elementor Pro", "Legal", "SEO"],
+    designer: true,
+    blocks: [
+      {
+        type: "image",
+        id: "hero-break",
+        src: "/screenshots/case-studies/adeleye-associates/desktop-services.webp",
+        alt: "Adeleye & Associates services page separating Business and Individual legal solutions",
+        caption: "Services architecture. Tabbed navigation separates 11 corporate capabilities from 4 personal legal services.",
+        parallax: true,
+        link: "https://adeleyeassociates.ng/services/",
+      },
+      {
+        type: "text",
+        id: "positioning",
+        heading: "Legal help without the jargon",
+        body: [
+          "Most law firm websites blur corporate transactions together with personal matters, forcing visitors to hunt for basic relevance. We structured the site around two clear audience tracks: Business Services (11 commercial, regulatory, IP, finance, employment, and tech areas) and Individual Services (Wills & Trusts, Family Law, Dispute Resolution, Real Estate).",
+          "Above the fold, visitors see plain-language positioning ('Legal Help That Actually Makes Sense'), immediate consultation triggers, and a four-step engagement roadmap from Consultation through Resolution.",
+        ],
+      },
+      {
+        type: "text-image",
+        id: "design-engineering",
+        heading: "Translating Mayowa's editorial design",
+        body: [
+          "Mayowa's art direction pairs warm paper-grain backgrounds and midnight-navy surfaces with editorial Cormorant Garamond serifs, Barlow sans labels, and a signature four-square color motif across section transitions.",
+          "My role was engineering every visual detail into reusable Elementor Pro templates with responsive spacing, split-arrow CTAs, custom monogram headers, and accessible interactive accordions across desktop and mobile.",
+        ],
+        image: {
+          src: "/screenshots/case-studies/adeleye-associates/desktop-about.webp",
+          alt: "Adeleye & Associates about page editorial layout",
+          caption: "About experience pairing paper textures, blue keyword accents, and firm background.",
+          link: "https://adeleyeassociates.ng/about/",
+        },
+        imagePosition: "full",
+      },
+      {
+        type: "text",
+        id: "leadership",
+        heading: "Credibility backed by leadership",
+        body: [
+          "In legal services, trust sits with the partners advising your case. The About and Team architecture showcases Managing Partners trained at Harvard Law School alongside sector expertise in Energy & Natural Resources, Financial Institutions, Agriculture, and Media & Entertainment.",
+          "Combined with client testimonials and FAQs, prospective clients get proof before opening the consultation form.",
+        ],
+      },
+      {
+        type: "image",
+        id: "detail-break-2",
+        src: "/screenshots/case-studies/adeleye-associates/desktop-team.webp",
+        alt: "Adeleye & Associates leadership team grid",
+        caption: "Leadership showcase introducing Managing Partners and recruitment pathways.",
+        parallax: true,
+        link: "https://adeleyeassociates.ng/about/our-team/",
+      },
+      {
+        type: "text",
+        id: "intake",
+        heading: "Friction-free client intake in two weeks",
+        body: [
+          "Week one focused on core layout systems, typography tokens, and the Business/Individual service showcase. Week two covered About, Team, Careers, and a React-powered MetForm contact workflow routing Business, Personal, and General inquiries cleanly across dedicated legal desks.",
+        ],
+      },
+      {
+        type: "gallery",
+        id: "gallery",
+        columns: 3,
+        images: [
+          { src: "/screenshots/case-studies/adeleye-associates/mobile-home.webp", alt: "Adeleye & Associates mobile homepage", caption: "Mobile home", link: "https://adeleyeassociates.ng/" },
+          { src: "/screenshots/case-studies/adeleye-associates/mobile-services.webp", alt: "Adeleye & Associates mobile services tabs", caption: "Mobile services", link: "https://adeleyeassociates.ng/services/" },
+          { src: "/screenshots/case-studies/adeleye-associates/mobile-contact.webp", alt: "Adeleye & Associates mobile contact form", caption: "Mobile consultation form", link: "https://adeleyeassociates.ng/contact/" },
+        ],
+      },
+      {
+        type: "stats",
+        id: "results",
+        heading: "Measurable outcomes",
+        stats: [
+          { value: "15", label: "Practice areas", sublabel: "11 business + 4 personal" },
+          { value: "4", label: "Process stages", sublabel: "Consultation to Resolution" },
+          { value: "4", label: "Regional hubs", sublabel: "Ibadan, Lagos, Abuja, PH" },
+          { value: "2 weeks", label: "Build time", sublabel: "Elementor Pro + MetForm" },
+        ],
+      },
+      {
+        type: "quote",
+        id: "closing",
+        text: "A modern law firm website shouldn't feel like a dusty textbook. Working alongside Mayowa's sharp editorial direction, we delivered an approachable, fast WordPress platform ready to scale across Nigeria.",
+      },
+    ],
+    nextSlug: "alukayode",
+  },
+
   {
     slug: "livewithlatasha",
     featured: true,
@@ -232,136 +483,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     nextSlug: "diamond-source",
   },
-  {
-    slug: "elin-group",
-    featured: true,
-    status: "Live",
-    title: "Elin Group",
-    tagline: "Branding and digital architecture for a diversified African industrial platform.",
-    intro: [
-      "Elin Group operates seven subsidiaries across six sectors. Energy, aviation, mining, construction, real estate, and power. Each business has its own leadership, services, target audience, and brand voice.",
-      "The brief was to build one corporate website that could hold all seven businesses without flattening any of them. The result is a hub-and-spoke architecture with a shared design system that lets each subsidiary tell its own story while keeping the parent platform coherent.",
-    ],
-    meta: {
-      industry: "Industrial Conglomerate",
-      services: ["Web Design", "WordPress Development", "Information Architecture", "SEO", "Design System"],
-      date: "August 2026",
-      duration: "5 weeks",
-    },
-    liveUrl: "https://elin-group.com/",
-    heroImage: "/screenshots/case-studies/elin-group/desktop-businesses.webp",
-    heroImageLink: "https://elin-group.com/businesses/",
-    heroImageAlt: "Elin Group businesses directory with subsidiary cards",
-    cardImage: "/screenshots/elingroup.webp",
-    cardWidth: 800,
-    cardHeight: 450,
-    cardDescription: "Corporate website for a diversified African industrial platform.",
-    cardResults: "7 subsidiary brands unified under one industrial platform",
-    cardTags: ["WordPress", "Elementor", "Corporate", "SEO"],
-    designer: true,
-    blocks: [
-      { type: "image", id: "hero-break", src: "/screenshots/case-studies/elin-group/desktop-oil-gas.webp", alt: "Elin Oil and Gas Services subsidiary landing page", caption: "Elin Oil and Gas Services subsidiary page. One of seven dedicated subsidiary landing pages.", parallax: true },
-      { type: "text", id: "platform", heading: "Seven businesses, one platform", body: [
-        "The trap with multi-business corporate sites is that they either become a confusing directory, where every subsidiary fights for attention on the homepage, or a flattening brochure, where every subsidiary gets the same generic treatment. Neither serves the audience. Investors want clarity, prospective employees want depth, and existing clients want quick access to the specific business they work with.",
-        "The hub-and-spoke architecture gives each subsidiary its own landing page with a shared design system. Typography, color tokens, layout grid, navigation. But each subsidiary gets full control over its own hero imagery, content sections, and call-to-action.",
-      ]},
-      { type: "text-image", id: "architecture", heading: "Hub-and-spoke architecture", body: [
-        "The corporate homepage acts as the entry point, with a clear directory of subsidiaries that each link out to a dedicated landing page. Visitors scanning the homepage see a unified industrial platform with the same visual language and quality bar.",
-        "Clicking into any subsidiary feels like landing on a purpose-built site for that business. Shared elements like leadership, sustainability, and careers sit at the corporate level so they stay consistent across all seven spokes.",
-      ], image: { src: "/screenshots/case-studies/elin-group/desktop-businesses.webp", alt: "Elin Group businesses directory with sector cards", caption: "Businesses directory. Each card links to a dedicated subsidiary site.", link: "https://elin-group.com/businesses/" }, imagePosition: "full" },
-      { type: "text", id: "content-model", heading: "Custom post type for subsidiaries", body: [
-        "A custom post type with fields for sector, services, leadership team, and contact routing means adding a new business later won't require touching the layout. The discipline paid off. Adding an eighth subsidiary would take less than a day of content work, no code changes required.",
-      ]},
-      { type: "image", id: "detail-break-2", src: "/screenshots/case-studies/elin-group/desktop-leadership.webp", alt: "Elin Group leadership team page", parallax: true },
-      { type: "text", id: "seo", heading: "Schema markup for industrial groups", body: [
-        "Each subsidiary could rank for its own branded terms while passing authority up to the parent domain. Schema markup for Organization and SubOrganization relationships was set up so search engines understood the corporate hierarchy from day one.",
-      ]},
-      { type: "text", id: "process", heading: "Five weeks, seven launches", body: [
-        "Week one was information architecture. Weeks two and three were the corporate-level build. Week four was the subsidiary template plus three subsidiary pages populated with real content. Week five was the remaining four subsidiaries, performance pass, and SEO setup.",
-        "Going live with all seven at once meant the template had to be designed once and resist the urge to over-customize per business. The discipline is what made the project scale.",
-      ]},
-      { type: "gallery", id: "gallery", columns: 3, images: [
-        { src: "/screenshots/case-studies/elin-group/mobile-businesses.webp", alt: "Elin Group businesses directory on mobile", caption: "Mobile businesses directory", link: "https://elin-group.com/businesses/" },
-        { src: "/screenshots/case-studies/elin-group/mobile-about.webp", alt: "Elin Group about page on mobile", caption: "Mobile about page", link: "https://elin-group.com/about/" },
-        { src: "/screenshots/case-studies/elin-group/mobile-oil-gas.webp", alt: "Elin Oil and Gas subsidiary on mobile", caption: "Mobile subsidiary page", link: "https://elin-group.com/businesses/elin-oil-and-gas-services/" },
-      ]},
-      { type: "stats", id: "results", heading: "Measurable outcomes", stats: [
-        { value: "99", label: "PageSpeed desktop", sublabel: "audited Sept 2026" },
-        { value: "98", label: "PageSpeed mobile", sublabel: "up from 38" },
-        { value: "0.6s", label: "LCP desktop", sublabel: "0 CLS, 0ms TBT" },
-        { value: "+40%", label: "Organic traffic", sublabel: "in 3 months" },
-      ]},
-      { type: "quote", id: "designer-quote", text: "Seven businesses in five weeks required a developer who could think in systems. Joel built the architecture that let each subsidiary tell its own story while keeping the parent platform coherent.", attribution: "Mayowa Oduntan — UX Designer (thisismayor.webflow.io)" },
-      { type: "quote", id: "closing", text: "The platform gave Elin Group a foundation to communicate as a unified industrial group, critical for investor conversations and partnership discussions where perception of scale matters as much as the actual business footprint." },
-    ],
-    nextSlug: "elin-air",
-  },
-  {
-    slug: "elin-air",
-    featured: true,
-    status: "Live",
-    title: "Elin Air",
-    tagline: "Building a private aviation brand's digital front door for direct bookings.",
-    intro: [
-      "Elin Air is a full-service aviation company offering private jet charter, helicopter services, air cargo logistics, FBO operations, and MRO services. Their previous site looked decent, but it didn't convert visitors into charter requests and it didn't feel like the premium service it was supposed to represent.",
-      "Working alongside designer Mayowa Oduntan, I built the production WordPress implementation of her redesign. The goal was to give Elin Air a digital presence that built trust, showcased the fleet, and let prospective clients move from interest to inquiry in under three clicks.",
-    ],
-    meta: {
-      industry: "Aviation & Logistics",
-      services: ["Web Development", "WordPress", "Performance Engineering", "SEO", "Booking System"],
-      date: "March 2026",
-      duration: "3 weeks",
-    },
-    liveUrl: "https://flyelinair.com/",
-    heroImage: "/screenshots/case-studies/elin-air/desktop-fleet.webp",
-    heroImageLink: "https://flyelinair.com/fleet/",
-    heroImageAlt: "Elin Air fleet showcase with aircraft cards",
-    cardImage: "/screenshots/flyelinair.webp",
-    cardWidth: 800,
-    cardHeight: 500,
-    cardDescription: "Aviation company website with booking system.",
-    cardResults: "Integrated booking system with fleet showcase",
-    cardTags: ["WordPress", "Elementor", "Booking System", "SEO"],
-    designer: true,
-    blocks: [
-      { type: "image", id: "hero-break", src: "/screenshots/case-studies/elin-air/desktop-fleet.webp", alt: "Elin Air fleet detail page", caption: "Fleet showcase with aircraft cards", parallax: true },
-      { type: "text", id: "transformation", heading: "From brochure to booking platform", body: [
-        "The legacy Elin Air site looked decent, but it didn't actually convert visitors into charter requests. Five distinct service lines were presented as a flat list of links with no clear hierarchy, and the only conversion path was a generic contact form buried two pages deep.",
-        "The redesign reframed the site around visitor intent. Fly, ship, or service. Each path leads to a focused booking flow instead of a generic contact page, and the homepage gives visitors a clear next step within two clicks of arriving.",
-      ]},
-      { type: "text-image", id: "fleet", heading: "Fleet as a showcase", body: [
-        "Each aircraft now has its own detail page with specifications, capacity, range, and interior photography. Visitors can compare aircraft side by side before submitting a charter request, which means the inquiries that do come through are better qualified and faster to close.",
-        "Micro-animations on the fleet cards, smooth scroll to anchor sections, a sticky mobile CTA. Every interaction got a small detail pass, but none of it at the cost of perceived load time.",
-      ], image: { src: "/screenshots/case-studies/elin-air/desktop-fleet-grid.webp", alt: "Elin Air fleet grid with aircraft cards", caption: "Each aircraft has its own detail page with specifications, capacity, range, and interior photography.", link: "https://flyelinair.com/fleet/" }, imagePosition: "full" },
-      { type: "text", id: "performance", heading: "Performance as a feature", body: [
-        "The legacy site loaded in 4.2 seconds on mobile, unacceptable for a brand selling premium aviation experiences. Hero imagery was re-encoded as WebP and served through Cloudflare. Plugins were audited and stripped to the four that were actually doing work.",
-        "The result was a 92 mobile PageSpeed score at launch, with a 1.4 second LCP on 4G. The site feels premium without making visitors wait for it.",
-      ]},
-      { type: "image", id: "detail-break-2", src: "/screenshots/case-studies/elin-air/desktop-safety.webp", alt: "Elin Air safety protocol page", parallax: true },
-      { type: "text", id: "booking-flow", heading: "Booking flow rebuilt", body: [
-        "The old contact form was a single page with twelve fields. The new flow is multi-step. Service type, dates, passenger count, contact details. Each step takes less than 30 seconds to complete, and submission routes directly to the operations team instead of going through a general inbox.",
-      ]},
-      { type: "text", id: "collaboration", heading: "Three weeks, one blueprint", body: [
-        "Mayowa Oduntan had already validated the homepage in Figma Site before development started, so stakeholders had seen the interactions and approved the direction. Week one was structure. Week two was visual implementation. Week three was the performance pass.",
-        "We launched three days ahead of the original deadline, with the staging site scoring 92 on mobile PageSpeed before any production CDN tuning.",
-      ]},
-      { type: "gallery", id: "gallery", columns: 3, images: [
-        { src: "/screenshots/case-studies/elin-air/mobile-fleet.webp", alt: "Elin Air fleet on mobile", caption: "Mobile charter request" },
-        { src: "/screenshots/case-studies/elin-air/mobile-charter-request.webp", alt: "Elin Air charter request on mobile", caption: "Mobile fleet" },
-        { src: "/screenshots/case-studies/elin-air/mobile-safety.webp", alt: "Elin Air safety protocol on mobile", caption: "Mobile safety", link: "https://flyelinair.com/help/safety-protocol" },
-      ]},
-      { type: "stats", id: "results", heading: "Measurable outcomes", stats: [
-        { value: "92", label: "PageSpeed mobile", sublabel: "up from 41" },
-        { value: "1.4s", label: "LCP on 4G", sublabel: "down from 4.2s" },
-        { value: "9/10", label: "Client satisfaction", sublabel: "post-launch review" },
-        { value: "3 days", label: "Ahead of deadline", sublabel: "2-week build, 11 days" },
-      ]},
-      { type: "quote", id: "designer-quote", text: "Working with Joel meant the redesign didn't stop at handoff. Every interaction, every micro-animation, every performance decision was preserved in the build exactly as designed. That's rare.", attribution: "Mayowa Oduntan — UX Designer (thisismayor.webflow.io)" },
-      { type: "quote", id: "closing", text: "The fastest path to a happy client isn't a fancier design, it's a clearer one. Every decision was measured against the goal of reducing reliance on charter brokers by enabling direct customer acquisition." },
-    ],
-    resultsFootnote: "PageSpeed scores reflect launch state (March 2026). Current scores may differ due to ongoing content and feature additions.",
-    nextSlug: "evan-micky",
-  },
+
   {
     slug: "mediapool",
     featured: true,
@@ -425,6 +547,143 @@ export const CASE_STUDIES: CaseStudy[] = [
       { type: "quote", id: "closing", text: "The proof of competence is the work itself. Any site structure that buries the work behind marketing copy is fighting against the very thing it's trying to sell." },
     ],
     nextSlug: "clayton-prints",
+  },
+
+  /* ────────────────────────────────────────────────────────────── */
+  /* ATOM — Experiential Design Agency                             */
+  /* ────────────────────────────────────────────────────────────── */
+  {
+    slug: "atomdsn",
+    featured: true,
+    status: "Live",
+    title: "Atom",
+    tagline: "Redesigning an experiential agency into a bold, spatial architectural showcase.",
+    intro: [
+      "Atom is an experiential design and spatial production studio building brand activations, exhibitions, stages, and retail pop-ups for Martell, MultiChoice (AMVCA), HBO, Sky, Disney, Coca-Cola, and Hennessy. After outgrowing their original blue portfolio, they needed a sharper architectural digital flagship that reflected their fabrication-to-installation rigor.",
+      "I designed and built the redesign in a focused one-week sprint—pairing dark full-bleed hero framing with warm cream surfaces, cobalt-blue CTAs, GSAP ScrollTrigger choreography, and interactive Before/After comparisons preserved below so visitors can inspect the leap directly.",
+    ],
+    meta: {
+      industry: "Creative Agency / Experiential Design",
+      services: ["Web Redesign", "WordPress Development", "Elementor Pro", "GSAP Motion", "SEO"],
+      date: "November 2026",
+      duration: "1 week",
+    },
+    liveUrl: "https://atomdsn.com/",
+    heroImage: "/screenshots/case-studies/atomdsn/redesign-desktop-home.webp",
+    heroImageAlt: "Atom redesigned homepage hero showcasing experiential and spatial design",
+    heroImageLink: "https://atomdsn.com/",
+    cardImage: "/screenshots/case-studies/atomdsn/redesign-desktop-home.webp",
+    cardWidth: 1440,
+    cardHeight: 900,
+    cardDescription: "Full agency redesign for an experiential spatial design studio.",
+    cardResults: "1-week architectural redesign with 16 filterable works",
+    cardTags: ["Web Design", "WordPress", "Elementor Pro", "GSAP"],
+    designer: false,
+    blocks: [
+      {
+        type: "before-after",
+        id: "before-after-home",
+        heading: "Homepage: Before & After",
+        description: "Drag the handle or switch views to compare the original solid-blue hero against the redesigned dark-and-cobalt spatial stage.",
+        before: {
+          src: "/screenshots/case-studies/atomdsn/before-desktop-home.webp",
+          alt: "Original Atom homepage with blue hero background",
+          label: "Before",
+        },
+        after: {
+          src: "/screenshots/case-studies/atomdsn/redesign-desktop-home.webp",
+          alt: "Redesigned Atom homepage featuring architectural typography and 2026 showreel inset",
+          label: "After — Redesign",
+        },
+        caption: "Homepage transformation: moving from a centered typography splash to an atmospheric showreel hero with bracketed actions and GSAP motion.",
+      },
+      {
+        type: "text",
+        id: "structure",
+        heading: "From agency brochure to architectural system",
+        body: [
+          "The original build established clarity quickly, but its uniform blue surfaces didn't capture the physical scale of Atom's builds across Lagos and London. The redesign introduces a strict architectural visual language: black navigation bars, warm off-white gallery surfaces, and cobalt-blue conversion bands.",
+          "Typography pairs solid uppercase display headings with outlined hollow accent words ('FROM RENDER TO REALITY', 'FOUR KINDS OF SPACE') and technical bracketed CTAs ('[ // START A PROJECT ]') driven by GSAP ScrollTrigger reveals.",
+        ],
+      },
+      {
+        type: "before-after",
+        id: "before-after-works",
+        heading: "Works Archive: Before & After",
+        description: "Expanded the uncategorized 3-column project grid into a 16-project filterable archive across Activations, Exhibitions, Events, and Retail.",
+        before: {
+          src: "/screenshots/case-studies/atomdsn/before-desktop-works.webp",
+          alt: "Original Atom Works grid",
+          label: "Before",
+        },
+        after: {
+          src: "/screenshots/case-studies/atomdsn/redesign-desktop-works.webp",
+          alt: "Redesigned Atom Works archive with category filters",
+          label: "After — Redesign",
+        },
+        caption: "Works index upgrade: interactive discipline filtering, client and year metadata, and direct case study links across 16 productions.",
+      },
+      {
+        type: "text-image",
+        id: "capabilities",
+        heading: "Four disciplines, one team throughout",
+        body: [
+          "Instead of burying capabilities inside generic copy, the redesign introduces a dedicated Capabilities experience organized around four core spaces: Activations & Pop-ups, Exhibition Stands, Events & Stage Design, and Retail Displays & POS.",
+          "Numbered sections ((01)–(05)), clear methodology steps, and separate positioning for direct brands versus partner agencies turn the site into a structured new-business funnel rather than a passive gallery.",
+        ],
+        image: {
+          src: "/screenshots/case-studies/atomdsn/redesign-desktop-capabilities.webp",
+          alt: "Atom redesigned Capabilities page",
+          caption: "Capabilities page: structured four-discipline architecture and in-house factory positioning.",
+          link: "https://atomdsn.com/capabilities/",
+        },
+        imagePosition: "full",
+      },
+      {
+        type: "before-after",
+        id: "before-after-case",
+        heading: "Case Study Depth: Before & After",
+        description: "Upgraded individual case pages like Martell Tower from simple banner + 3 cards into structured 5-stage production stories.",
+        before: {
+          src: "/screenshots/case-studies/atomdsn/before-desktop-martell-tower.webp",
+          alt: "Original Martell Tower case page",
+          label: "Before",
+        },
+        after: {
+          src: "/screenshots/case-studies/atomdsn/redesign-desktop-martell-tower.webp",
+          alt: "Redesigned Martell Tower case study with cobalt header and phase pills",
+          label: "After — Redesign",
+        },
+        caption: "Flagship project page redesign: phase pills (Concept, Design, Build, Install) and sequential storytelling from Brief to Night.",
+      },
+      {
+        type: "gallery",
+        id: "gallery",
+        columns: 3,
+        images: [
+          { src: "/screenshots/case-studies/atomdsn/redesign-mobile-home.webp", alt: "Redesigned Atom mobile homepage", caption: "Mobile home (Redesign)", link: "https://atomdsn.com/" },
+          { src: "/screenshots/case-studies/atomdsn/redesign-mobile-works.webp", alt: "Redesigned Atom mobile works archive", caption: "Mobile works", link: "https://atomdsn.com/works/" },
+          { src: "/screenshots/case-studies/atomdsn/redesign-mobile-capabilities.webp", alt: "Redesigned Atom mobile capabilities", caption: "Mobile capabilities", link: "https://atomdsn.com/capabilities/" },
+        ],
+      },
+      {
+        type: "stats",
+        id: "results",
+        heading: "Measurable outcomes",
+        stats: [
+          { value: "1 week", label: "Redesign sprint", sublabel: "design & WordPress build" },
+          { value: "16", label: "Filterable works", sublabel: "across 4 spatial disciplines" },
+          { value: "5", label: "Story stages", sublabel: "Brief through Install" },
+          { value: "<2s", label: "Page load time", sublabel: "WP Rocket + WebP pipeline" },
+        ],
+      },
+      {
+        type: "quote",
+        id: "closing",
+        text: "Keeping the before-and-after record side by side shows what a focused one-week redesign can unlock: the same fast WordPress foundation, elevated into a bold architectural system built for global brand pitches.",
+      },
+    ],
+    nextSlug: "designed-spaces",
   },
 
   /* ────────────────────────────────────────────────────────────── */
@@ -690,145 +949,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     nextSlug: "livewithlatasha",
   },
 
-
-  /* ────────────────────────────────────────────────────────────── */
-  /* ATOM — Experiential Design Agency                             */
-  /* ────────────────────────────────────────────────────────────── */
-  {
-    slug: "atomdsn",
-    featured: true,
-    status: "Live",
-    title: "Atom",
-    tagline: "Redesigning an experiential agency into a bold, spatial architectural showcase.",
-    intro: [
-      "Atom is an experiential design and spatial production studio building brand activations, exhibitions, stages, and retail pop-ups for Martell, MultiChoice (AMVCA), HBO, Sky, Disney, Coca-Cola, and Hennessy. After outgrowing their original blue portfolio, they needed a sharper architectural digital flagship that reflected their fabrication-to-installation rigor.",
-      "I designed and built the redesign in a focused one-week sprint—pairing dark full-bleed hero framing with warm cream surfaces, cobalt-blue CTAs, GSAP ScrollTrigger choreography, and interactive Before/After comparisons preserved below so visitors can inspect the leap directly.",
-    ],
-    meta: {
-      industry: "Creative Agency / Experiential Design",
-      services: ["Web Redesign", "WordPress Development", "Elementor Pro", "GSAP Motion", "SEO"],
-      date: "November 2026",
-      duration: "1 week",
-    },
-    liveUrl: "https://atomdsn.com/",
-    heroImage: "/screenshots/case-studies/atomdsn/redesign-desktop-home.webp",
-    heroImageAlt: "Atom redesigned homepage hero showcasing experiential and spatial design",
-    heroImageLink: "https://atomdsn.com/",
-    cardImage: "/screenshots/case-studies/atomdsn/redesign-desktop-home.webp",
-    cardWidth: 1440,
-    cardHeight: 900,
-    cardDescription: "Full agency redesign for an experiential spatial design studio.",
-    cardResults: "1-week architectural redesign with 16 filterable works",
-    cardTags: ["Web Design", "WordPress", "Elementor Pro", "GSAP"],
-    designer: false,
-    blocks: [
-      {
-        type: "before-after",
-        id: "before-after-home",
-        heading: "Homepage: Before & After",
-        description: "Drag the handle or switch views to compare the original solid-blue hero against the redesigned dark-and-cobalt spatial stage.",
-        before: {
-          src: "/screenshots/case-studies/atomdsn/before-desktop-home.webp",
-          alt: "Original Atom homepage with blue hero background",
-          label: "Before",
-        },
-        after: {
-          src: "/screenshots/case-studies/atomdsn/redesign-desktop-home.webp",
-          alt: "Redesigned Atom homepage featuring architectural typography and 2026 showreel inset",
-          label: "After — Redesign",
-        },
-        caption: "Homepage transformation: moving from a centered typography splash to an atmospheric showreel hero with bracketed actions and GSAP motion.",
-      },
-      {
-        type: "text",
-        id: "structure",
-        heading: "From agency brochure to architectural system",
-        body: [
-          "The original build established clarity quickly, but its uniform blue surfaces didn't capture the physical scale of Atom's builds across Lagos and London. The redesign introduces a strict architectural visual language: black navigation bars, warm off-white gallery surfaces, and cobalt-blue conversion bands.",
-          "Typography pairs solid uppercase display headings with outlined hollow accent words ('FROM RENDER TO REALITY', 'FOUR KINDS OF SPACE') and technical bracketed CTAs ('[ // START A PROJECT ]') driven by GSAP ScrollTrigger reveals.",
-        ],
-      },
-      {
-        type: "before-after",
-        id: "before-after-works",
-        heading: "Works Archive: Before & After",
-        description: "Expanded the uncategorized 3-column project grid into a 16-project filterable archive across Activations, Exhibitions, Events, and Retail.",
-        before: {
-          src: "/screenshots/case-studies/atomdsn/before-desktop-works.webp",
-          alt: "Original Atom Works grid",
-          label: "Before",
-        },
-        after: {
-          src: "/screenshots/case-studies/atomdsn/redesign-desktop-works.webp",
-          alt: "Redesigned Atom Works archive with category filters",
-          label: "After — Redesign",
-        },
-        caption: "Works index upgrade: interactive discipline filtering, client and year metadata, and direct case study links across 16 productions.",
-      },
-      {
-        type: "text-image",
-        id: "capabilities",
-        heading: "Four disciplines, one team throughout",
-        body: [
-          "Instead of burying capabilities inside generic copy, the redesign introduces a dedicated Capabilities experience organized around four core spaces: Activations & Pop-ups, Exhibition Stands, Events & Stage Design, and Retail Displays & POS.",
-          "Numbered sections ((01)–(05)), clear methodology steps, and separate positioning for direct brands versus partner agencies turn the site into a structured new-business funnel rather than a passive gallery.",
-        ],
-        image: {
-          src: "/screenshots/case-studies/atomdsn/redesign-desktop-capabilities.webp",
-          alt: "Atom redesigned Capabilities page",
-          caption: "Capabilities page: structured four-discipline architecture and in-house factory positioning.",
-          link: "https://atomdsn.com/capabilities/",
-        },
-        imagePosition: "full",
-      },
-      {
-        type: "before-after",
-        id: "before-after-case",
-        heading: "Case Study Depth: Before & After",
-        description: "Upgraded individual case pages like Martell Tower from simple banner + 3 cards into structured 5-stage production stories.",
-        before: {
-          src: "/screenshots/case-studies/atomdsn/before-desktop-martell-tower.webp",
-          alt: "Original Martell Tower case page",
-          label: "Before",
-        },
-        after: {
-          src: "/screenshots/case-studies/atomdsn/redesign-desktop-martell-tower.webp",
-          alt: "Redesigned Martell Tower case study with cobalt header and phase pills",
-          label: "After — Redesign",
-        },
-        caption: "Flagship project page redesign: phase pills (Concept, Design, Build, Install) and sequential storytelling from Brief to Night.",
-      },
-      {
-        type: "gallery",
-        id: "gallery",
-        columns: 3,
-        images: [
-          { src: "/screenshots/case-studies/atomdsn/redesign-mobile-home.webp", alt: "Redesigned Atom mobile homepage", caption: "Mobile home (Redesign)", link: "https://atomdsn.com/" },
-          { src: "/screenshots/case-studies/atomdsn/redesign-mobile-works.webp", alt: "Redesigned Atom mobile works archive", caption: "Mobile works", link: "https://atomdsn.com/works/" },
-          { src: "/screenshots/case-studies/atomdsn/redesign-mobile-capabilities.webp", alt: "Redesigned Atom mobile capabilities", caption: "Mobile capabilities", link: "https://atomdsn.com/capabilities/" },
-        ],
-      },
-      {
-        type: "stats",
-        id: "results",
-        heading: "Measurable outcomes",
-        stats: [
-          { value: "1 week", label: "Redesign sprint", sublabel: "design & WordPress build" },
-          { value: "16", label: "Filterable works", sublabel: "across 4 spatial disciplines" },
-          { value: "5", label: "Story stages", sublabel: "Brief through Install" },
-          { value: "<2s", label: "Page load time", sublabel: "WP Rocket + WebP pipeline" },
-        ],
-      },
-      {
-        type: "quote",
-        id: "closing",
-        text: "Keeping the before-and-after record side by side shows what a focused one-week redesign can unlock: the same fast WordPress foundation, elevated into a bold architectural system built for global brand pitches.",
-      },
-    ],
-    nextSlug: "designed-spaces",
-  },
-
-
   {
     slug: "diamond-source",
     featured: false,
@@ -890,7 +1010,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     nextSlug: "mediapool",
   },
-
 
   {
     slug: "designed-spaces",
@@ -954,126 +1073,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     nextSlug: "adeleye-associates",
   },
-
-
-  {
-    slug: "adeleye-associates",
-    featured: true,
-    status: "Live",
-    title: "Adeleye & Associates",
-    tagline: "Clear, client-first web platform for a Nigerian corporate and personal law firm.",
-    intro: [
-      "Adeyanju Adeleye & Associates is a full-service Nigerian law firm headquartered in Ibadan and serving businesses, entrepreneurs, and families nationwide across Lagos, Abuja, and Port Harcourt. They needed a digital home that replaced intimidating legal jargon with approachable clarity.",
-      "Working from UI/UX design by Mayowa (Digisplash), I developed the WordPress build on Hello Elementor and Elementor Pro—engineering the textured cream-and-navy aesthetic, dual Business/Individual service architecture, partner profiles, and structured MetForm intake funnel in two weeks.",
-    ],
-    meta: {
-      industry: "Legal Services / Law Firm",
-      services: ["WordPress Development", "Elementor Pro", "MetForm Intake", "Responsive UI", "SEO"],
-      date: "October 2026",
-      duration: "2 weeks",
-    },
-    liveUrl: "https://adeleyeassociates.ng/",
-    heroImage: "/screenshots/case-studies/adeleye-associates/desktop-home.webp",
-    heroImageAlt: "Adeyanju Adeleye & Associates homepage hero",
-    heroImageLink: "https://adeleyeassociates.ng/",
-    cardImage: "/screenshots/case-studies/adeleye-associates/desktop-home.webp",
-    cardWidth: 1440,
-    cardHeight: 900,
-    cardDescription: "Nigerian corporate and individual law firm website.",
-    cardResults: "15 practice areas structured for business & individual clients",
-    cardTags: ["WordPress", "Elementor Pro", "Legal", "SEO"],
-    designer: true,
-    blocks: [
-      {
-        type: "image",
-        id: "hero-break",
-        src: "/screenshots/case-studies/adeleye-associates/desktop-services.webp",
-        alt: "Adeleye & Associates services page separating Business and Individual legal solutions",
-        caption: "Services architecture. Tabbed navigation separates 11 corporate capabilities from 4 personal legal services.",
-        parallax: true,
-        link: "https://adeleyeassociates.ng/services/",
-      },
-      {
-        type: "text",
-        id: "positioning",
-        heading: "Legal help without the jargon",
-        body: [
-          "Most law firm websites blur corporate transactions together with personal matters, forcing visitors to hunt for basic relevance. We structured the site around two clear audience tracks: Business Services (11 commercial, regulatory, IP, finance, employment, and tech areas) and Individual Services (Wills & Trusts, Family Law, Dispute Resolution, Real Estate).",
-          "Above the fold, visitors see plain-language positioning ('Legal Help That Actually Makes Sense'), immediate consultation triggers, and a four-step engagement roadmap from Consultation through Resolution.",
-        ],
-      },
-      {
-        type: "text-image",
-        id: "design-engineering",
-        heading: "Translating Mayowa's editorial design",
-        body: [
-          "Mayowa's art direction pairs warm paper-grain backgrounds and midnight-navy surfaces with editorial Cormorant Garamond serifs, Barlow sans labels, and a signature four-square color motif across section transitions.",
-          "My role was engineering every visual detail into reusable Elementor Pro templates with responsive spacing, split-arrow CTAs, custom monogram headers, and accessible interactive accordions across desktop and mobile.",
-        ],
-        image: {
-          src: "/screenshots/case-studies/adeleye-associates/desktop-about.webp",
-          alt: "Adeleye & Associates about page editorial layout",
-          caption: "About experience pairing paper textures, blue keyword accents, and firm background.",
-          link: "https://adeleyeassociates.ng/about/",
-        },
-        imagePosition: "full",
-      },
-      {
-        type: "text",
-        id: "leadership",
-        heading: "Credibility backed by leadership",
-        body: [
-          "In legal services, trust sits with the partners advising your case. The About and Team architecture showcases Managing Partners trained at Harvard Law School alongside sector expertise in Energy & Natural Resources, Financial Institutions, Agriculture, and Media & Entertainment.",
-          "Combined with client testimonials and FAQs, prospective clients get proof before opening the consultation form.",
-        ],
-      },
-      {
-        type: "image",
-        id: "detail-break-2",
-        src: "/screenshots/case-studies/adeleye-associates/desktop-team.webp",
-        alt: "Adeleye & Associates leadership team grid",
-        caption: "Leadership showcase introducing Managing Partners and recruitment pathways.",
-        parallax: true,
-        link: "https://adeleyeassociates.ng/about/our-team/",
-      },
-      {
-        type: "text",
-        id: "intake",
-        heading: "Friction-free client intake in two weeks",
-        body: [
-          "Week one focused on core layout systems, typography tokens, and the Business/Individual service showcase. Week two covered About, Team, Careers, and a React-powered MetForm contact workflow routing Business, Personal, and General inquiries cleanly across dedicated legal desks.",
-        ],
-      },
-      {
-        type: "gallery",
-        id: "gallery",
-        columns: 3,
-        images: [
-          { src: "/screenshots/case-studies/adeleye-associates/mobile-home.webp", alt: "Adeleye & Associates mobile homepage", caption: "Mobile home", link: "https://adeleyeassociates.ng/" },
-          { src: "/screenshots/case-studies/adeleye-associates/mobile-services.webp", alt: "Adeleye & Associates mobile services tabs", caption: "Mobile services", link: "https://adeleyeassociates.ng/services/" },
-          { src: "/screenshots/case-studies/adeleye-associates/mobile-contact.webp", alt: "Adeleye & Associates mobile contact form", caption: "Mobile consultation form", link: "https://adeleyeassociates.ng/contact/" },
-        ],
-      },
-      {
-        type: "stats",
-        id: "results",
-        heading: "Measurable outcomes",
-        stats: [
-          { value: "15", label: "Practice areas", sublabel: "11 business + 4 personal" },
-          { value: "4", label: "Process stages", sublabel: "Consultation to Resolution" },
-          { value: "4", label: "Regional hubs", sublabel: "Ibadan, Lagos, Abuja, PH" },
-          { value: "2 weeks", label: "Build time", sublabel: "Elementor Pro + MetForm" },
-        ],
-      },
-      {
-        type: "quote",
-        id: "closing",
-        text: "A modern law firm website shouldn't feel like a dusty textbook. Working alongside Mayowa's sharp editorial direction, we delivered an approachable, fast WordPress platform ready to scale across Nigeria.",
-      },
-    ],
-    nextSlug: "alukayode",
-  },
-
 ];
 
 export function getFeaturedCaseStudies(): CaseStudy[] {
