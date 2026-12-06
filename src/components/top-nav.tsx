@@ -160,31 +160,31 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
             type="button"
             onClick={openFromDesktopPill}
             aria-label="Open command palette"
-            className="inline-flex items-center justify-center gap-1 min-w-[44px] min-h-[44px] px-2.5 border border-[var(--border)]/40 text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:border-[var(--border)] text-xs cursor-pointer"
+            className="manga-button-secondary !px-3 !py-1.5 !gap-1.5 min-w-[44px] min-h-[42px] text-xs"
             style={{ fontFamily: "var(--font-mono)" }}
           >
             {platform === "mac" && (
               <>
-                <kbd className="px-1 py-0.5 text-[11px] leading-none border border-[var(--border)]/30">
+                <kbd className="px-1.5 py-0.5 text-[11px] leading-none border border-current/35">
                   ⌘
                 </kbd>
-                <kbd className="px-1 py-0.5 text-[11px] leading-none border border-[var(--border)]/30">
+                <kbd className="px-1.5 py-0.5 text-[11px] leading-none border border-current/35">
                   K
                 </kbd>
               </>
             )}
             {platform === "other" && (
               <>
-                <kbd className="px-1 py-0.5 text-[11px] leading-none border border-[var(--border)]/30">
+                <kbd className="px-1.5 py-0.5 text-[11px] leading-none border border-current/35">
                   Ctrl
                 </kbd>
-                <kbd className="px-1 py-0.5 text-[11px] leading-none border border-[var(--border)]/30">
+                <kbd className="px-1.5 py-0.5 text-[11px] leading-none border border-current/35">
                   K
                 </kbd>
               </>
             )}
             {platform === "neutral" && (
-              <kbd className="px-1 py-0.5 text-[11px] leading-none border border-[var(--border)]/30">
+              <kbd className="px-1.5 py-0.5 text-[11px] leading-none border border-current/35">
                 K
               </kbd>
             )}
