@@ -484,71 +484,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     nextSlug: "diamond-source",
   },
 
-  {
-    slug: "mediapool",
-    featured: true,
-    status: "Live",
-    title: "Mediapool",
-    tagline: "Building a digital storefront for a leading Nigerian media buying agency.",
-    intro: [
-      "Mediapool is a Lagos-based media buying and planning agency with over a decade of campaign work for major Nigerian brands including Renmoney, Zedvance, CrusaderSterling Pensions, and Mixta Africa. Their existing site was dated, slow, and didn't do justice to the caliber of the work they were shipping for clients.",
-      "This was a fresh build, not a redesign. I architected the site around the agency's campaign portfolio, with a campaign-first content structure that puts client work front and center and makes the case for Mediapool's expertise before a single word of marketing copy is read.",
-    ],
-    meta: {
-      industry: "Media & Advertising",
-      services: ["Web Design", "WordPress Development", "Content Architecture", "SEO", "Performance"],
-      date: "April 2025",
-      duration: "2 weeks",
-    },
-    liveUrl: "https://mediapool.ng/",
-    heroImage: "/screenshots/case-studies/mediapool/desktop-works.webp",
-    heroImageLink: "https://mediapool.ng/works/",
-    heroImageAlt: "Mediapool campaign portfolio with the tagline Our work swims for itself",
-    cardImage: "/screenshots/mediapool.webp",
-    cardWidth: 800,
-    cardHeight: 500,
-    cardDescription: "Creative media buying and planning agency.",
-    cardResults: "Media campaigns for 4+ major Nigerian brands",
-    cardTags: ["WordPress", "Elementor", "Media", "SEO"],
-    designer: true,
-    blocks: [
-      { type: "image", id: "hero-break", src: "/screenshots/case-studies/mediapool/desktop-renmoney.webp", alt: "Renmoney campaign case study with branded bus advertisement", caption: "Renmoney campaign detail. Out-of-home advertising for the finance sector.", parallax: true },
-      { type: "text", id: "structure", heading: "Campaign-first, not services-first", body: [
-        "The typical agency site leads with services and buries the portfolio three sections down. Mediapool's homepage opens with the client roster, immediately followed by a campaign grid that visitors can filter by client and medium. Services get a single clean section further down, treated as support material rather than the main event.",
-        "For a media agency whose entire value proposition is making other brands look good online, the proof of competence is the work itself. Burying the work behind marketing copy would be fighting against the very thing the site is trying to sell.",
-      ]},
-      { type: "text-image", id: "campaign-case-studies", heading: "Campaign case studies", body: [
-        "Each campaign gets its own dedicated detail page. Renmoney, Zedvance, CrusaderSterling Pensions, Mixta Africa. Every page is structured the same way: the brief, the medium, the execution, the outcome. Prospects land on a campaign that matches their industry and immediately see how Mediapool thinks.",
-        "A custom post type means the agency can publish a new campaign case study without involving a developer. The campaign automatically appears on the works index, gets its own URL for sharing, and inherits the structured data needed to rank for long-tail queries like Renmoney media campaign Lagos.",
-      ], image: { src: "/screenshots/case-studies/mediapool/desktop-renmoney.webp", alt: "Renmoney campaign case study page on Mediapool", caption: "Renmoney campaign case study. One of seven client-specific detail pages.", link: "https://mediapool.ng/works/renmoney/" }, imagePosition: "full" },
-      { type: "text", id: "performance", heading: "Performance budget at 800KB", body: [
-        "The hero uses an animated logo carousel instead of a heavy hero video. All campaign imagery is served as WebP via Cloudflare. The page weight budget was capped at 800KB on initial load, with the rest lazy-loading as the visitor scrolls.",
-        "Post-launch, the site scored 93 on PageSpeed desktop and 77 on mobile. Up from 31 and 24 respectively on the legacy site.",
-      ]},
-      { type: "image", id: "detail-break-2", src: "/screenshots/case-studies/mediapool/desktop-services.webp", alt: "Mediapool services page with media planning, buying, and consultancy", parallax: true },
-      { type: "text", id: "seo", heading: "SEO for long-tail queries", body: [
-        "Individual campaign pages are structured to rank for long-tail queries like \"Renmoney media campaign Lagos\". Each campaign gets its own dedicated detail page with structured data for the brand, medium, and outcomes.",
-      ]},
-      { type: "text", id: "process", heading: "Four weeks to launch", body: [
-        "Week one was content architecture. Weeks two and three were the homepage and template build. Week four was the campaign detail page template plus performance optimization. Within two months of launch they had added eleven new campaign entries without any development work.",
-      ]},
-      { type: "gallery", id: "gallery", columns: 3, images: [
-        { src: "/screenshots/case-studies/mediapool/mobile-services.webp", alt: "Mediapool services on mobile", caption: "Mobile consultancy" },
-        { src: "/screenshots/case-studies/mediapool/mobile-buying.webp", alt: "Mediapool media buying on mobile", caption: "Mobile media buying", link: "https://mediapool.ng/services/media-buying/" },
-        { src: "/screenshots/case-studies/mediapool/mobile-consultancy.webp", alt: "Mediapool media consultancy on mobile", caption: "Mobile services" },
-      ]},
-      { type: "stats", id: "results", heading: "Measurable outcomes", stats: [
-        { value: "93", label: "PageSpeed desktop", sublabel: "up from 31" },
-        { value: "77", label: "PageSpeed mobile", sublabel: "up from 24" },
-        { value: "1.0s", label: "LCP desktop", sublabel: "0 CLS, 0ms TBT" },
-        { value: "2.4x", label: "Time-on-page", sublabel: "vs. legacy site" },
-      ]},
-      { type: "quote", id: "designer-quote", text: "The campaign portfolio isn't just a section on the site, it's the structural backbone. Joel understood that from day one and built the entire architecture around it.", attribution: "Mayowa Oduntan — UX Designer (thisismayor.webflow.io)" },
-      { type: "quote", id: "closing", text: "The proof of competence is the work itself. Any site structure that buries the work behind marketing copy is fighting against the very thing it's trying to sell." },
-    ],
-    nextSlug: "clayton-prints",
-  },
-
   /* ────────────────────────────────────────────────────────────── */
   /* ATOM — Experiential Design Agency                             */
   /* ────────────────────────────────────────────────────────────── */
@@ -947,6 +882,71 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
     nextSlug: "livewithlatasha",
+  },
+
+  {
+    slug: "mediapool",
+    featured: true,
+    status: "Live",
+    title: "Mediapool",
+    tagline: "Building a digital storefront for a leading Nigerian media buying agency.",
+    intro: [
+      "Mediapool is a Lagos-based media buying and planning agency with over a decade of campaign work for major Nigerian brands including Renmoney, Zedvance, CrusaderSterling Pensions, and Mixta Africa. Their existing site was dated, slow, and didn't do justice to the caliber of the work they were shipping for clients.",
+      "This was a fresh build, not a redesign. I architected the site around the agency's campaign portfolio, with a campaign-first content structure that puts client work front and center and makes the case for Mediapool's expertise before a single word of marketing copy is read.",
+    ],
+    meta: {
+      industry: "Media & Advertising",
+      services: ["Web Design", "WordPress Development", "Content Architecture", "SEO", "Performance"],
+      date: "April 2025",
+      duration: "2 weeks",
+    },
+    liveUrl: "https://mediapool.ng/",
+    heroImage: "/screenshots/case-studies/mediapool/desktop-works.webp",
+    heroImageLink: "https://mediapool.ng/works/",
+    heroImageAlt: "Mediapool campaign portfolio with the tagline Our work swims for itself",
+    cardImage: "/screenshots/mediapool.webp",
+    cardWidth: 800,
+    cardHeight: 500,
+    cardDescription: "Creative media buying and planning agency.",
+    cardResults: "Media campaigns for 4+ major Nigerian brands",
+    cardTags: ["WordPress", "Elementor", "Media", "SEO"],
+    designer: true,
+    blocks: [
+      { type: "image", id: "hero-break", src: "/screenshots/case-studies/mediapool/desktop-renmoney.webp", alt: "Renmoney campaign case study with branded bus advertisement", caption: "Renmoney campaign detail. Out-of-home advertising for the finance sector.", parallax: true },
+      { type: "text", id: "structure", heading: "Campaign-first, not services-first", body: [
+        "The typical agency site leads with services and buries the portfolio three sections down. Mediapool's homepage opens with the client roster, immediately followed by a campaign grid that visitors can filter by client and medium. Services get a single clean section further down, treated as support material rather than the main event.",
+        "For a media agency whose entire value proposition is making other brands look good online, the proof of competence is the work itself. Burying the work behind marketing copy would be fighting against the very thing the site is trying to sell.",
+      ]},
+      { type: "text-image", id: "campaign-case-studies", heading: "Campaign case studies", body: [
+        "Each campaign gets its own dedicated detail page. Renmoney, Zedvance, CrusaderSterling Pensions, Mixta Africa. Every page is structured the same way: the brief, the medium, the execution, the outcome. Prospects land on a campaign that matches their industry and immediately see how Mediapool thinks.",
+        "A custom post type means the agency can publish a new campaign case study without involving a developer. The campaign automatically appears on the works index, gets its own URL for sharing, and inherits the structured data needed to rank for long-tail queries like Renmoney media campaign Lagos.",
+      ], image: { src: "/screenshots/case-studies/mediapool/desktop-renmoney.webp", alt: "Renmoney campaign case study page on Mediapool", caption: "Renmoney campaign case study. One of seven client-specific detail pages.", link: "https://mediapool.ng/works/renmoney/" }, imagePosition: "full" },
+      { type: "text", id: "performance", heading: "Performance budget at 800KB", body: [
+        "The hero uses an animated logo carousel instead of a heavy hero video. All campaign imagery is served as WebP via Cloudflare. The page weight budget was capped at 800KB on initial load, with the rest lazy-loading as the visitor scrolls.",
+        "Post-launch, the site scored 93 on PageSpeed desktop and 77 on mobile. Up from 31 and 24 respectively on the legacy site.",
+      ]},
+      { type: "image", id: "detail-break-2", src: "/screenshots/case-studies/mediapool/desktop-services.webp", alt: "Mediapool services page with media planning, buying, and consultancy", parallax: true },
+      { type: "text", id: "seo", heading: "SEO for long-tail queries", body: [
+        "Individual campaign pages are structured to rank for long-tail queries like \"Renmoney media campaign Lagos\". Each campaign gets its own dedicated detail page with structured data for the brand, medium, and outcomes.",
+      ]},
+      { type: "text", id: "process", heading: "Four weeks to launch", body: [
+        "Week one was content architecture. Weeks two and three were the homepage and template build. Week four was the campaign detail page template plus performance optimization. Within two months of launch they had added eleven new campaign entries without any development work.",
+      ]},
+      { type: "gallery", id: "gallery", columns: 3, images: [
+        { src: "/screenshots/case-studies/mediapool/mobile-services.webp", alt: "Mediapool services on mobile", caption: "Mobile consultancy" },
+        { src: "/screenshots/case-studies/mediapool/mobile-buying.webp", alt: "Mediapool media buying on mobile", caption: "Mobile media buying", link: "https://mediapool.ng/services/media-buying/" },
+        { src: "/screenshots/case-studies/mediapool/mobile-consultancy.webp", alt: "Mediapool media consultancy on mobile", caption: "Mobile services" },
+      ]},
+      { type: "stats", id: "results", heading: "Measurable outcomes", stats: [
+        { value: "93", label: "PageSpeed desktop", sublabel: "up from 31" },
+        { value: "77", label: "PageSpeed mobile", sublabel: "up from 24" },
+        { value: "1.0s", label: "LCP desktop", sublabel: "0 CLS, 0ms TBT" },
+        { value: "2.4x", label: "Time-on-page", sublabel: "vs. legacy site" },
+      ]},
+      { type: "quote", id: "designer-quote", text: "The campaign portfolio isn't just a section on the site, it's the structural backbone. Joel understood that from day one and built the entire architecture around it.", attribution: "Mayowa Oduntan — UX Designer (thisismayor.webflow.io)" },
+      { type: "quote", id: "closing", text: "The proof of competence is the work itself. Any site structure that buries the work behind marketing copy is fighting against the very thing it's trying to sell." },
+    ],
+    nextSlug: "clayton-prints",
   },
 
   {
