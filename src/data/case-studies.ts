@@ -711,10 +711,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       duration: "1 week",
     },
     liveUrl: "https://atomdsn.com/",
-    heroImage: "/screenshots/case-studies/atomdsn/desktop-home.webp",
+    heroImage: "/screenshots/case-studies/atomdsn/redesign-desktop-home.webp",
     heroImageAlt: "Atom redesigned homepage hero showcasing experiential and spatial design",
     heroImageLink: "https://atomdsn.com/",
-    cardImage: "/screenshots/case-studies/atomdsn/desktop-home.webp",
+    cardImage: "/screenshots/case-studies/atomdsn/redesign-desktop-home.webp",
     cardWidth: 1440,
     cardHeight: 900,
     cardDescription: "Full agency redesign for an experiential spatial design studio.",
@@ -733,7 +733,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           label: "Before",
         },
         after: {
-          src: "/screenshots/case-studies/atomdsn/desktop-home.webp",
+          src: "/screenshots/case-studies/atomdsn/redesign-desktop-home.webp",
           alt: "Redesigned Atom homepage featuring architectural typography and 2026 showreel inset",
           label: "After — Redesign",
         },
@@ -759,7 +759,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           label: "Before",
         },
         after: {
-          src: "/screenshots/case-studies/atomdsn/desktop-works.webp",
+          src: "/screenshots/case-studies/atomdsn/redesign-desktop-works.webp",
           alt: "Redesigned Atom Works archive with category filters",
           label: "After — Redesign",
         },
@@ -774,7 +774,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           "Numbered sections ((01)–(05)), clear methodology steps, and separate positioning for direct brands versus partner agencies turn the site into a structured new-business funnel rather than a passive gallery.",
         ],
         image: {
-          src: "/screenshots/case-studies/atomdsn/desktop-capabilities.webp",
+          src: "/screenshots/case-studies/atomdsn/redesign-desktop-capabilities.webp",
           alt: "Atom redesigned Capabilities page",
           caption: "Capabilities page: structured four-discipline architecture and in-house factory positioning.",
           link: "https://atomdsn.com/capabilities/",
@@ -792,7 +792,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           label: "Before",
         },
         after: {
-          src: "/screenshots/case-studies/atomdsn/desktop-martell-tower.webp",
+          src: "/screenshots/case-studies/atomdsn/redesign-desktop-martell-tower.webp",
           alt: "Redesigned Martell Tower case study with cobalt header and phase pills",
           label: "After — Redesign",
         },
@@ -803,9 +803,9 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: "gallery",
         columns: 3,
         images: [
-          { src: "/screenshots/case-studies/atomdsn/mobile-home.webp", alt: "Redesigned Atom mobile homepage", caption: "Mobile home (Redesign)", link: "https://atomdsn.com/" },
-          { src: "/screenshots/case-studies/atomdsn/mobile-works.webp", alt: "Redesigned Atom mobile works archive", caption: "Mobile works", link: "https://atomdsn.com/works/" },
-          { src: "/screenshots/case-studies/atomdsn/mobile-capabilities.webp", alt: "Redesigned Atom mobile capabilities", caption: "Mobile capabilities", link: "https://atomdsn.com/capabilities/" },
+          { src: "/screenshots/case-studies/atomdsn/redesign-mobile-home.webp", alt: "Redesigned Atom mobile homepage", caption: "Mobile home (Redesign)", link: "https://atomdsn.com/" },
+          { src: "/screenshots/case-studies/atomdsn/redesign-mobile-works.webp", alt: "Redesigned Atom mobile works archive", caption: "Mobile works", link: "https://atomdsn.com/works/" },
+          { src: "/screenshots/case-studies/atomdsn/redesign-mobile-capabilities.webp", alt: "Redesigned Atom mobile capabilities", caption: "Mobile capabilities", link: "https://atomdsn.com/capabilities/" },
         ],
       },
       {

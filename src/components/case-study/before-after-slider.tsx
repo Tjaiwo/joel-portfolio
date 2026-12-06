@@ -202,7 +202,7 @@ export function BeforeAfterSlider({
                 {position > 8 && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-3 top-3 z-10 border-2 border-[var(--border)] bg-[#0A0A0A]/90 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#FAFAF8]"
+                    className="pointer-events-none absolute bottom-3 left-3 z-10 border-2 border-[var(--border)] bg-[#0A0A0A]/90 px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#FAFAF8]"
                   >
                     {beforeLabel}
                   </span>
@@ -210,7 +210,7 @@ export function BeforeAfterSlider({
                 {position < 92 && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute right-3 top-3 z-10 border-2 border-[var(--border)] bg-[var(--primary)] px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--primary-foreground)]"
+                    className="pointer-events-none absolute bottom-3 right-3 z-10 border-2 border-[var(--border)] bg-[var(--primary)] px-2.5 py-1 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--primary-foreground)]"
                   >
                     {afterLabel}
                   </span>
