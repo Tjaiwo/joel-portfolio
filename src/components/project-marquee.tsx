@@ -11,6 +11,7 @@ const PROJECT_NAMES = [
   "Atom",
   "Diamond Source Jewelers",
   "Designed Spaces by Yemi",
+  "Adeleye & Associates",
   "Cedar Rush",
 ];
 

@@ -19,9 +19,9 @@ Portfolio and case study index for freelance and studio engagements worldwide. A
 - [Mediapool](https://www.joelakinlosotu.xyz/projects/mediapool): Bespoke WordPress storefront and motion for a Nigerian media buying agency.
 - [Clayton Prints](https://www.joelakinlosotu.xyz/projects/clayton-prints): WooCommerce equipment storefront featuring 150+ SKUs across 8 categories.
 - [Evan Micky Photography](https://www.joelakinlosotu.xyz/projects/evan-micky): Documentary wedding photography portfolio with immersive high-speed galleries.
-- [Atom](https://www.joelakinlosotu.xyz/projects/atomdsn): Digital front door and case showcase for an experiential design agency.
+- [Atom](https://www.joelakinlosotu.xyz/projects/atomdsn): Full architectural redesign and before/after showcase for an experiential spatial design studio.
 - [Designed Spaces by Yemi](https://www.joelakinlosotu.xyz/projects/designed-spaces): Architecture and construction firm portfolio featuring 12+ built projects.
-- [Cedar Rush](https://www.joelakinlosotu.xyz/projects/cedar-rush): Web presence and project showcase for a creative media production company.
+- [Adeleye & Associates](https://www.joelakinlosotu.xyz/projects/adeleye-associates): WordPress platform for a Nigerian corporate and personal law firm with 15 practice areas.
 
 ## Archive Case Studies
 

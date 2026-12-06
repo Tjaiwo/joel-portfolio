@@ -126,7 +126,8 @@ export function buildBreadcrumb(
 }
 
 const TITLE_OVERRIDES: Record<string, string> = {
-  atomdsn: "Atom — Creative Agency Case Study by Joel Akinlosotu",
+  atomdsn: "Atom Redesign — Agency Case Study by Joel Akinlosotu",
+  "adeleye-associates": "Adeleye & Associates — Legal Case Study | Joel Akinlosotu",
   "cedar-rush": "Cedar Rush — Web Case Study by Joel Akinlosotu Studio",
 };
 
@@ -144,7 +145,9 @@ const DESC_OVERRIDES: Record<string, string> = {
   "evan-micky":
     "Building a documentary-style wedding photography portfolio with immersive galleries. High-speed WordPress craft and art direction built by Joel Akinlosotu.",
   atomdsn:
-    "Building a digital front door for an experiential design agency. Custom WordPress build, refined typography, and subtle motion crafted by Joel Akinlosotu.",
+    "Full redesign of an experiential design agency website by Joel Akinlosotu. WordPress, Elementor Pro, GSAP motion, and Before/After comparison.",
+  "adeleye-associates":
+    "WordPress platform engineered for Adeyanju Adeleye & Associates across 15 business and personal legal practice areas, designed by Mayowa.",
   "diamond-source":
     "Contributing to a custom jewelry e-commerce experience for engagement rings and wedding bands. Structured WordPress catalog architecture by Joel Akinlosotu.",
   "designed-spaces":

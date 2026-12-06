@@ -59,20 +59,20 @@ Cutting page load times by up to 60%, enforcing 100 Lighthouse Performance/Acces
 - Stack: Web Design, WordPress Development, Gallery System, Performance, SEO
 - Outcome: Fast high-resolution wedding photography galleries paired with a direct inquiry flow.
 
-### 7. Atom — Experiential Design Agency (November 2024)
+### 7. Atom — Experiential & Spatial Design Studio Redesign (November 2026)
 - URL: https://www.joelakinlosotu.xyz/projects/atomdsn
-- Stack: Web Design, WordPress Development, Portfolio Architecture, Performance, SEO
-- Outcome: Agency front door showcasing 20+ experiential brand activations with refined motion.
+- Stack: Web Redesign, WordPress Development, Elementor Pro, GSAP Motion, SEO
+- Outcome: One-week architectural redesign with 16 filterable works, 5-stage project stories, and interactive before/after record.
 
 ### 8. Designed Spaces by Yemi — Architecture & Construction Firm (May 2024)
 - URL: https://www.joelakinlosotu.xyz/projects/designed-spaces
 - Stack: Web Design, WordPress Development, Portfolio Architecture, SEO
 - Outcome: Editorial architectural showcase presenting 12+ completed feasibility, design, and build projects.
 
-### 9. Cedar Rush — Creative Production & Media Company (February 2026)
-- URL: https://www.joelakinlosotu.xyz/projects/cedar-rush
-- Stack: Web Design, WordPress Development, Content Architecture, SEO
-- Outcome: Showcases 20+ years of event, TV/documentary, brand film, and media execution work.
+### 9. Adeleye & Associates — Nigerian Law Firm (October 2026)
+- URL: https://www.joelakinlosotu.xyz/projects/adeleye-associates
+- Stack: WordPress Development, Elementor Pro, MetForm Intake, Responsive UI, SEO
+- Outcome: Developed from Mayowa's design across 15 Business and Individual legal practice areas and 4 Nigerian regional hubs.
 
 ### 10. Alu Kayode — Creative Director Portfolio (October 2024)
 - URL: https://www.joelakinlosotu.xyz/projects/alukayode

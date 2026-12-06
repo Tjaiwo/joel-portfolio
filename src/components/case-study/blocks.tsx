@@ -1,4 +1,5 @@
 import type { CaseStudyBlock } from "@/data/case-studies";
+import { BeforeAfterSlider } from "@/components/case-study/before-after-slider";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { RevealText } from "@/components/reveal-text";
 
@@ -24,6 +25,19 @@ export function BlockRenderer({ block, index }: { block: CaseStudyBlock; index: 
     case "text-image": return <TextImageBlock block={block} index={index} />;
     case "image": return <ImageBlock block={block} index={index} />;
     case "gallery": return <GalleryBlock block={block} index={index} />;
+    case "before-after": return (
+      <BeforeAfterSlider
+        id={block.id}
+        heading={block.heading}
+        description={block.description}
+        before={block.before}
+        after={block.after}
+        caption={block.caption}
+        initialPosition={block.initialPosition}
+        panelLabel={panelLabel(index)}
+        alignClass={panelAlign(index)}
+      />
+    );
     case "quote": return <QuoteBlock block={block} index={index} />;
     case "stats": return <StatsBlock block={block} index={index} />;
     default: return null;
