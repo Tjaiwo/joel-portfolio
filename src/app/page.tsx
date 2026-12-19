@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { EditorialHero } from "@/components/editorial-hero";
 import { Testimonials } from "@/components/testimonials";
-import { RevealOnScroll } from "@/components/reveal-on-scroll";
 import { RevealText } from "@/components/reveal-text";
-import { ProjectViewSwitcher } from "@/components/project-view-switcher";
+import { SelectedWorkBrowser, type SelectedWorkItem } from "@/components/selected-work-browser";
 import { ProjectHoverPreview } from "@/components/project-hover-preview";
-import { ProjectWheel, type WheelProject } from "@/components/project-wheel";
 import { ProcessSequence } from "@/components/process-sequence";
 import { AetherLabFeature } from "@/components/aether-lab-feature";
 import { JsonLd } from "@/components/json-ld";
 import { AUTHOR_NAME, FAQ_ITEMS, SITE_URL } from "@/lib/seo";
-import { getFeaturedCaseStudies, type CaseStudy } from "@/data/case-studies";
-import { ArrowUpRight, ExternalLink, ArrowRight } from "lucide-react";
+import { getFeaturedCaseStudies } from "@/data/case-studies";
+import { ArrowRight } from "lucide-react";
 
 const homeTitle = "Joel Akinlosotu — Web Developer & Designer in Lagos";
 const homeDescription =
@@ -49,200 +46,29 @@ export const metadata: Metadata = {
   },
 };
 
-const DESIGNER = { name: "Mayowa Oduntan", url: "https://thisismayor.webflow.io/" };
-
 function extractYear(date: string): string {
   return date.match(/\d{4}/)?.[0] ?? date;
-}
-
-const MOSAIC_SPANS = [
-  "md:col-span-2",
-  "md:col-span-1",
-  "md:col-span-1",
-  "md:col-span-1",
-  "md:col-span-2",
-  "md:col-span-1",
-  "md:col-span-1",
-  "md:col-span-1",
-  "md:col-span-2",
-] as const;
-
-function ProjectCard({ project, index }: { project: CaseStudy; index: number }) {
-  const spanClass = MOSAIC_SPANS[index] ?? "md:col-span-2";
-  const cardContent = (
-    <>
-      <span className="lp-card-halftone" aria-hidden="true" />
-      <span className="lp-card-burst" aria-hidden="true" />
-      <a
-        href={project.liveUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="lp-card-media block overflow-hidden"
-      >
-        <Image
-          src={project.cardImage}
-          alt={`${project.title} — ${project.cardDescription}`}
-          width={project.cardWidth}
-          height={project.cardHeight}
-          sizes="(max-width: 768px) 100vw, 33vw"
-          priority={index === 0}
-          fetchPriority={index === 0 ? "high" : undefined}
-          {...(index >= 3 ? { loading: "lazy" } : {})}
-          className="lp-card-image"
-        />
-      </a>
-      <div className="lp-card-body">
-        <div className="flex items-start justify-between gap-2 mb-1.5">
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="transition-colors">
-            <h3 className="lp-card-title">{project.title}</h3>
-          </a>
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="lp-card-ext text-muted-foreground transition-all" aria-label={`Visit ${project.title}`}>
-            <ExternalLink size={13} />
-          </a>
-        </div>
-        <div className="flex flex-wrap gap-1.5 mb-2 text-[10px] text-muted-foreground">
-          {project.cardTags.slice(0, 3).map((tag, i) => (
-            <span key={tag}>
-              {tag}{i < Math.min(project.cardTags.length, 3) - 1 && <span className="ml-1.5 opacity-40">/</span>}
-            </span>
-          ))}
-        </div>
-        <p className="text-[11px] text-primary mb-2 leading-relaxed">{project.cardResults}</p>
-        <Link href={`/projects/${project.slug}`} className="lp-card-cta">
-          View Case Study <ArrowUpRight size={13} className="lp-card-cta-arrow" aria-hidden="true" />
-        </Link>
-        {project.designer && (
-          <p className="text-[9px] text-muted-foreground mt-2 pt-2 border-t border-dashed border-border">
-            UI/UX - <a href={DESIGNER.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">{DESIGNER.name}</a>
-          </p>
-        )}
-      </div>
-    </>
-  );
-
-  if (index < 3) {
-    return <div className={`lp-card group flex flex-col justify-between ${spanClass}`}>{cardContent}</div>;
-  }
-
-  return (
-    <RevealOnScroll
-      delayMs={40 * Math.min(index, 6)}
-      className={`lp-card group flex flex-col justify-between ${spanClass}`}
-    >
-      {cardContent}
-    </RevealOnScroll>
-  );
-}
-
-function ProjectDenseIndex({ projects }: { projects: CaseStudy[] }) {
-  return (
-    <div className="rpg-palette-surface relative overflow-hidden border-4 border-[var(--border)] bg-[#1C1C20] text-[#EDEAE2] shadow-[8px_8px_0_#9A3221]">
-      <div
-        aria-hidden="true"
-        className="halftone"
-        style={{
-          backgroundImage: "radial-gradient(rgba(250, 250, 248, 0.25) 1.25px, transparent 1.25px)",
-          backgroundSize: "8px 8px",
-          opacity: 0.22,
-        }}
-      />
-
-      <div className="relative z-10 flex items-center justify-between gap-2 px-4 sm:px-6 py-2.5 bg-[#9A3221] text-[#FAFAF8] border-b-4 border-[#FAFAF8]">
-        <div className="flex items-center gap-3 min-w-0">
-          <span
-            className="text-sm font-black tracking-[0.16em] whitespace-nowrap"
-            style={{ fontFamily: "var(--font-manga-jp)" }}
-          >
-            実戦目録
-          </span>
-          <span
-            className="hidden sm:inline text-xs uppercase tracking-[0.14em]"
-            style={{ fontFamily: "var(--font-mono)" }}
-          >
-            // TACTICAL INDEX
-          </span>
-        </div>
-        <span
-          className="px-2.5 py-0.5 bg-[#0A0A0A] text-[#FAFAF8] border-2 border-[#FAFAF8] text-[11px] font-bold uppercase tracking-[0.1em] shrink-0"
-          style={{ fontFamily: "var(--font-mono)" }}
-        >
-          {String(projects.length).padStart(2, "0")} RECORDS
-        </span>
-      </div>
-
-      <div className="index-table-wrap relative z-10 p-4 sm:p-6">
-        <div
-          className="hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_56px_minmax(0,1.8fr)_24px] gap-4 pb-3 border-b-4 border-[#E06B56] text-xs font-black uppercase tracking-[0.12em] text-[#E06B56]"
-          style={{ fontFamily: "var(--font-manga-jp)" }}
-          aria-hidden="true"
-        >
-          <span>案件 Project</span>
-          <span>業界 Sector</span>
-          <span>年 Year</span>
-          <span>技術 Stack</span>
-          <span className="text-right">→</span>
-        </div>
-
-        <ul data-index-rows="" className="mt-2">
-          {projects.map((cs) => (
-            <li key={cs.slug}>
-              <Link
-                href={`/projects/${cs.slug}`}
-                data-index-row=""
-                data-preview={cs.cardImage}
-                className="group rpg-item-active rpg-index-row grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,2fr)_minmax(0,1.4fr)_56px_minmax(0,1.8fr)_24px] items-center gap-x-4 gap-y-1 py-3.5 min-h-[48px] border-b-2 border-dashed border-[#FAFAF8]/20 transition-colors px-4 -mx-1 focus-visible:outline-2 focus-visible:outline-[#E06B56] focus-visible:outline-offset-[-2px]"
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                <span className="text-base font-bold uppercase tracking-[0.04em] text-[#FAFAF8] transition-colors">
-                  {cs.title}
-                </span>
-                <span className="text-xs font-bold uppercase tracking-[0.05em] text-[#B0AFA9] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] col-span-2 md:col-span-1 transition-colors">
-                  {cs.meta.industry}
-                </span>
-                <span
-                  className="text-xs font-bold tabular-nums text-[#B0AFA9] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] row-start-1 col-start-2 md:row-start-auto md:col-start-auto justify-self-end md:justify-self-start transition-colors"
-                  style={{ fontFamily: "var(--font-mono)" }}
-                >
-                  {extractYear(cs.meta.date)}
-                </span>
-                <span className="text-xs font-bold uppercase tracking-[0.04em] text-[#B0AFA9] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] col-span-2 md:col-span-1 transition-colors">
-                  {cs.cardTags.slice(0, 3).join(" / ")}
-                </span>
-                <span
-                  className="hidden md:inline-flex justify-self-end text-[#E06B56] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] transition-colors"
-                  aria-hidden="true"
-                >
-                  <ArrowUpRight size={15} />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
-  );
 }
 
 export default function Page() {
   const featuredProjects = getFeaturedCaseStudies();
 
-  const featuredWheelData: WheelProject[] = featuredProjects.map((project) => ({
+  const selectedWorkItems: SelectedWorkItem[] = featuredProjects.map((project) => ({
     slug: project.slug,
+    projectCategory: project.projectCategory,
     title: project.title,
     industry: project.meta.industry,
     year: extractYear(project.meta.date),
+    duration: project.meta.duration,
+    liveUrl: project.liveUrl,
     cardImage: project.cardImage,
     cardWidth: project.cardWidth,
     cardHeight: project.cardHeight,
+    cardDescription: project.cardDescription,
+    cardResults: project.cardResults,
+    cardTags: project.cardTags,
+    designer: project.designer,
   }));
-
-  const stageSlot = (
-    <div data-stage-grid="" className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-10 px-2 py-4 overflow-x-clip">
-      {featuredProjects.map((project, i) => (
-        <ProjectCard key={project.slug} project={project} index={i} />
-      ))}
-    </div>
-  );
 
   const homeItemListSchema = {
     "@context": "https://schema.org",
@@ -301,11 +127,7 @@ export default function Page() {
           </Link>
         </div>
 
-        <ProjectViewSwitcher
-          stage={stageSlot}
-          wheel={<ProjectWheel projects={featuredWheelData} />}
-          index={<ProjectDenseIndex projects={featuredProjects} />}
-        />
+        <SelectedWorkBrowser projects={selectedWorkItems} />
         <ProjectHoverPreview />
       </section>
 

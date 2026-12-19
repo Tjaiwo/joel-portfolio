@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { CASE_STUDIES } from "@/data/case-studies";
+import { CASE_STUDIES, PROJECT_CATEGORIES } from "@/data/case-studies";
+import { ArchiveCatalog, type CatalogProject } from "@/components/archive-catalog";
 import { JsonLd } from "@/components/json-ld";
 import {
   AUTHOR_NAME,
@@ -72,81 +72,83 @@ function extractYear(date: string): string {
 }
 
 export default function ArchivePage() {
+  const catalogProjects: CatalogProject[] = CASE_STUDIES.map((cs) => ({
+    slug: cs.slug,
+    featured: cs.featured,
+    status: cs.status,
+    category: cs.category,
+    projectCategory: cs.projectCategory,
+    title: cs.title,
+    industry: cs.meta.industry,
+    date: cs.meta.date,
+    year: extractYear(cs.meta.date),
+    duration: cs.meta.duration,
+    liveUrl: cs.liveUrl,
+    cardImage: cs.cardImage,
+    cardWidth: cs.cardWidth,
+    cardHeight: cs.cardHeight,
+    cardDescription: cs.cardDescription,
+    cardResults: cs.cardResults,
+    cardTags: cs.cardTags,
+    designer: cs.designer,
+  }));
+
   return (
     <main className="pt-[68px] md:pt-[76px]">
       <JsonLd schema={archiveCollectionSchema} />
       <JsonLd schema={archiveBreadcrumbSchema} />
       <section className="lp-section" aria-label="All shipped projects">
-        <div className="mb-12 lg:mb-16">
-          <p className="lp-section-label">Index</p>
-          <h1 className="lp-heading mb-4">
-            Project <em>archive.</em>
-          </h1>
-          <p className="text-sm sm:text-base text-muted-foreground max-w-xl">
-            Complete index of shipped case studies — featured and archived.
-          </p>
-        </div>
-        <div
-          className="hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)_72px_minmax(0,2fr)_32px] gap-4 pb-3 border-b border-dashed border-primary text-[11px] uppercase tracking-[0.06em] text-muted-foreground"
-          aria-hidden="true"
-        >
-          <span>Project</span>
-          <span>Client</span>
-          <span>Year</span>
-          <span>Stack</span>
-          <span className="text-right">→</span>
-        </div>
+        <div className="mb-10 lg:mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div className="relative inline-block">
+            <span className="jp-sticker jp-accent -top-4 -right-6 -rotate-2" aria-hidden="true">
+              全集
+            </span>
+            <p className="lp-section-label">Complete Index // {CASE_STUDIES.length} Shipped Builds</p>
+            <h1 className="lp-heading !mb-3">
+              Project <em>archive.</em>
+            </h1>
+            <p className="text-sm sm:text-base text-muted-foreground max-w-xl leading-relaxed">
+              Every shipped client site, archived launch, and playable R&amp;D system — grouped into {PROJECT_CATEGORIES.length} categories with card and index views.
+            </p>
+          </div>
 
-        <ul>
-          {CASE_STUDIES.map((cs) => (
-            <li key={cs.slug}>
-              <Link
-                href={`/projects/${cs.slug}`}
-                data-archive-row="true"
-                className="group grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,2fr)_minmax(0,1.5fr)_72px_minmax(0,2fr)_32px] items-center gap-x-4 gap-y-1 py-4 min-h-[48px] border-b border-dashed border-border/50 hover:bg-secondary/60 transition-colors px-2 -mx-2"
-              >
-                <span className="font-sans text-base font-medium text-foreground group-hover:text-primary transition-colors">
-                  {cs.title}
-                  {cs.category === "lab" ? (
-                    <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.06em] text-primary">
-                      [Live Lab]
-                    </span>
-                  ) : !cs.featured && (
-                    <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
-                      [Archived]
-                    </span>
-                  )}
-                </span>
-
-                <span className="text-xs text-muted-foreground col-span-2 md:col-span-1">
-                  {cs.meta.industry}
-                </span>
-
-                <span className="text-xs text-muted-foreground tabular-nums row-start-1 col-start-2 md:row-start-auto md:col-start-auto justify-self-end md:justify-self-start">
-                  {extractYear(cs.meta.date)}
-                </span>
-
-                <span className="text-xs text-muted-foreground col-span-2 md:col-span-1">
-                  {cs.cardTags.slice(0, 3).join(" / ")}
-                </span>
-
-                <span
-                  className="hidden md:inline-flex justify-self-end text-muted-foreground group-hover:text-primary transition-colors"
-                  aria-hidden="true"
+          <div
+            className="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0"
+            style={{ fontFamily: "var(--font-mono)" }}
+          >
+            {PROJECT_CATEGORIES.map((cat) => {
+              const count = CASE_STUDIES.filter((cs) => cs.projectCategory === cat.id).length;
+              return (
+                <div
+                  key={cat.id}
+                  className="border-[3px] border-[var(--border)] bg-[var(--card)] px-3.5 py-2.5 shadow-[4px_4px_0_var(--border)]"
                 >
-                  <ArrowUpRight size={14} />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+                  <div className="text-xl font-bold leading-none tabular-nums text-[var(--foreground)]">
+                    {String(count).padStart(2, "0")}
+                  </div>
+                  <div className="mt-1 text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--muted-foreground)] whitespace-nowrap">
+                    {cat.shortLabel}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
 
-        <div className="mt-12">
+        <ArchiveCatalog projects={catalogProjects} />
+
+        <div className="mt-14 pt-6 border-t border-dashed border-[var(--border)]/40 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/"
-            className="text-xs uppercase tracking-[0.05em] text-primary underline decoration-dashed underline-offset-4 hover:opacity-80 transition-opacity"
+            className="text-xs font-bold uppercase tracking-[0.08em] text-primary underline decoration-dashed underline-offset-4 hover:opacity-80 transition-opacity"
           >
             ← Back to featured work
+          </Link>
+          <Link
+            href="/contact"
+            className="manga-button-secondary !py-2.5 !px-4 text-xs"
+          >
+            Start a project →
           </Link>
         </div>
       </section>

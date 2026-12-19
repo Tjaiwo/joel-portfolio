@@ -16,6 +16,55 @@ export type CaseStudyBlock =
   | { type: "quote"; id: string; text: string; attribution?: string; }
   | { type: "stats"; id: string; heading?: string; stats: { value: string; label: string; sublabel?: string }[]; };
 
+export type ProjectCategoryId =
+  | "corporate"
+  | "brands-studios"
+  | "ecommerce"
+  | "lab";
+
+export type ProjectCategoryMeta = {
+  id: ProjectCategoryId;
+  code: string;
+  label: string;
+  shortLabel: string;
+  description: string;
+};
+
+export const PROJECT_CATEGORIES: readonly ProjectCategoryMeta[] = [
+  {
+    id: "corporate",
+    code: "01",
+    label: "Corporate & Institutions",
+    shortLabel: "Corporate",
+    description:
+      "Conglomerates, aviation, law firms, and enterprise platforms built for clarity and lead capture.",
+  },
+  {
+    id: "brands-studios",
+    code: "02",
+    label: "Brands, Agencies & Portfolios",
+    shortLabel: "Brands & Studios",
+    description:
+      "Editorial platforms, headless frontends, experiential agencies, and visual showcases.",
+  },
+  {
+    id: "ecommerce",
+    code: "03",
+    label: "E-Commerce & Catalogs",
+    shortLabel: "E-Commerce",
+    description:
+      "High-SKU WooCommerce storefronts, catalog migrations, and streamlined checkout flows.",
+  },
+  {
+    id: "lab",
+    code: "04",
+    label: "R&D & Custom Systems",
+    shortLabel: "R&D Lab",
+    description:
+      "Zero-dependency engineering experiments, real-time WebGPU graphics, and P2P netcode.",
+  },
+] as const;
+
 export type CaseStudy = {
   slug: string;
   featured: boolean;
@@ -36,6 +85,7 @@ export type CaseStudy = {
   cardTags: string[];
   designer?: boolean;
   category?: "client" | "lab";
+  projectCategory: ProjectCategoryId;
   blocks: CaseStudyBlock[];
   resultsFootnote?: string;
   nextSlug: string | null;
@@ -46,6 +96,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "alukayode",
     featured: false,
     status: "Live",
+    projectCategory: "brands-studios",
     title: "Alu Kayode",
     tagline: "Digital portfolio for a leading experiential and brand creative director.",
     intro: [
@@ -138,6 +189,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "elin-group",
     featured: true,
     status: "Live",
+    projectCategory: "corporate",
     title: "Elin Group",
     tagline: "Branding and digital architecture for a diversified African industrial platform.",
     intro: [
@@ -203,6 +255,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "elin-air",
     featured: true,
     status: "Live",
+    projectCategory: "corporate",
     title: "Elin Air",
     tagline: "Building a private aviation brand's digital front door for direct bookings.",
     intro: [
@@ -270,6 +323,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "adeleye-associates",
     featured: true,
     status: "Live",
+    projectCategory: "corporate",
     title: "Adeleye & Associates",
     tagline: "Clear, client-first web platform for a Nigerian corporate and personal law firm.",
     intro: [
@@ -388,6 +442,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "livewithlatasha",
     featured: true,
     status: "Live",
+    projectCategory: "brands-studios",
     title: "Live With Latasha",
     tagline: "Building a high-performance digital platform for a leading media and communications strategist.",
     intro: [
@@ -492,6 +547,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "atomdsn",
     featured: true,
     status: "Live",
+    projectCategory: "brands-studios",
     title: "Atom",
     tagline: "Redesigning an experiential agency into a bold, spatial architectural showcase.",
     intro: [
@@ -629,6 +685,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "clayton-prints",
     featured: true,
     status: "Live",
+    projectCategory: "ecommerce",
     title: "Clayton Prints",
     tagline: "Building a WooCommerce store for printing equipment with 150+ SKUs across 8 product categories.",
     intro: [
@@ -763,6 +820,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "evan-micky",
     featured: true,
     status: "Live",
+    projectCategory: "brands-studios",
     title: "Evan Micky Photography",
     tagline: "Building a documentary-style wedding photography portfolio with immersive galleries.",
     intro: [
@@ -889,6 +947,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "mediapool",
     featured: true,
     status: "Live",
+    projectCategory: "corporate",
     title: "Mediapool",
     tagline: "Building a digital storefront for a leading Nigerian media buying agency.",
     intro: [
@@ -954,6 +1013,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "diamond-source",
     featured: false,
     status: "Live",
+    projectCategory: "ecommerce",
     title: "Diamond Source Jewelers",
     tagline: "Contributing to a custom jewelry e-commerce experience for engagement rings and wedding bands.",
     intro: [
@@ -1016,6 +1076,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "designed-spaces",
     featured: true,
     status: "Live",
+    projectCategory: "brands-studios",
     title: "Designed Spaces by Yemi",
     tagline: "Building a portfolio-driven website for an architecture firm that delivers end-to-end.",
     intro: [
@@ -1078,6 +1139,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "aether-vox",
     featured: false,
     category: "lab",
+    projectCategory: "lab",
     status: "Live",
     title: "AETHER-VOX / AETHER-RUN",
     tagline: "Zero-dependency Rust/WASM voxel engine, real-time WGSL raytracer, 120Hz parkour course, and P2P WebRTC co-op.",
@@ -1219,4 +1281,8 @@ export function getCaseStudyBySlug(slug: string): CaseStudy | undefined {
 
 export function getAllCaseStudySlugs(): string[] {
   return CASE_STUDIES.map((cs) => cs.slug);
+}
+
+export function getProjectCategoryMeta(id: ProjectCategoryId): ProjectCategoryMeta {
+  return PROJECT_CATEGORIES.find((cat) => cat.id === id) ?? PROJECT_CATEGORIES[0];
 }
