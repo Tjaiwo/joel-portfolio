@@ -9,6 +9,7 @@ import { ProjectViewSwitcher } from "@/components/project-view-switcher";
 import { ProjectHoverPreview } from "@/components/project-hover-preview";
 import { ProjectWheel, type WheelProject } from "@/components/project-wheel";
 import { ProcessSequence } from "@/components/process-sequence";
+import { AetherLabFeature } from "@/components/aether-lab-feature";
 import { JsonLd } from "@/components/json-ld";
 import { AUTHOR_NAME, FAQ_ITEMS, SITE_URL } from "@/lib/seo";
 import { getFeaturedCaseStudies, type CaseStudy } from "@/data/case-studies";
@@ -307,6 +308,8 @@ export default function Page() {
         />
         <ProjectHoverPreview />
       </section>
+
+      <AetherLabFeature />
 
       <Testimonials />
 

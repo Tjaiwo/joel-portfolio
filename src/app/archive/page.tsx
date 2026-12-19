@@ -10,9 +10,9 @@ import {
   buildBreadcrumb,
 } from "@/lib/seo";
 
-const archiveTitle = "Project Archive — 11 Shipped Sites by Joel Akinlosotu";
+const archiveTitle = "Project Archive — 12 Shipped Projects by Joel Akinlosotu";
 const archiveDescription =
-  "Browse the complete archive of 11 shipped web projects by Joel Akinlosotu across industrial, aviation, e-commerce, architecture, and media. View every build.";
+  "Browse the complete archive of 12 shipped projects by Joel Akinlosotu across industrial, aviation, e-commerce, architecture, media, and real-time WebGPU engines.";
 
 export const metadata: Metadata = {
   title: archiveTitle,
@@ -107,7 +107,11 @@ export default function ArchivePage() {
               >
                 <span className="font-sans text-base font-medium text-foreground group-hover:text-primary transition-colors">
                   {cs.title}
-                  {!cs.featured && (
+                  {cs.category === "lab" ? (
+                    <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.06em] text-primary">
+                      [Live Lab]
+                    </span>
+                  ) : !cs.featured && (
                     <span className="ml-2 font-mono text-[10px] uppercase tracking-[0.06em] text-muted-foreground">
                       [Archived]
                     </span>

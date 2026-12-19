@@ -35,6 +35,7 @@ export type CaseStudy = {
   cardResults: string;
   cardTags: string[];
   designer?: boolean;
+  category?: "client" | "lab";
   blocks: CaseStudyBlock[];
   resultsFootnote?: string;
   nextSlug: string | null;
@@ -1071,7 +1072,133 @@ export const CASE_STUDIES: CaseStudy[] = [
       ]},
       { type: "quote", id: "closing", text: "An architecture firm's portfolio is the proof of competence. The site was designed to surface the work first, with the full-service positioning supporting it rather than competing with it." },
     ],
-    nextSlug: "adeleye-associates",
+    nextSlug: "aether-vox",
+  },
+  {
+    slug: "aether-vox",
+    featured: false,
+    category: "lab",
+    status: "Live",
+    title: "AETHER-VOX / AETHER-RUN",
+    tagline: "Zero-dependency Rust/WASM voxel engine, real-time WGSL raytracer, 120Hz parkour course, and P2P WebRTC co-op.",
+    intro: [
+      "What happens if you throw away Three.js, Babylon, physics crates, audio assets, and backend servers — and build an infinite destructible voxel engine and playable arcade parkour game straight from first principles?",
+      "AETHER-VOX compiles a #![no_std] Rust core (custom arena/ring allocators, 3D Simplex noise, Wave Function Collapse ruins, 64-bit binary greedy mesher, flood-fill fracture physics, and a sparse 3D brickmap) into a 120.7 KiB WebAssembly binary paired with raw WebGPU/WGSL shaders, procedural WebAudio, and serverless WebRTC peer-to-peer co-op.",
+    ],
+    meta: {
+      industry: "Personal R&D / Game Engine",
+      services: ["Rust & WebAssembly", "Raw WebGPU / WGSL", "Physics & Raytracing", "WebRTC P2P Multiplayer", "Procedural WebAudio"],
+      date: "December 2026",
+      duration: "Personal Lab",
+    },
+    liveUrl: "https://aether-vox-webgpu.vercel.app/",
+    heroImage: "/screenshots/case-studies/aether-vox/hero-vista.webp",
+    heroImageLink: "https://aether-vox-webgpu.vercel.app/",
+    heroImageAlt: "AETHER-RUN sky-ruin shortcut arch exploding into dynamic voxel debris in WebGPU",
+    cardImage: "/screenshots/aethervox.webp",
+    cardWidth: 800,
+    cardHeight: 450,
+    cardDescription: "Zero-dep Rust/WASM + raw WebGPU voxel engine, parkour course, and P2P co-op.",
+    cardResults: "120.7 KiB WASM core, 37.8× mesh compression, 0 external runtime dependencies",
+    cardTags: ["Rust/WASM", "WebGPU", "WebRTC"],
+    designer: false,
+    blocks: [
+      {
+        type: "image",
+        id: "sky-course",
+        src: "/screenshots/case-studies/aether-vox/desktop-sky-course.webp",
+        alt: "Floating Wave Function Collapse sky-ruin wall-run corridor in AETHER-RUN",
+        caption: "AETHER-RUN sky-ruin corridor. Twin wall-run panels, glowing cyan launch pads, destructible shortcut walls, and holographic ghost replays.",
+        parallax: true,
+        link: "https://aether-vox-webgpu.vercel.app/",
+      },
+      {
+        type: "text",
+        id: "zero-dep-core",
+        heading: "Zero external dependencies, 120.7 KiB compiled core",
+        body: [
+          "Both Cargo.toml and package.json carry zero runtime libraries — every matrix, quaternion, PRNG, allocator, 3D Simplex gradient, and WGSL shader is authored from scratch. Moving static arena sentinels into zero-initialized .bss shrank the release WASM binary 88.6× down from 7.56 MiB to ~87 KiB before adding parkour physics (now 120.7 KiB total).",
+          "Chunks pack vertex positions, normals, baked corner ambient occlusion, material IDs, and light levels into 64-bit integers (8 bytes per vertex vs. 44 bytes uncompressed). Paired with binary greedy meshing, flat 32×32 chunks compress down to a single quad (1,024× face reduction) and dense ruin chunks average 24–38× cube-to-quad compression.",
+        ],
+      },
+      {
+        type: "text-image",
+        id: "raytracing-destruction",
+        heading: "Real-time GPU brickmap raytracing & chain-reaction collapses",
+        body: [
+          "Alongside the greedy-meshed rasterizer, the Rust core maintains a 2-level sparse 8×8×8 3D brickmap uploaded straight to WebGPU storage buffers. A custom WGSL compute shader runs 3D DDA traversal for pixel-accurate sunlight shadows, single-bounce global illumination, and glossy water/crystal reflections — updating in real time as ruins explode.",
+          "Blasting a pillar or shortcut wall runs a bounded BFS flood-fill to detect detached overhangs and bridges, converting unsupported stone clusters into tumbling rigid-body debris with angular momentum that bounces, clatters via procedural WebAudio, and re-solidifies back into the live voxel grid once resting.",
+        ],
+        image: {
+          src: "/screenshots/case-studies/aether-vox/desktop-explosion.webp",
+          alt: "Seismic blast shattering a stone tower under Ultra GPU raytraced global illumination",
+          caption: "Ultra preset. 283 simultaneous tumbling debris blocks and live 3D brickmap sync.",
+          link: "https://aether-vox-webgpu.vercel.app/",
+        },
+        imagePosition: "right",
+      },
+      {
+        type: "text",
+        id: "parkour-and-modes",
+        heading: "120Hz parkour movement & anti-clip camera",
+        body: [
+          "AETHER-RUN decouples player physics from display frame rate using a fixed 1/120s accumulator with smooth render interpolation, 0.55-voxel auto-step-up, 150ms coyote time, jump buffering, crouch-sliding with slope momentum, wall-running & wall-jumping, and a directional air-dash. The 1.8×0.6 collider locks eye height at +1.62 with [-85°, +85°] pitch clamping, 0.08 near-plane, and a 6-axis 0.12 skin-width buffer so the camera never slices through walls or floors.",
+          "Three playable modes run on the same deterministic world seed: Speedrun Parkour (7 floating WFC sky-ruin islands, split deltas, localStorage PBs, and a Holographic Ghost Runner), Free Sandbox (5-slot physics arsenal including Gravity Vortex Orbs, 3-wide bridge extrusion, Thermal Slicer beam, and Thruster Jetpack), and Relic Hunt Arcade (6 glowing Relic Cores guarded by patrolling Sentinel Drones).",
+        ],
+      },
+      {
+        type: "text-image",
+        id: "coop-webrtc",
+        heading: "Zero-server WebRTC peer-to-peer co-op",
+        body: [
+          "Multiplayer runs directly between browsers with zero paid backend servers. A host-star WebRTC mesh uses dual DataChannels — unreliable unordered at 20 Hz for smooth interpolated player transforms, and reliable ordered for deterministic craters, bridges, and Relic Core pickups.",
+          "Room invites compress SDP offers with native deflate-raw into copy-paste codes and shareable ?room=...&seed=...#offer=... URLs. Remote players render as 14-part articulated voxel mech avatars with glowing visors, animated legs, jetpack exhaust plumes, and distance-faded floating nameplates.",
+        ],
+        image: {
+          src: "/screenshots/case-studies/aether-vox/desktop-coop.webp",
+          alt: "Two-player WebRTC co-op showing articulated cyan voxel mech avatar and nameplate",
+          caption: "2-tab WebRTC loopback. 0.000m transform sync error with shared crater & Relic Core state.",
+          link: "https://aether-vox-webgpu.vercel.app/",
+        },
+        imagePosition: "left",
+      },
+      {
+        type: "gallery",
+        id: "gallery",
+        columns: 2,
+        images: [
+          {
+            src: "/screenshots/case-studies/aether-vox/desktop-mode-select.webp",
+            alt: "AETHER-RUN mode select overlay over blurred floating sky-ruins",
+            caption: "Speedrun Parkour & Free Sandbox expedition picker",
+            link: "https://aether-vox-webgpu.vercel.app/",
+          },
+          {
+            src: "/screenshots/case-studies/aether-vox/mobile-touch.webp",
+            alt: "Responsive mobile touch controls with virtual thumbstick and quick-preset pill",
+            caption: "Mobile touch controls (390×844) with Low–Ultra presets",
+            link: "https://aether-vox-webgpu.vercel.app/",
+          },
+        ],
+      },
+      {
+        type: "stats",
+        id: "results",
+        heading: "Verified benchmarks & tests",
+        stats: [
+          { value: "120.7 KB", label: "WASM binary", sublabel: "Rust #![no_std] release" },
+          { value: "37.8×", label: "Mesh compression", sublabel: "64-bit binary greedy" },
+          { value: "24 / 24", label: "Cargo tests", sublabel: "WFC, mesh, physics & RT" },
+          { value: "0", label: "WebGPU errors", sublabel: "Verified across 4 presets" },
+        ],
+      },
+      {
+        type: "quote",
+        id: "closing",
+        text: "Building every layer yourself — noise, allocators, meshers, raytracing, audio, and P2P netcode — turns performance budgets from guesswork into engineering craft.",
+      },
+    ],
+    nextSlug: "elin-group",
   },
 ];
 
