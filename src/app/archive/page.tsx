@@ -97,17 +97,17 @@ export default function ArchivePage() {
     <main className="pt-[68px] md:pt-[76px]">
       <JsonLd schema={archiveCollectionSchema} />
       <JsonLd schema={archiveBreadcrumbSchema} />
-      <section className="lp-section" aria-label="All shipped projects">
+      <section className="lp-section overflow-x-clip" aria-label="All shipped projects">
         <div className="mb-10 lg:mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
-          <div className="relative inline-block">
-            <span className="jp-sticker jp-accent -top-4 -right-6 -rotate-2" aria-hidden="true">
-              全集
-            </span>
+          <div className="max-w-xl">
             <p className="lp-section-label">Complete Index // {CASE_STUDIES.length} Shipped Builds</p>
-            <h1 className="lp-heading !mb-3">
+            <h1 className="lp-heading !mb-3 relative inline-block pr-2">
               Project <em>archive.</em>
+              <span className="jp-sticker jp-accent -top-3 -right-11 sm:-right-14 -rotate-2" aria-hidden="true">
+                全集
+              </span>
             </h1>
-            <p className="text-sm sm:text-base text-muted-foreground max-w-xl leading-relaxed">
+            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
               Every shipped client site, archived launch, and playable R&amp;D system — grouped into {PROJECT_CATEGORIES.length} categories with card and index views.
             </p>
           </div>
@@ -137,7 +137,7 @@ export default function ArchivePage() {
 
         <ArchiveCatalog projects={catalogProjects} />
 
-        <div className="mt-14 pt-6 border-t border-dashed border-[var(--border)]/40 flex flex-wrap items-center justify-between gap-4">
+        <div className="mt-14 pt-6 pb-8 sm:pr-20 border-t border-dashed border-[var(--border)]/40 flex flex-wrap items-center justify-between gap-4">
           <Link
             href="/"
             className="text-xs font-bold uppercase tracking-[0.08em] text-primary underline decoration-dashed underline-offset-4 hover:opacity-80 transition-opacity"
