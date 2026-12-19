@@ -10,9 +10,9 @@ import {
   buildBreadcrumb,
 } from "@/lib/seo";
 
-const archiveTitle = "Project Archive — 12 Shipped Projects by Joel Akinlosotu";
+const archiveTitle = "Project Archive — 14 Shipped Projects by Joel Akinlosotu";
 const archiveDescription =
-  "Browse the complete archive of 12 shipped projects by Joel Akinlosotu across industrial, aviation, e-commerce, architecture, media, and real-time WebGPU engines.";
+  "Browse the complete archive of 14 shipped projects by Joel Akinlosotu across industrial, aviation, e-commerce, architecture, media, custom WASM compilers, distributed Raft consensus, and WebGPU engines.";
 
 export const metadata: Metadata = {
   title: archiveTitle,

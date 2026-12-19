@@ -13,6 +13,45 @@ const LAB_STATS = [
   { value: "4-Player", label: "WebRTC Co-op", sublabel: "Zero backend servers" },
 ] as const;
 
+const COMPANION_LABS = [
+  {
+    slug: "hms-ledger",
+    badge: "Systems · 2026",
+    stack: "BrassC → WASM · Raft · WebGL2 · AudioWorklet",
+    title: "H.M.S. Ledger",
+    accent: "#d4a94e",
+    liveUrl: "https://hms-ledger.vercel.app",
+    image: "/screenshots/hmsledger.webp",
+    imageAlt: "H.M.S. Ledger Victorian brass control desk with hyperbolic raymarched cathedral and live WAT/Hex view",
+    tag: "Raw WASM + 7-Worker Raft",
+    summary:
+      "A borrow-checked Victorian telegraph compiler emitting raw MVP .wasm bytecode, replicated across 7 isolated WebWorker Raft stations inside a Poincaré-ball hyperbolic raymarcher with lock-free SharedArrayBuffer audio.",
+    metrics: [
+      { value: "500/500", label: "Fuzz Tests" },
+      { value: "7 Nodes", label: "WebWorker Raft" },
+      { value: "0", label: "External Deps" },
+    ],
+  },
+  {
+    slug: "chrono-bureaucrat",
+    badge: "Creative VM · 2026",
+    stack: "AcornScript VM · WebGL2 4D · WebAudio",
+    title: "Chrono-Bureaucrat",
+    accent: "#39ff88",
+    liveUrl: "https://chrono-bureaucrat.vercel.app",
+    image: "/screenshots/chronobureaucrat.webp",
+    imageAlt: "Chrono-Bureaucrat 4D glowing tesseract, 250 fedora-wearing squirrels, AcornScript editor and hex dump",
+    tag: "Esoteric VM + 4D Tesseract",
+    summary:
+      "A Turing-complete bureaucratic language and gas-limited stack VM hot-patching tax policy on 250 rigid-body fedora-wearing squirrels bouncing inside a raw WebGL2 4D hypercube with a procedural baroque harpsichord.",
+    metrics: [
+      { value: "250", label: "Rigid-Body Units" },
+      { value: "40", label: "VM Opcodes" },
+      { value: "26/26", label: "node:test Checks" },
+    ],
+  },
+] as const;
+
 export function AetherLabFeature() {
   return (
     <section
@@ -171,6 +210,101 @@ export function AetherLabFeature() {
           </div>
         </div>
       </RevealOnScroll>
+
+      {/* Companion zero-dependency R&D builds */}
+      <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {COMPANION_LABS.map((lab) => (
+          <RevealOnScroll
+            key={lab.slug}
+            className="rpg-palette-surface group relative flex flex-col overflow-hidden border-4 border-[var(--border)] bg-[#1C1C20] text-[#EDEAE2] shadow-[6px_6px_0_#9A3221]"
+          >
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-[0.06]"
+              style={{
+                backgroundImage: "radial-gradient(#EDEAE2 1px, transparent 1px)",
+                backgroundSize: "12px 12px",
+              }}
+            />
+
+            <a
+              href={lab.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="relative block overflow-hidden bg-[#0E1015] aspect-[16/9] border-b-2 border-[#EDEAE2]/15"
+              aria-label={`Launch ${lab.title} live demo`}
+            >
+              <Image
+                src={lab.image}
+                alt={lab.imageAlt}
+                width={800}
+                height={450}
+                sizes="(max-width: 768px) 100vw, 50vw"
+                className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+              <span className="absolute bottom-2 left-2 font-mono text-[9px] font-bold uppercase tracking-[0.12em] bg-[#1C1C20]/90 border border-[#EDEAE2]/30 px-2 py-0.5 text-[#EDEAE2]">
+                {lab.tag}
+              </span>
+            </a>
+
+            <div className="relative flex flex-1 flex-col justify-between p-5 sm:p-6 gap-5">
+              <div>
+                <div className="flex flex-wrap items-center gap-2 mb-2.5">
+                  <span className="bg-[#9A3221] px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#EDEAE2]">
+                    {lab.badge}
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#EDEAE2]/60">
+                    {lab.stack}
+                  </span>
+                </div>
+
+                <h3 className="font-serif text-2xl sm:text-[26px] leading-tight tracking-tight text-[#EDEAE2] mb-2.5">
+                  {lab.title}
+                </h3>
+
+                <p className="text-sm leading-relaxed text-[#EDEAE2]/78 mb-4">
+                  {lab.summary}
+                </p>
+
+                <div className="grid grid-cols-3 gap-2 border-t border-b border-dashed border-[#EDEAE2]/20 py-3">
+                  {lab.metrics.map((m) => (
+                    <div key={m.label}>
+                      <div className="font-mono text-base sm:text-lg font-black tracking-tight text-[#EDEAE2]">
+                        {m.value}
+                      </div>
+                      <div
+                        className="font-mono text-[9px] uppercase tracking-[0.08em]"
+                        style={{ color: lab.accent }}
+                      >
+                        {m.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href={lab.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 border-2 border-[#EDEAE2] bg-[#9A3221] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#EDEAE2] shadow-[3px_3px_0_#EDEAE2] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+                >
+                  Launch Live
+                  <ExternalLink size={13} aria-hidden="true" />
+                </a>
+                <Link
+                  href={`/projects/${lab.slug}`}
+                  className="inline-flex items-center gap-1 border-2 border-[#EDEAE2]/35 bg-transparent px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#EDEAE2] transition-colors hover:border-[#38e0ff] hover:text-[#38e0ff]"
+                >
+                  Case Study
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </RevealOnScroll>
+        ))}
+      </div>
     </section>
   );
 }
