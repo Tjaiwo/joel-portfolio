@@ -51,15 +51,15 @@ function isValidFilter(value: string | null): value is FilterValue {
 function StatusTag({ project }: { project: CatalogProject }) {
   if (project.category === "lab") {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] border border-[var(--obsidian-rule)] bg-[var(--obsidian)]/90 text-[var(--obsidian-accent)] font-mono text-[10px] uppercase tracking-[0.1em]">
-        <span className="w-1.5 h-1.5 rounded-full bg-[var(--obsidian-accent)]" aria-hidden="true" />
+      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 border-2 border-[var(--border)] bg-[#0A0A0A] text-[#38e0ff] font-mono text-[10px] font-bold uppercase tracking-[0.12em]">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#38e0ff]" aria-hidden="true" />
         R&amp;D Lab
       </span>
     );
   }
   if (!project.featured) {
     return (
-      <span className="inline-flex items-center px-2.5 py-1 rounded-[2px] border border-[var(--border)] bg-[var(--background)]/92 text-[var(--muted-foreground)] font-mono text-[10px] uppercase tracking-[0.1em]">
+      <span className="inline-flex items-center px-2 py-0.5 border-2 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] font-mono text-[10px] font-bold uppercase tracking-[0.12em]">
         Archived
       </span>
     );
@@ -277,11 +277,12 @@ function CategorySection({
       aria-labelledby={`heading-${meta.id}`}
       className="scroll-mt-24 space-y-8"
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[var(--border-strong)]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b-4 border-[var(--border)]">
         <div>
           <h2
             id={`heading-${meta.id}`}
-            className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.025em] leading-[1.06] text-[var(--foreground)]"
+            className="text-3xl sm:text-5xl font-normal uppercase tracking-[0.025em] leading-none text-[var(--foreground)]"
+            style={{ fontFamily: "var(--font-manga-heading)" }}
           >
             {meta.label}
           </h2>
@@ -290,7 +291,7 @@ function CategorySection({
           </p>
         </div>
 
-        <span className="self-start sm:self-end shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--muted-foreground)] tabular-nums">
+        <span className="self-start sm:self-end shrink-0 px-3 py-1 border-2 border-[var(--border)] bg-[#0A0A0A] text-[#FAFAF8] font-mono text-xs font-bold uppercase tracking-[0.1em] tabular-nums shadow-[3px_3px_0_var(--primary)]">
           {String(items.length).padStart(2, "0")} {items.length === 1 ? "project" : "projects"}
         </span>
       </div>
@@ -408,10 +409,10 @@ export function ArchiveCatalog({ projects }: { projects: CatalogProject[] }) {
                 tabIndex={active ? 0 : -1}
                 onClick={() => selectFilter(opt.id)}
                 onKeyDown={(e) => handleFilterKeyDown(e, idx)}
-                className={`inline-flex items-center gap-2 min-h-[38px] px-3.5 py-1.5 rounded-[2px] border text-xs font-medium cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-2 min-h-[40px] px-3.5 py-1.5 border-[3px] border-[var(--border)] font-mono text-[11px] font-bold uppercase tracking-[0.07em] cursor-pointer transition-all ${
                   active
-                    ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
-                    : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:border-[var(--foreground)] hover:text-[var(--foreground)]"
+                    ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[4px_4px_0_var(--border)] -translate-x-px -translate-y-px"
+                    : "bg-[var(--card)] text-[var(--foreground)] shadow-[3px_3px_0_var(--border)] hover:bg-[var(--foreground)] hover:text-[var(--background)]"
                 }`}
               >
                 <span>{opt.label}</span>
@@ -426,15 +427,15 @@ export function ArchiveCatalog({ projects }: { projects: CatalogProject[] }) {
         <div
           role="group"
           aria-label="Display mode"
-          className="inline-flex self-start lg:self-auto items-center border border-[var(--border)] bg-[var(--card)] rounded-[2px] p-0.5 text-xs font-medium"
+          className="inline-flex self-start lg:self-auto items-center border-[3px] border-[var(--border)] bg-[var(--card)] shadow-[3px_3px_0_var(--border)] p-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.07em]"
         >
           <button
             type="button"
             aria-pressed={mode === "cards"}
             onClick={() => setMode("cards")}
-            className={`inline-flex items-center gap-1.5 min-h-[32px] px-3 py-1 rounded-[1px] cursor-pointer transition-colors ${
+            className={`inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 cursor-pointer transition-colors ${
               mode === "cards"
-                ? "bg-[var(--foreground)] text-[var(--background)]"
+                ? "bg-[#0A0A0A] text-[#FAFAF8]"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             }`}
           >
@@ -445,9 +446,9 @@ export function ArchiveCatalog({ projects }: { projects: CatalogProject[] }) {
             type="button"
             aria-pressed={mode === "index"}
             onClick={() => setMode("index")}
-            className={`inline-flex items-center gap-1.5 min-h-[32px] px-3 py-1 rounded-[1px] cursor-pointer transition-colors ${
+            className={`inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 cursor-pointer transition-colors ${
               mode === "index"
-                ? "bg-[var(--foreground)] text-[var(--background)]"
+                ? "bg-[#0A0A0A] text-[#FAFAF8]"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             }`}
           >
@@ -474,18 +475,19 @@ export function ArchiveCatalog({ projects }: { projects: CatalogProject[] }) {
 
       {/* Index View (kept mounted for hover preview binding) */}
       <div hidden={mode !== "index"} className="project-view-panel">
-        <div className="relative overflow-hidden border border-[var(--obsidian-rule)] bg-[var(--obsidian)] text-[var(--obsidian-ink)] rounded-[2px]">
-          <div className="flex items-center justify-between gap-2 px-5 sm:px-7 py-3.5 bg-[var(--obsidian-surface)] border-b border-[var(--obsidian-rule)]">
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--obsidian-ink)]">
+        <div className="relative overflow-hidden border-4 border-[var(--border)] bg-[var(--obsidian)] text-[var(--obsidian-ink)] shadow-[8px_8px_0_var(--primary)]">
+          <div className="halftone-dark" aria-hidden="true" />
+          <div className="relative z-10 flex items-center justify-between gap-2 px-5 sm:px-7 py-3 bg-[var(--primary)] text-[var(--primary-foreground)] border-b-4 border-[var(--obsidian-rule)]">
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.14em]">
               {filter === "all" ? "Complete Archive" : getProjectCategoryMeta(filter).label}
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--obsidian-accent)] tabular-nums">
+            <span className="px-2.5 py-0.5 bg-[#0A0A0A] border-2 border-[var(--obsidian-rule)] font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--obsidian-ink)] tabular-nums">
               {String(filteredProjects.length).padStart(2, "0")}{" "}
               {filteredProjects.length === 1 ? "entry" : "entries"}
             </span>
           </div>
 
-          <div className="index-table-wrap p-4 sm:p-7">
+          <div className="index-table-wrap relative z-10 p-4 sm:p-7">
             <div
               className="hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.25fr)_minmax(0,1.35fr)_56px_minmax(0,1.5fr)_24px] gap-4 pb-3 border-b border-[var(--obsidian-rule)] font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--obsidian-muted)]"
               aria-hidden="true"
@@ -510,7 +512,7 @@ export function ArchiveCatalog({ projects }: { projects: CatalogProject[] }) {
                       data-preview={cs.cardImage}
                       className="group editorial-row-link grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,2fr)_minmax(0,1.25fr)_minmax(0,1.35fr)_56px_minmax(0,1.5fr)_24px] items-center gap-x-4 gap-y-1 py-4 min-h-[52px] border-b border-[var(--obsidian-rule)] px-3 -mx-3 rounded-[2px]"
                     >
-                      <span className="font-serif text-lg tracking-[-0.015em] text-[var(--obsidian-ink)] group-hover:text-[var(--obsidian-accent)] transition-colors flex flex-wrap items-center gap-2">
+                      <span className="text-base uppercase tracking-[0.03em] text-[var(--obsidian-ink)] group-hover:text-[#FAFAF8] transition-colors flex flex-wrap items-center gap-2" style={{ fontFamily: "var(--font-manga-heading)" }}>
                         <span>{cs.title}</span>
                         {cs.category === "lab" ? (
                           <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--obsidian-accent)]">

@@ -102,8 +102,8 @@ export default function ArchivePage() {
         <div className="mb-12 lg:mb-14 pb-10 border-b border-[var(--border)] flex flex-col lg:flex-row lg:items-end justify-between gap-8">
           <div className="max-w-2xl">
             <h1
-              className="font-serif font-normal tracking-[-0.035em] leading-[0.98] text-[var(--foreground)] mb-4"
-              style={{ fontSize: "clamp(2.6rem, 6vw, 4.75rem)" }}
+              className="uppercase tracking-[0.025em] leading-[0.95] text-[var(--foreground)] mb-4"
+              style={{ fontFamily: "var(--font-manga-heading)", fontSize: "clamp(2.85rem, 6.2vw, 5rem)" }}
             >
               Project <em className="text-[var(--primary)]">archive.</em>
             </h1>
@@ -112,18 +112,18 @@ export default function ArchivePage() {
             </p>
           </div>
 
-          <dl className="grid grid-cols-2 sm:grid-cols-4 border-t border-l border-[var(--border)] shrink-0">
+          <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
             {PROJECT_CATEGORIES.map((cat) => {
               const count = CASE_STUDIES.filter((cs) => cs.projectCategory === cat.id).length;
               return (
                 <div
                   key={cat.id}
-                  className="border-r border-b border-[var(--border)] bg-[var(--card)] px-4 py-3"
+                  className="border-[3px] border-[var(--border)] bg-[var(--card)] px-4 py-3 shadow-[4px_4px_0_var(--border)]"
                 >
-                  <dd className="font-serif text-2xl font-normal leading-none tabular-nums text-[var(--foreground)]">
+                  <dd className="text-2xl font-normal leading-none tabular-nums text-[var(--foreground)]" style={{ fontFamily: "var(--font-manga-heading)" }}>
                     {String(count).padStart(2, "0")}
                   </dd>
-                  <dt className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] whitespace-nowrap">
+                  <dt className="mt-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--muted-foreground)] whitespace-nowrap">
                     {cat.shortLabel}
                   </dt>
                 </div>

@@ -56,16 +56,17 @@ export function AetherLabFeature() {
   return (
     <section
       id="playable-lab"
-      className="bg-[var(--obsidian)] text-[var(--obsidian-ink)] border-y border-[var(--obsidian-rule)]"
+      className="relative isolate overflow-hidden bg-[var(--obsidian)] text-[var(--obsidian-ink)] border-y-4 border-[var(--border)]"
       aria-label="Playable R&D Engineering Lab"
     >
-      <div className="lp-section">
+      <div className="halftone-dark" aria-hidden="true" />
+      <div className="lp-section relative z-10">
         <div className="flex flex-wrap items-end justify-between gap-6 mb-10 lg:mb-12">
           <div className="max-w-2xl">
             <RevealText
               as="h2"
-              className="font-serif font-normal tracking-[-0.03em] leading-[1.03] text-[var(--obsidian-ink)] mb-3"
-              style={{ fontSize: "clamp(2.15rem, 4.4vw, 3.6rem)" }}
+              className="uppercase tracking-[0.025em] leading-[1] text-[var(--obsidian-ink)] mb-3"
+              style={{ fontFamily: "var(--font-manga-heading)", fontSize: "clamp(2.25rem, 4.6vw, 3.85rem)" }}
             >
               Built from scratch.{" "}
               <em className="text-[var(--obsidian-accent)]">Playable now.</em>
@@ -85,9 +86,9 @@ export function AetherLabFeature() {
         </div>
 
         {/* Flagship Lab Feature */}
-        <RevealOnScroll className="border border-[var(--obsidian-rule)] bg-[var(--obsidian-surface)] rounded-[2px] overflow-hidden">
+        <RevealOnScroll className="border-4 border-[var(--obsidian-rule)] bg-[var(--obsidian-surface)] shadow-[8px_8px_0_var(--primary)] overflow-hidden">
           <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-            <div className="flex flex-col border-b lg:border-b-0 lg:border-r border-[var(--obsidian-rule)]">
+            <div className="flex flex-col border-b-4 lg:border-b-0 lg:border-r-4 border-[var(--obsidian-rule)]">
               <a
                 href={LIVE_URL}
                 target="_blank"
@@ -147,8 +148,8 @@ export function AetherLabFeature() {
                   <span className="text-[var(--obsidian-muted)]">Rust · WASM · WebGPU · WGSL</span>
                 </div>
 
-                <h3 className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.025em] leading-[1.06] text-[var(--obsidian-ink)] mb-4">
-                  AETHER-VOX / <em className="text-[var(--obsidian-accent)]">AETHER-RUN</em>
+                <h3 className="text-3xl sm:text-4xl font-normal uppercase tracking-[0.03em] leading-[1.02] text-[var(--obsidian-ink)] mb-4" style={{ fontFamily: "var(--font-manga-heading)" }}>
+                  AETHER-VOX / <em className="text-[#38e0ff]">AETHER-RUN</em>
                 </h3>
 
                 <p className="text-sm sm:text-[15px] leading-relaxed text-[var(--obsidian-muted)] mb-7">
@@ -196,13 +197,13 @@ export function AetherLabFeature() {
           {COMPANION_LABS.map((lab) => (
             <RevealOnScroll
               key={lab.slug}
-              className="group flex flex-col border border-[var(--obsidian-rule)] bg-[var(--obsidian-surface)] rounded-[2px] overflow-hidden"
+              className="group flex flex-col border-4 border-[var(--obsidian-rule)] bg-[var(--obsidian-surface)] shadow-[6px_6px_0_var(--primary)] overflow-hidden transition-transform duration-150 hover:-translate-x-0.5 hover:-translate-y-0.5"
             >
               <a
                 href={lab.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="relative block overflow-hidden bg-[#0A0B0D] aspect-[16/9] border-b border-[var(--obsidian-rule)]"
+                className="relative block overflow-hidden bg-[#0A0B0D] aspect-[16/9] border-b-4 border-[var(--obsidian-rule)]"
                 aria-label={`Launch ${lab.title} live demo`}
               >
                 <Image
@@ -226,7 +227,7 @@ export function AetherLabFeature() {
                     <span className="text-[var(--obsidian-muted)]">{lab.stack}</span>
                   </div>
 
-                  <h3 className="font-serif text-2xl sm:text-3xl font-normal tracking-[-0.02em] leading-[1.12] text-[var(--obsidian-ink)] mb-3">
+                  <h3 className="text-2xl sm:text-3xl font-normal uppercase tracking-[0.03em] leading-[1.08] text-[var(--obsidian-ink)] mb-3" style={{ fontFamily: "var(--font-manga-heading)" }}>
                     {lab.title}
                   </h3>
 

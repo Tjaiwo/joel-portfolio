@@ -174,31 +174,31 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
             type="button"
             onClick={openFromDesktopPill}
             aria-label="Open command palette"
-            className="btn-secondary !px-3 !py-2 !gap-2 min-h-[38px] font-mono text-[11px]"
+            className="btn-secondary !px-3 !py-1.5 !gap-2 min-h-[40px] font-mono text-[11px]"
           >
-            <Search size={13} className="text-[var(--muted-foreground)]" aria-hidden="true" />
+            <Search size={13} aria-hidden="true" />
             {platform === "mac" && (
               <span className="flex items-center gap-1">
-                <kbd className="px-1.5 py-0.5 text-[10px] leading-none border border-[var(--border)] bg-[var(--background)] rounded-[2px]">
+                <kbd className="px-1.5 py-0.5 text-[10px] leading-none border-2 border-current/45">
                   ⌘
                 </kbd>
-                <kbd className="px-1.5 py-0.5 text-[10px] leading-none border border-[var(--border)] bg-[var(--background)] rounded-[2px]">
+                <kbd className="px-1.5 py-0.5 text-[10px] leading-none border-2 border-current/45">
                   K
                 </kbd>
               </span>
             )}
             {platform === "other" && (
               <span className="flex items-center gap-1">
-                <kbd className="px-1.5 py-0.5 text-[10px] leading-none border border-[var(--border)] bg-[var(--background)] rounded-[2px]">
+                <kbd className="px-1.5 py-0.5 text-[10px] leading-none border-2 border-current/45">
                   Ctrl
                 </kbd>
-                <kbd className="px-1.5 py-0.5 text-[10px] leading-none border border-[var(--border)] bg-[var(--background)] rounded-[2px]">
+                <kbd className="px-1.5 py-0.5 text-[10px] leading-none border-2 border-current/45">
                   K
                 </kbd>
               </span>
             )}
             {platform === "neutral" && (
-              <kbd className="px-1.5 py-0.5 text-[10px] leading-none border border-[var(--border)] bg-[var(--background)] rounded-[2px]">
+              <kbd className="px-1.5 py-0.5 text-[10px] leading-none border-2 border-current/45">
                 K
               </kbd>
             )}
@@ -233,16 +233,15 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="fixed inset-0 z-[100] md:hidden flex flex-col bg-[var(--obsidian)] text-[var(--obsidian-ink)] overflow-y-auto"
           >
-            <div className="flex items-center justify-between px-6 min-h-[68px] py-3 border-b border-[var(--obsidian-rule)]">
+            <div className="halftone-dark" aria-hidden="true" />
+            <div className="relative z-10 flex items-center justify-between px-6 min-h-[68px] py-3 border-b-4 border-[var(--obsidian-rule)]">
               <Link
                 href="/"
                 aria-label="Joel Akinlosotu — Home"
                 onClick={() => setOpen(false)}
                 className="inline-flex items-center gap-3 min-h-[44px]"
               >
-                <span className="inline-flex items-center justify-center w-9 h-9 border border-[var(--obsidian-ink)]/30 bg-[var(--obsidian-ink)] text-[var(--obsidian)] font-serif text-base font-medium rounded-[2px]">
-                  JA
-                </span>
+                <span className="studio-mark-dark">JA</span>
                 <span className="text-sm font-medium text-[var(--obsidian-ink)]">
                   Joel Akinlosotu
                 </span>
@@ -258,7 +257,7 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
               </button>
             </div>
 
-            <div className="flex items-center justify-between gap-2 px-6 py-3 border-b border-[var(--obsidian-rule)] font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--obsidian-muted)]">
+            <div className="relative z-10 flex items-center justify-between gap-2 px-6 py-3 border-b-2 border-dashed border-[var(--obsidian-rule)]/40 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--obsidian-muted)]">
               <span>Index</span>
               <span className="inline-flex items-center gap-2 whitespace-nowrap">
                 <span
@@ -269,7 +268,7 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
               </span>
             </div>
 
-            <nav aria-label="Mobile navigation" className="flex-1 flex flex-col justify-center px-6 py-6">
+            <nav aria-label="Mobile navigation" className="relative z-10 flex-1 flex flex-col justify-center px-6 py-6">
               {MOBILE_NAV_ITEMS.map((item, i) => {
                 const isActive =
                   item.href === "/"
@@ -297,7 +296,7 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
                         <span className="font-mono text-xs tabular-nums text-[var(--obsidian-muted)]">
                           {item.num}
                         </span>
-                        <span className="font-serif text-[2.5rem] leading-none tracking-[-0.03em]">
+                        <span className="text-[2.5rem] leading-none uppercase tracking-[0.03em]" style={{ fontFamily: "var(--font-manga-heading)" }}>
                           {item.label}
                         </span>
                       </span>
@@ -320,7 +319,7 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
               })}
             </nav>
 
-            <div className="px-6 pt-5 pb-7 border-t border-[var(--obsidian-rule)] bg-[var(--obsidian-surface)] space-y-3">
+            <div className="relative z-10 px-6 pt-5 pb-7 border-t-4 border-[var(--obsidian-rule)] bg-[var(--obsidian-surface)] space-y-3">
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}

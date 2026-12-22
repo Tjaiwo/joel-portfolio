@@ -37,9 +37,9 @@ export function IndustriesMarquee() {
   }, []);
 
   return (
-    <section className="relative flex w-full items-stretch bg-[var(--obsidian)] text-[var(--obsidian-ink)] border-y border-[var(--obsidian-rule)] overflow-hidden">
-      <div className="relative z-10 flex items-center bg-[var(--obsidian)] px-6 py-4 md:px-10 shrink-0 border-r border-[var(--obsidian-rule)]">
-        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--obsidian-accent)] whitespace-nowrap">
+    <section className="relative flex w-full items-stretch bg-[var(--primary)] text-[var(--primary-foreground)] border-y-4 border-[var(--border)] overflow-hidden">
+      <div className="relative z-10 flex items-center bg-[#0A0A0A] px-6 py-4 md:px-10 shrink-0 border-r-4 border-[var(--border)]">
+        <span className="font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-[#FAFAF8] whitespace-nowrap">
           Sectors
         </span>
       </div>
@@ -49,11 +49,12 @@ export function IndustriesMarquee() {
           {doubled.map((industry, i) => (
             <span
               key={i}
-              className="flex items-center font-serif text-lg md:text-xl font-normal tracking-[-0.015em] text-[var(--obsidian-ink)]/90 whitespace-nowrap pr-10"
+              className="flex items-center text-lg md:text-xl uppercase tracking-[0.06em] text-[var(--primary-foreground)] whitespace-nowrap pr-10"
+              style={{ fontFamily: "var(--font-manga-heading)" }}
             >
               {industry}
-              <span className="ml-10 text-[var(--obsidian-accent)]/60 font-mono text-xs" aria-hidden="true">
-                ·
+              <span className="ml-10 text-[var(--primary-foreground)]/50 font-mono text-xs" aria-hidden="true">
+                ✦
               </span>
             </span>
           ))}

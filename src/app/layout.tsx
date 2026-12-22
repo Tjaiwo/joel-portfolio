@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { Fraunces, Inter_Tight, JetBrains_Mono } from "next/font/google";
+import { Anton, Fraunces, Inter_Tight, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -23,6 +23,13 @@ import {
   STUDIO_NAME,
   WEBSITE_ID,
 } from "@/lib/seo";
+
+const anton = Anton({
+  variable: "--font-manga-heading",
+  subsets: ["latin"],
+  weight: ["400"],
+  display: "swap",
+});
 
 const fraunces = Fraunces({
   variable: "--font-serif",
@@ -116,7 +123,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${interTight.variable} ${jetbrainsMono.variable}`}
+      className={`${anton.variable} ${fraunces.variable} ${interTight.variable} ${jetbrainsMono.variable}`}
       style={motionCssVars as CSSProperties}
     >
       <body>

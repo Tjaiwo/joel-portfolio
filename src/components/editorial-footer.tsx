@@ -8,13 +8,11 @@ export function EditorialFooter() {
   return (
     <footer className="lp-footer">
       <div className="lp-footer-inner">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 pb-14 border-b border-[var(--obsidian-rule)]">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-8 pb-14 border-b-2 border-dashed border-[var(--obsidian-rule)]/35">
           <div className="md:col-span-5">
             <Link href="/" className="inline-flex items-center gap-3 mb-5 group">
-              <span className="inline-flex items-center justify-center w-9 h-9 border border-[var(--obsidian-ink)]/25 bg-[var(--obsidian-ink)] text-[var(--obsidian)] font-serif text-base font-medium rounded-[2px] group-hover:bg-[var(--obsidian-accent)] group-hover:border-[var(--obsidian-accent)] transition-colors">
-                JA
-              </span>
-              <span className="font-serif text-xl tracking-[-0.02em] text-[var(--obsidian-ink)]">
+              <span className="studio-mark-dark">JA</span>
+              <span className="text-xl uppercase tracking-[0.04em] text-[var(--obsidian-ink)]" style={{ fontFamily: "var(--font-manga-heading)" }}>
                 Joel Akinlosotu
               </span>
             </Link>

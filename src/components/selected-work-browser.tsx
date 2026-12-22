@@ -88,7 +88,7 @@ function FeaturedCard({
           {...(index >= 3 ? { loading: "lazy" } : {})}
           className="lp-card-image"
         />
-        <span className="absolute top-3.5 left-3.5 z-10 pointer-events-none px-2.5 py-1 bg-[var(--background)]/92 backdrop-blur-sm border border-[var(--border)] rounded-[2px] font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--foreground)]">
+        <span className="absolute top-3 left-3 z-10 pointer-events-none px-2 py-0.5 bg-[#0A0A0A] border-2 border-[var(--border)] font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#FAFAF8]">
           {cat.shortLabel}
         </span>
       </a>
@@ -149,7 +149,7 @@ function FeaturedSpotlightCard({ project }: { project: SelectedWorkItem }) {
         href={project.liveUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="lp-card-media relative block overflow-hidden lg:border-b-0 lg:border-r lg:border-[var(--border)]"
+        className="lp-card-media relative block overflow-hidden lg:border-b-0 lg:border-r-4 lg:border-[var(--border)]"
       >
         <Image
           src={project.cardImage}
@@ -157,9 +157,9 @@ function FeaturedSpotlightCard({ project }: { project: SelectedWorkItem }) {
           width={project.cardWidth}
           height={project.cardHeight}
           sizes="(max-width: 1024px) 100vw, 55vw"
-          className="w-full h-full min-h-[240px] lg:min-h-[340px] aspect-[16/10] lg:aspect-auto object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+          className="w-full h-full min-h-[240px] lg:min-h-[340px] aspect-[16/10] lg:aspect-auto object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.04]"
         />
-        <span className="absolute top-3.5 left-3.5 z-10 pointer-events-none px-2.5 py-1 bg-[var(--background)]/92 backdrop-blur-sm border border-[var(--border)] rounded-[2px] font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--foreground)]">
+        <span className="absolute top-3 left-3 z-10 pointer-events-none px-2 py-0.5 bg-[#0A0A0A] border-2 border-[var(--border)] font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[#FAFAF8]">
           {cat.shortLabel}
         </span>
       </a>
@@ -386,10 +386,10 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(btn.id)}
-                className={`inline-flex items-center gap-2 min-h-[36px] px-3.5 py-1.5 rounded-[2px] border text-xs font-medium cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-2 min-h-[38px] px-3.5 py-1.5 border-[3px] border-[var(--border)] font-mono text-[11px] font-bold uppercase tracking-[0.07em] cursor-pointer transition-all ${
                   active
-                    ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
-                    : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:border-[var(--foreground)] hover:text-[var(--foreground)]"
+                    ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[4px_4px_0_var(--border)] -translate-x-px -translate-y-px"
+                    : "bg-[var(--card)] text-[var(--foreground)] shadow-[3px_3px_0_var(--border)] hover:bg-[var(--foreground)] hover:text-[var(--background)]"
                 }`}
               >
                 <span>{btn.label}</span>
@@ -402,7 +402,7 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
 
           <a
             href="#playable-lab"
-            className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-[2px] border border-[var(--border)]/70 bg-transparent text-xs font-medium text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
+            className="inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 border-2 border-dashed border-[var(--border)] bg-transparent font-mono text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
           >
             <span>R&amp;D Lab</span>
             <span className="font-mono text-[10px] tabular-nums opacity-70">03</span>
@@ -413,7 +413,7 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
         <div
           role="tablist"
           aria-label="Project view"
-          className="inline-flex self-start lg:self-auto items-center border border-[var(--border)] bg-[var(--card)] rounded-[2px] p-0.5 text-xs font-medium"
+          className="inline-flex self-start lg:self-auto items-center border-[3px] border-[var(--border)] bg-[var(--card)] shadow-[3px_3px_0_var(--border)] p-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.07em]"
         >
           {visibleTabs.map((tab, i) => {
             const active = view === tab.id;
@@ -431,9 +431,9 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
                 tabIndex={active ? 0 : -1}
                 onClick={() => selectView(tab.id)}
                 onKeyDown={(e) => handleViewKeyDown(e, i)}
-                className={`min-h-[32px] px-3.5 py-1 rounded-[1px] cursor-pointer transition-colors ${
+                className={`min-h-[34px] px-3.5 py-1 cursor-pointer transition-colors ${
                   active
-                    ? "bg-[var(--foreground)] text-[var(--background)]"
+                    ? "bg-[#0A0A0A] text-[#FAFAF8]"
                     : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 }`}
               >
@@ -548,18 +548,19 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
         hidden={view !== "index"}
         className="project-view-panel"
       >
-        <div className="relative overflow-hidden border border-[var(--obsidian-rule)] bg-[var(--obsidian)] text-[var(--obsidian-ink)] rounded-[2px]">
-          <div className="flex items-center justify-between gap-2 px-5 sm:px-7 py-3.5 bg-[var(--obsidian-surface)] border-b border-[var(--obsidian-rule)]">
-            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--obsidian-ink)]">
+        <div className="relative overflow-hidden border-4 border-[var(--border)] bg-[var(--obsidian)] text-[var(--obsidian-ink)] shadow-[8px_8px_0_var(--primary)]">
+          <div className="halftone-dark" aria-hidden="true" />
+          <div className="relative z-10 flex items-center justify-between gap-2 px-5 sm:px-7 py-3 bg-[var(--primary)] text-[var(--primary-foreground)] border-b-4 border-[var(--obsidian-rule)]">
+            <span className="font-mono text-xs font-bold uppercase tracking-[0.14em]">
               {activeCategoryMeta ? activeCategoryMeta.label : "Project Index"}
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--obsidian-accent)] tabular-nums">
+            <span className="px-2.5 py-0.5 bg-[#0A0A0A] border-2 border-[var(--obsidian-rule)] font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[var(--obsidian-ink)] tabular-nums">
               {String(filtered.length).padStart(2, "0")}{" "}
               {filtered.length === 1 ? "entry" : "entries"}
             </span>
           </div>
 
-          <div className="index-table-wrap p-4 sm:p-7">
+          <div className="index-table-wrap relative z-10 p-4 sm:p-7">
             <div
               className="hidden md:grid md:grid-cols-[minmax(0,1.9fr)_minmax(0,1.15fr)_minmax(0,1.3fr)_56px_minmax(0,1.5fr)_24px] gap-4 pb-3 border-b border-[var(--obsidian-rule)] font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--obsidian-muted)]"
               aria-hidden="true"
@@ -583,7 +584,7 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
                       data-preview={cs.cardImage}
                       className="group editorial-row-link grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,1.9fr)_minmax(0,1.15fr)_minmax(0,1.3fr)_56px_minmax(0,1.5fr)_24px] items-center gap-x-4 gap-y-1 py-4 min-h-[52px] border-b border-[var(--obsidian-rule)] px-3 -mx-3 rounded-[2px]"
                     >
-                      <span className="font-serif text-lg tracking-[-0.015em] text-[var(--obsidian-ink)] group-hover:text-[var(--obsidian-accent)] transition-colors">
+                      <span className="text-base uppercase tracking-[0.03em] text-[var(--obsidian-ink)] group-hover:text-[#FAFAF8] transition-colors" style={{ fontFamily: "var(--font-manga-heading)" }}>
                         {cs.title}
                       </span>
                       <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--obsidian-accent)] col-span-2 md:col-span-1">

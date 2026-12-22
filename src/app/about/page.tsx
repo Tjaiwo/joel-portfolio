@@ -127,28 +127,35 @@ export default function AboutPage() {
       <JsonLd schema={aboutBreadcrumbSchema} />
 
       {/* Opening Statement */}
-      <section className="lp-section">
-        <div className="max-w-5xl">
-          <h1
-            className="font-serif font-normal tracking-[-0.032em] leading-[1.04] text-[var(--foreground)]"
-            style={{ fontSize: "clamp(2.4rem, 5.2vw, 4.4rem)" }}
-          >
-            More than a freelance developer — an independent{" "}
-            <em className="text-[var(--primary)]">digital studio</em> building fast, reliable websites for growing brands.
-          </h1>
-          <div className="mt-9 flex flex-wrap gap-3.5">
-            <Link href="/contact" className="btn-primary">
-              Work with me <ArrowRight size={15} aria-hidden="true" />
-            </Link>
-            <Link href="/archive" className="btn-secondary">
-              Browse 14 shipped builds
-            </Link>
+      <section className="relative isolate overflow-hidden">
+        <div className="anime-focus-lines" aria-hidden="true" />
+        <div className="halftone" aria-hidden="true" />
+        <div className="lp-section relative z-10">
+          <div className="max-w-5xl">
+            <h1
+              className="uppercase tracking-[0.025em] leading-[0.98] text-[var(--foreground)]"
+              style={{ fontFamily: "var(--font-manga-heading)", fontSize: "clamp(2.5rem, 5.4vw, 4.65rem)" }}
+            >
+              More than a freelance developer — an independent{" "}
+              <span className="inline-flex items-center mx-1 px-3 py-1 border-[3px] border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[4px_4px_0_var(--border)] align-middle -translate-y-1 text-[0.72em]">
+                digital studio
+              </span>{" "}
+              building fast, reliable websites for growing brands.
+            </h1>
+            <div className="mt-9 flex flex-wrap gap-3.5">
+              <Link href="/contact" className="btn-primary">
+                Work with me <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+              <Link href="/archive" className="btn-secondary">
+                Browse 14 shipped builds
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Portrait + Bio */}
-      <section className="border-t border-[var(--border)] bg-[var(--secondary)]/45">
+      <section className="border-t-4 border-[var(--border)] bg-[var(--secondary)]">
         <div className="lp-section">
           <div className="grid grid-cols-12 gap-10 lg:gap-16 items-start">
             <div className="col-span-12 md:col-span-5 lg:col-span-4">
@@ -235,7 +242,7 @@ export default function AboutPage() {
       </section>
 
       {/* Experience */}
-      <section data-about-experience="true" className="border-t border-[var(--border)] bg-[var(--secondary)]/45">
+      <section data-about-experience="true" className="border-t-4 border-[var(--border)] bg-[var(--secondary)]">
         <div className="lp-section">
           <div className="mb-12 max-w-2xl">
             <RevealText as="h2" className="lp-heading !mb-0">
@@ -306,7 +313,7 @@ export default function AboutPage() {
       </section>
 
       {/* Skills */}
-      <section data-about-skills="true" className="border-t border-[var(--border)] bg-[var(--secondary)]/45">
+      <section data-about-skills="true" className="border-t-4 border-[var(--border)] bg-[var(--secondary)]">
         <div className="lp-section">
           <div className="mb-12 max-w-2xl">
             <RevealText as="h2" className="lp-heading !mb-0">
@@ -334,12 +341,13 @@ export default function AboutPage() {
       </section>
 
       {/* Closing CTA */}
-      <section className="bg-[var(--obsidian)] text-[var(--obsidian-ink)] border-t border-[var(--obsidian-rule)]">
-        <div className="lp-section flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+      <section className="relative isolate overflow-hidden bg-[var(--obsidian)] text-[var(--obsidian-ink)] border-t-4 border-[var(--border)]">
+        <div className="halftone-dark" aria-hidden="true" />
+        <div className="lp-section relative z-10 flex flex-col sm:flex-row sm:items-end justify-between gap-8">
           <RevealText
             as="h2"
-            className="font-serif font-normal tracking-[-0.03em] leading-[1.02] text-[var(--obsidian-ink)] max-w-[14ch]"
-            style={{ fontSize: "clamp(2.25rem, 5vw, 4rem)" }}
+            className="uppercase tracking-[0.025em] leading-[0.98] text-[var(--obsidian-ink)] max-w-[14ch]"
+            style={{ fontFamily: "var(--font-manga-heading)", fontSize: "clamp(2.4rem, 5.2vw, 4.25rem)" }}
           >
             Available for <em className="text-[var(--obsidian-accent)]">freelance work.</em>
           </RevealText>

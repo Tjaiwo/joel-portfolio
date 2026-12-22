@@ -41,7 +41,8 @@ export function Testimonials() {
             <div>
               <span
                 aria-hidden="true"
-                className="block font-serif text-5xl leading-[0.7] text-[var(--primary)] mb-5 select-none"
+                className="block text-6xl leading-[0.65] text-[var(--primary)] mb-4 select-none"
+                style={{ fontFamily: "var(--font-manga-heading)" }}
               >
                 “
               </span>

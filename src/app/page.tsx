@@ -136,7 +136,7 @@ export default function Page() {
       <Testimonials />
 
       {/* FAQ Index */}
-      <section className="border-t border-[var(--border)] bg-[var(--secondary)]/65" aria-label="Frequently asked questions">
+      <section className="border-t-4 border-[var(--border)] bg-[var(--secondary)]" aria-label="Frequently asked questions">
         <div className="lp-section">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
             <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
@@ -148,26 +148,26 @@ export default function Page() {
               </p>
               <Link
                 href="/contact"
-                className="btn-secondary !py-2.5 !px-4 text-xs"
+                className="btn-secondary !py-2.5 !px-4 text-sm"
               >
                 Send a project brief <ArrowRight size={13} aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="lg:col-span-8 border-t border-[var(--border-strong)]">
+            <div className="lg:col-span-8 space-y-5">
               {FAQ_ITEMS.map((item, i) => (
                 <article
                   key={item.question}
-                  className="py-7 sm:py-8 border-b border-[var(--border)] grid grid-cols-1 sm:grid-cols-[48px_minmax(0,1fr)] gap-3 sm:gap-5"
+                  className="editorial-panel p-6 sm:p-8 grid grid-cols-1 sm:grid-cols-[44px_minmax(0,1fr)] gap-3 sm:gap-5"
                 >
-                  <span className="font-mono text-xs tabular-nums text-[var(--primary)] pt-1.5">
+                  <span className="font-mono text-xs font-bold tabular-nums text-[var(--primary)] pt-1">
                     0{i + 1}
                   </span>
                   <div>
-                    <h3 className="font-serif text-xl sm:text-2xl font-normal tracking-[-0.02em] leading-[1.22] text-[var(--foreground)] mb-3">
+                    <h3 className="text-xl sm:text-2xl font-normal uppercase tracking-[0.03em] leading-[1.15] text-[var(--foreground)] mb-3" style={{ fontFamily: "var(--font-manga-heading)" }}>
                       {item.question}
                     </h3>
-                    <p className="text-sm sm:text-[15px] text-[var(--muted-foreground)] leading-[1.68] max-w-[65ch]">
+                    <p className="text-sm sm:text-[15px] text-[var(--muted-foreground)] leading-[1.65] max-w-[65ch]">
                       {item.answer}
                     </p>
                   </div>
@@ -179,22 +179,15 @@ export default function Page() {
       </section>
 
       {/* Closing CTA band */}
-      <section className="relative overflow-hidden bg-[var(--obsidian)] text-[var(--obsidian-ink)] border-t border-[var(--obsidian-rule)]">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-45"
-          style={{
-            background:
-              "radial-gradient(ellipse 65% 55% at 50% 100%, rgba(181, 53, 36, 0.24), transparent 70%)",
-          }}
-        />
+      <section className="relative isolate overflow-hidden bg-[var(--obsidian)] text-[var(--obsidian-ink)] border-t-4 border-[var(--border)]">
+        <div className="halftone-dark" aria-hidden="true" />
         <div className="lp-section relative z-10 text-center">
           <RevealText
             as="h2"
-            className="font-serif font-normal tracking-[-0.035em] leading-[0.98] text-[var(--obsidian-ink)] mx-auto max-w-[14ch] mb-6"
-            style={{ fontSize: "clamp(2.6rem, 6vw, 5.2rem)" }}
+            className="uppercase tracking-[0.025em] leading-[0.95] text-[var(--obsidian-ink)] mx-auto max-w-[14ch] mb-6"
+            style={{ fontFamily: "var(--font-manga-heading)", fontSize: "clamp(2.75rem, 6.2vw, 5.4rem)" }}
           >
-            Have a project <em>in mind?</em>
+            Have a project <em className="text-[var(--obsidian-accent)]">in mind?</em>
           </RevealText>
           <p className="text-base text-[var(--obsidian-muted)] max-w-[46ch] mx-auto mb-10 leading-relaxed">
             Available for freelance WordPress and Next.js work worldwide. Share your goals and I&apos;ll respond within 24 hours.

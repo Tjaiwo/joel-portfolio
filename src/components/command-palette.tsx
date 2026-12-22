@@ -112,19 +112,26 @@ export default function CommandPalette({
           initial={{ opacity: 0, y: -12, scale: 0.985 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: durations.fast, ease: easings.editorial }}
-          className="pointer-events-auto relative z-10 w-full max-w-[680px] mx-auto max-h-[min(78vh,620px)] flex flex-col border border-[var(--obsidian-rule)] bg-[var(--obsidian)]/96 text-[var(--obsidian-ink)] rounded-[4px] shadow-[0_32px_90px_-24px_rgba(0,0,0,0.75)] overflow-hidden"
+          className="pointer-events-auto relative z-10 w-full max-w-[680px] mx-auto max-h-[min(78vh,620px)] flex flex-col border-4 border-[var(--obsidian-rule)] bg-[var(--obsidian)] text-[var(--obsidian-ink)] shadow-[8px_8px_0_var(--primary)] overflow-hidden"
         >
+          {/* Top bar */}
+          <div className="flex items-center justify-between gap-2 px-5 py-2.5 bg-[var(--primary)] text-[var(--primary-foreground)] border-b-4 border-[var(--obsidian-rule)] font-mono text-[11px] font-bold uppercase tracking-[0.14em]">
+            <span>Command Menu</span>
+            <span>Quick Navigation</span>
+          </div>
+
           {/* Search Input */}
-          <div className="flex items-center gap-3.5 px-5 py-4 border-b border-[var(--obsidian-rule)] bg-[var(--obsidian-surface)]">
-            <Search size={18} className="text-[var(--obsidian-accent)] shrink-0" aria-hidden="true" />
+          <div className="flex items-center gap-3.5 px-5 py-4 border-b-4 border-[var(--obsidian-accent)] bg-[var(--obsidian-surface)]">
+            <Search size={20} className="text-[var(--obsidian-accent)] shrink-0" aria-hidden="true" />
             <Command.Input
-              placeholder="Search projects, pages, or actions…"
-              className="w-full bg-transparent text-base sm:text-lg font-sans text-[var(--obsidian-ink)] placeholder:text-[var(--obsidian-muted)] focus:outline-none"
+              placeholder="SEARCH PROJECTS, PAGES, OR ACTIONS..."
+              className="w-full bg-transparent text-2xl sm:text-3xl uppercase tracking-[0.025em] text-[var(--obsidian-ink)] placeholder:text-[var(--obsidian-muted)] focus:outline-none"
+              style={{ fontFamily: "var(--font-manga-heading)" }}
             />
             <button
               type="button"
               onClick={closeAndRestoreFocus}
-              className="px-2 py-1 border border-[var(--obsidian-rule)] rounded-[2px] font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--obsidian-muted)] hover:text-[var(--obsidian-ink)] hover:border-[var(--obsidian-ink)]/40 transition-colors cursor-pointer shrink-0"
+              className="px-3 py-1 border-2 border-[var(--obsidian-rule)] bg-[#0A0A0A] font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--obsidian-ink)] hover:bg-[var(--obsidian-ink)] hover:text-[#0A0A0A] transition-colors cursor-pointer shrink-0"
               aria-label="Close command palette"
             >
               Esc

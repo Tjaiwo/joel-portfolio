@@ -98,7 +98,7 @@ export function HeroParallaxStage() {
   return (
     <div
       ref={stageRef}
-      className="relative isolate flex flex-col justify-between border-t border-[var(--border)] bg-[var(--obsidian)] px-6 py-10 text-[var(--obsidian-ink)] lg:border-t-0 lg:border-l lg:border-[var(--obsidian-rule)] lg:px-12 lg:py-12 overflow-hidden min-h-[460px] lg:min-h-[600px]"
+      className="relative isolate flex flex-col justify-between border-t-4 border-[var(--border)] bg-[var(--obsidian)] px-6 py-10 text-[var(--obsidian-ink)] lg:border-t-0 lg:border-l-4 lg:border-[var(--border)] lg:px-12 lg:py-12 overflow-hidden min-h-[460px] lg:min-h-[600px]"
     >
       {/* Plane 0: Architectural drafting backdrop */}
       <div
@@ -117,15 +117,8 @@ export function HeroParallaxStage() {
         />
       </div>
 
-      {/* Soft gallery vignette */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-[1]"
-        style={{
-          background:
-            "radial-gradient(circle at 50% 45%, rgba(230, 106, 86, 0.08) 0%, rgba(17, 18, 20, 0.18) 48%, rgba(17, 18, 20, 0.72) 100%)",
-        }}
-      />
+      {/* Subtle manga halftone dot overlay */}
+      <div className="halftone-dark z-[1]" aria-hidden="true" />
 
       {/* Top exhibition plate header */}
       <div
@@ -158,15 +151,15 @@ export function HeroParallaxStage() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 will-change-transform"
         >
-          <div className="absolute bottom-2 left-0 sm:left-2 border border-[var(--obsidian-rule)] bg-[var(--obsidian)]/88 backdrop-blur-md px-3.5 py-2.5 rounded-[2px]">
-            <div className="font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--obsidian-accent)] leading-none mb-1.5">
+          <div className="absolute bottom-2 left-0 sm:left-2 border-[3px] border-[var(--obsidian-rule)] bg-[var(--obsidian)]/95 px-3.5 py-2.5 shadow-[5px_5px_0_var(--obsidian-accent)]">
+            <div className="font-mono text-[9px] font-bold uppercase tracking-[0.16em] text-[var(--obsidian-accent)] leading-none mb-1.5">
               Practice
             </div>
             <div className="flex items-baseline gap-2.5">
-              <span className="font-serif text-lg leading-none text-[var(--obsidian-ink)] tracking-[-0.02em]">
+              <span className="text-xl uppercase leading-none text-[var(--obsidian-ink)] tracking-[0.04em]" style={{ fontFamily: "var(--font-manga-heading)" }}>
                 Design &amp; Code
               </span>
-              <span className="font-mono text-[10px] text-[var(--obsidian-muted)]">
+              <span className="font-mono text-[10px] font-bold text-[var(--obsidian-accent)]">
                 [JA]
               </span>
             </div>
@@ -180,7 +173,7 @@ export function HeroParallaxStage() {
 
       {/* Bottom architectural datum rail */}
       <div
-        className="relative z-20 flex items-center justify-between border-t border-[var(--obsidian-rule)] pt-4 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--obsidian-muted)]"
+        className="relative z-20 flex items-center justify-between border-t-2 border-dashed border-[var(--obsidian-rule)]/45 pt-4 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--obsidian-muted)]"
         aria-hidden="true"
       >
         <span>Next.js · WordPress · WebGPU</span>

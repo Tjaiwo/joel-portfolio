@@ -16,16 +16,17 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
   const stack = cs.cardTags.slice(0, 2).join(", ");
 
   return (
-    <section className="relative w-full pt-[68px] md:pt-[76px] border-b border-[var(--border)] bg-[var(--background)]">
-      <div className="mx-auto max-w-6xl px-5 pt-14 pb-12 sm:px-8 lg:px-12 lg:pt-20 lg:pb-16">
-        <div className="flex flex-wrap items-center justify-between gap-4 mb-6 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+    <section className="relative isolate overflow-hidden w-full pt-[68px] md:pt-[76px] border-b-4 border-[var(--border)] bg-[var(--background)]">
+      <div className="halftone" aria-hidden="true" />
+      <div className="relative z-10 mx-auto max-w-6xl px-5 pt-14 pb-12 sm:px-8 lg:px-12 lg:pt-20 lg:pb-16">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6 font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
           <span>Case Study — {cs.meta.industry}</span>
           <span className="tabular-nums">{year}</span>
         </div>
 
         <h1
-          className="font-serif font-normal tracking-[-0.035em] leading-[0.98] text-[var(--foreground)] max-w-4xl"
-          style={{ fontSize: "clamp(2.75rem, 6.8vw, 5.5rem)" }}
+          className="uppercase tracking-[0.025em] leading-[0.94] text-[var(--foreground)] max-w-4xl"
+          style={{ fontFamily: "var(--font-manga-heading)", fontSize: "clamp(3rem, 7.2vw, 6rem)" }}
         >
           {cs.title}
         </h1>
@@ -47,44 +48,44 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
           </div>
         )}
 
-        <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-[var(--border-strong)] pt-7 sm:grid-cols-3 lg:grid-cols-5">
-          <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+        <dl className="mt-12 grid grid-cols-2 gap-6 border-t-4 border-[var(--border)] pt-7 sm:grid-cols-3 lg:grid-cols-5">
+          <div className="border-l-4 border-[var(--primary)] pl-3">
+            <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
               Client
             </dt>
-            <dd className="mt-1.5 text-sm font-medium text-[var(--foreground)]">
+            <dd className="mt-1.5 text-sm font-bold text-[var(--foreground)]">
               {cs.title}
             </dd>
           </div>
-          <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+          <div className="border-l-4 border-[var(--primary)] pl-3">
+            <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
               Role
             </dt>
-            <dd className="mt-1.5 text-sm font-medium text-[var(--foreground)]">
+            <dd className="mt-1.5 text-sm font-bold text-[var(--foreground)]">
               {role}
             </dd>
           </div>
-          <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+          <div className="border-l-4 border-[var(--primary)] pl-3">
+            <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
               Stack
             </dt>
-            <dd className="mt-1.5 text-sm font-medium text-[var(--foreground)]">
+            <dd className="mt-1.5 text-sm font-bold text-[var(--foreground)]">
               {stack}
             </dd>
           </div>
-          <div>
-            <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+          <div className="border-l-4 border-[var(--primary)] pl-3">
+            <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
               Year
             </dt>
-            <dd className="mt-1.5 text-sm font-medium tabular-nums text-[var(--foreground)]">
+            <dd className="mt-1.5 text-sm font-bold tabular-nums text-[var(--foreground)]">
               {year}
             </dd>
           </div>
-          <div className="col-span-2 sm:col-span-1">
-            <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+          <div className="col-span-2 sm:col-span-1 border-l-4 border-[var(--primary)] pl-3">
+            <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
               Duration
             </dt>
-            <dd className="mt-1.5 text-sm font-medium text-[var(--foreground)]">
+            <dd className="mt-1.5 text-sm font-bold text-[var(--foreground)]">
               {cs.meta.duration}
             </dd>
           </div>
@@ -92,7 +93,7 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
       </div>
 
       {/* Exhibition Cover Frame */}
-      <div className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 lg:px-12 lg:pb-20">
+      <div className="relative z-10 mx-auto max-w-6xl px-5 pb-14 sm:px-8 lg:px-12 lg:pb-20">
         <figure className="editorial-image-frame bg-[var(--obsidian)]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

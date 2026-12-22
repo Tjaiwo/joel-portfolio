@@ -109,17 +109,17 @@ export function BeforeAfterSlider({
           </div>
 
           <div
-            className="inline-flex shrink-0 items-center border border-[var(--border)] bg-[var(--card)] rounded-[2px] p-0.5 text-xs font-medium"
+            className="inline-flex shrink-0 items-center border-[3px] border-[var(--border)] bg-[var(--card)] shadow-[3px_3px_0_var(--border)] p-0.5 font-mono text-[11px] font-bold uppercase tracking-[0.06em]"
             role="group"
             aria-label="Comparison view presets"
           >
             <button
               type="button"
               onClick={() => setPosition(100)}
-              className={`px-3 py-1.5 rounded-[1px] transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 transition-colors cursor-pointer ${
                 position >= 95
-                  ? "bg-[var(--foreground)] text-[var(--background)]"
-                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  ? "bg-[#0A0A0A] text-[#FAFAF8]"
+                  : "text-[var(--foreground)] hover:bg-[var(--secondary)]"
               }`}
             >
               {beforeLabel}
@@ -127,10 +127,10 @@ export function BeforeAfterSlider({
             <button
               type="button"
               onClick={() => setPosition(50)}
-              className={`px-3 py-1.5 rounded-[1px] transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 transition-colors cursor-pointer ${
                 position > 40 && position < 60
-                  ? "bg-[var(--foreground)] text-[var(--background)]"
-                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  ? "bg-[#0A0A0A] text-[#FAFAF8]"
+                  : "text-[var(--foreground)] hover:bg-[var(--secondary)]"
               }`}
             >
               50 / 50
@@ -138,10 +138,10 @@ export function BeforeAfterSlider({
             <button
               type="button"
               onClick={() => setPosition(0)}
-              className={`px-3 py-1.5 rounded-[1px] transition-colors cursor-pointer ${
+              className={`px-3 py-1.5 transition-colors cursor-pointer ${
                 position <= 5
                   ? "bg-[var(--primary)] text-[var(--primary-foreground)]"
-                  : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
+                  : "text-[var(--foreground)] hover:bg-[var(--secondary)]"
               }`}
             >
               {afterLabel}
@@ -221,7 +221,7 @@ export function BeforeAfterSlider({
             aria-valuenow={Math.round(position)}
             onKeyDown={handleKeyDown}
             style={{ left: `${position}%`, touchAction: "none" }}
-            className="absolute top-1/2 z-30 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] cursor-ew-resize"
+            className="absolute top-1/2 z-30 flex h-11 w-11 -translate-x-1/2 -translate-y-1/2 items-center justify-center border-[3px] border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-[4px_4px_0_var(--border)] transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--primary)] cursor-ew-resize"
           >
             <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
           </button>

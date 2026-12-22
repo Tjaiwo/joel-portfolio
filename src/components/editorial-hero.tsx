@@ -12,13 +12,15 @@ export function EditorialHero() {
   return (
     <section id="home" className="editorial-hero bg-[var(--background)]">
       <div className="grid grid-cols-1 lg:grid-cols-[1.22fr_0.98fr] w-full items-stretch min-h-[calc(100svh-76px)]">
-        <div className="relative flex flex-col justify-between bg-[var(--background)] px-5 py-16 md:px-12 lg:px-16 xl:px-20 lg:py-20">
-          <div className="hidden lg:flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted-foreground)] pb-8">
+        <div className="relative isolate flex flex-col justify-between bg-[var(--background)] px-5 py-16 md:px-12 lg:px-16 xl:px-20 lg:py-20 overflow-hidden">
+          <div className="anime-focus-lines" aria-hidden="true" />
+          <div className="halftone" aria-hidden="true" />
+          <div className="relative z-10 hidden lg:flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)] pb-8">
             <span>Web Engineering &amp; Design</span>
             <span>Lagos · Worldwide</span>
           </div>
 
-          <div className="my-auto py-4">
+          <div className="relative z-10 my-auto py-4">
             <h1>
               Websites built for people who{" "}
               <em className="text-[var(--primary)]">ship.</em>
@@ -36,13 +38,13 @@ export function EditorialHero() {
             </div>
           </div>
 
-          <dl className="mt-12 pt-7 border-t border-[var(--border)] grid grid-cols-3 gap-6 max-w-lg items-start">
+          <dl className="relative z-10 mt-12 pt-7 border-t-[3px] border-[var(--border)] grid grid-cols-3 gap-6 max-w-lg items-start">
             {HERO_METRICS.map((m) => (
               <div key={m.label} className="flex flex-col">
-                <dd className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.03em] text-[var(--foreground)] tabular-nums leading-none mb-2">
+                <dd className="text-4xl sm:text-5xl font-normal tracking-[0.02em] text-[var(--foreground)] tabular-nums leading-none mb-2" style={{ fontFamily: "var(--font-manga-heading)" }}>
                   {m.value}
                 </dd>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)] leading-snug">
+                <dt className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-[var(--primary)] leading-snug">
                   {m.label}
                 </dt>
               </div>

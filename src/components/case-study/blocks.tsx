@@ -147,46 +147,54 @@ function GalleryBlock({ block }: { block: Extract<CaseStudyBlock, { type: "galle
 
 function QuoteBlock({ block }: { block: Extract<CaseStudyBlock, { type: "quote" }> }) {
   return (
-    <section className="w-full py-6 border-y border-[var(--border-strong)] max-w-4xl">
-      <span
-        aria-hidden="true"
-        className="block font-serif text-6xl leading-[0.65] text-[var(--primary)] select-none mb-4"
-      >
-        “
-      </span>
-      <RevealOnScroll
-        as="blockquote"
-        className="font-serif text-2xl sm:text-3xl font-normal leading-[1.35] tracking-[-0.02em] text-[var(--foreground)]"
-      >
-        {block.text}
-      </RevealOnScroll>
-      {block.attribution && (
-        <p className="mt-5 font-mono text-xs uppercase tracking-[0.1em] text-[var(--muted-foreground)]">
-          — {block.attribution}
-        </p>
-      )}
+    <section className="editorial-panel relative isolate overflow-hidden w-full p-8 sm:p-10 max-w-4xl">
+      <div className="halftone" aria-hidden="true" />
+      <div className="relative z-10">
+        <span
+          aria-hidden="true"
+          className="block text-7xl leading-[0.65] text-[var(--primary)] select-none mb-4"
+          style={{ fontFamily: "var(--font-manga-heading)" }}
+        >
+          “
+        </span>
+        <RevealOnScroll
+          as="blockquote"
+          className="text-xl sm:text-2xl font-semibold leading-[1.4] text-[var(--foreground)]"
+        >
+          {block.text}
+        </RevealOnScroll>
+        {block.attribution && (
+          <p className="mt-5 font-mono text-xs font-bold uppercase tracking-[0.1em] text-[var(--muted-foreground)]">
+            — {block.attribution}
+          </p>
+        )}
+      </div>
     </section>
   );
 }
 
 function StatsBlock({ block }: { block: Extract<CaseStudyBlock, { type: "stats" }> }) {
   return (
-    <section id={block.id} className="w-full scroll-mt-24 py-10 border-y border-[var(--border)]">
+    <section id={block.id} className="w-full scroll-mt-24 py-4">
       {block.heading && (
         <RevealText
           as="h2"
-          className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.025em] leading-[1.08] text-[var(--foreground)] mb-8"
+          className="text-3xl sm:text-5xl font-normal uppercase tracking-[0.025em] leading-[1.04] text-[var(--foreground)] mb-8"
         >
           {block.heading}
         </RevealText>
       )}
-      <div className="grid grid-cols-2 gap-8 lg:grid-cols-4">
+      <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
         {block.stats.map((stat, i) => (
-          <RevealOnScroll key={stat.label} delayMs={70 * i}>
-            <div className="font-serif text-4xl sm:text-5xl font-normal tracking-[-0.03em] tabular-nums text-[var(--foreground)]">
+          <RevealOnScroll
+            key={stat.label}
+            delayMs={70 * i}
+            className="editorial-panel p-5 sm:p-6"
+          >
+            <div className="text-4xl sm:text-5xl font-normal tracking-[0.02em] tabular-nums text-[var(--foreground)]" style={{ fontFamily: "var(--font-manga-heading)" }}>
               {stat.value}
             </div>
-            <div className="mt-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--primary)]">
+            <div className="mt-2 font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--primary)]">
               {stat.label}
             </div>
             {stat.sublabel && (

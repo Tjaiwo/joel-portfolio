@@ -28,9 +28,9 @@ export function ProcessSpreadClient() {
 
   return (
     <div className="space-y-8">
-      {/* 4-stage architectural grid */}
+      {/* 4-stage manga grid */}
       <div
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-[var(--obsidian-rule)]"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5"
         role="tablist"
         aria-label="Delivery process steps"
       >
@@ -48,21 +48,12 @@ export function ProcessSpreadClient() {
               tabIndex={isActive ? 0 : -1}
               onClick={() => setActiveIndex(i)}
               onKeyDown={(e) => handleKeyDown(e, i)}
-              className={`group relative text-left p-6 lg:p-7 border-r border-b border-[var(--obsidian-rule)] cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[var(--obsidian-accent)] focus-visible:outline-offset-[-2px] ${
+              className={`group relative text-left p-6 lg:p-7 border-[3px] cursor-pointer transition-[transform,box-shadow,border-color,background-color] duration-150 focus-visible:outline-2 focus-visible:outline-[var(--obsidian-accent)] focus-visible:outline-offset-2 ${
                 isActive
-                  ? "bg-[var(--obsidian-elevated)] text-[var(--obsidian-ink)]"
-                  : "bg-[var(--obsidian)] text-[var(--obsidian-ink)] hover:bg-[var(--obsidian-surface)]"
+                  ? "bg-[var(--obsidian-elevated)] text-[var(--obsidian-ink)] border-[var(--obsidian-accent)] shadow-[7px_7px_0_var(--obsidian-accent)] -translate-x-0.5 -translate-y-0.5"
+                  : "bg-[var(--obsidian-surface)] text-[var(--obsidian-ink)] border-[var(--obsidian-rule)] shadow-[5px_5px_0_var(--primary)] hover:border-[var(--obsidian-accent)] hover:-translate-x-0.5 hover:-translate-y-0.5"
               }`}
             >
-              {/* Active top vermilion rule */}
-              <span
-                aria-hidden="true"
-                className={`absolute top-0 left-0 right-0 h-[2px] transition-colors duration-200 ${
-                  isActive
-                    ? "bg-[var(--obsidian-accent)]"
-                    : "bg-transparent group-hover:bg-[var(--obsidian-ink)]/25"
-                }`}
-              />
 
               <div className="flex items-center justify-between gap-2 mb-6 font-mono text-[11px] uppercase tracking-[0.12em]">
                 <span
@@ -80,7 +71,7 @@ export function ProcessSpreadClient() {
                 </span>
               </div>
 
-              <h3 className="font-serif text-2xl sm:text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.1] text-[var(--obsidian-ink)] mb-3">
+              <h3 className="text-3xl font-normal uppercase tracking-[0.03em] leading-[1.05] text-[var(--obsidian-ink)] mb-3" style={{ fontFamily: "var(--font-manga-heading)" }}>
                 {step.title}
               </h3>
 
@@ -97,18 +88,18 @@ export function ProcessSpreadClient() {
         id={`process-trace-${activeStep.number}`}
         role="tabpanel"
         aria-labelledby={`process-tab-${activeStep.number}`}
-        className="border border-[var(--obsidian-rule)] bg-[var(--obsidian-surface)] rounded-[2px] overflow-hidden"
+        className="border-4 border-[var(--obsidian-rule)] bg-[var(--obsidian-surface)] shadow-[8px_8px_0_var(--primary)] overflow-hidden"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-3.5 border-b border-[var(--obsidian-rule)] font-mono text-[11px] uppercase tracking-[0.1em]">
-          <span className="text-[var(--obsidian-ink)]">
-            Delivery Trace — <span className="text-[var(--obsidian-accent)]">{activeStep.title}</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-3.5 bg-[var(--primary)] text-[var(--primary-foreground)] border-b-4 border-[var(--obsidian-rule)] font-mono text-[11px] font-bold uppercase tracking-[0.1em]">
+          <span>
+            Delivery Trace // {activeStep.title}
           </span>
-          <span className="text-[var(--obsidian-muted)] tabular-nums">
+          <span className="tabular-nums">
             Stage {activeIndex + 1} of {HOW_I_WORK_STEPS.length} · {activeStep.duration}
           </span>
         </div>
 
-        <div className="h-[2px] w-full bg-[var(--obsidian-rule)]" aria-hidden="true">
+        <div className="h-1.5 w-full bg-[var(--obsidian)]" aria-hidden="true">
           <div
             className="h-full bg-[var(--obsidian-accent)] transition-[width] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{ width: `${progressPct}%` }}
@@ -124,10 +115,10 @@ export function ProcessSpreadClient() {
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <span
-                    className={`inline-flex h-5 w-5 items-center justify-center shrink-0 rounded-full border text-[10px] font-mono ${
+                    className={`inline-flex h-5 w-5 items-center justify-center shrink-0 border-2 text-[10px] font-mono font-bold ${
                       event.state === "done"
                         ? "border-[var(--obsidian-accent)] bg-[var(--obsidian-accent)] text-[#111214]"
-                        : "border-[var(--obsidian-muted)]/50 text-[var(--obsidian-muted)]"
+                        : "border-[var(--obsidian-rule)] text-[var(--obsidian-ink)]"
                     }`}
                     aria-hidden="true"
                   >
@@ -153,7 +144,7 @@ export function ProcessSpreadClient() {
               <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--obsidian-muted)]">
                 Handover
               </div>
-              <div className="font-serif text-lg text-[var(--obsidian-ink)] mt-0.5">
+              <div className="text-xl uppercase tracking-[0.03em] text-[var(--obsidian-ink)] mt-0.5" style={{ fontFamily: "var(--font-manga-heading)" }}>
                 {activeStep.outputLabel}
               </div>
             </div>

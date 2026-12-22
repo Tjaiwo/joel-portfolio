@@ -18,9 +18,10 @@ export function NextProject({
     return (
       <section
         aria-label="Archive navigation"
-        className="border-t border-[var(--obsidian-rule)] bg-[var(--obsidian)] text-[var(--obsidian-ink)]"
+        className="relative isolate overflow-hidden border-t-4 border-[var(--border)] bg-[var(--obsidian)] text-[var(--obsidian-ink)]"
       >
-        <Link href="/archive" className="next-project-rail group block">
+        <div className="halftone-dark" aria-hidden="true" />
+        <Link href="/archive" className="next-project-rail group relative z-10 block">
           <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
               <div className="min-w-0">
@@ -52,9 +53,10 @@ export function NextProject({
   return (
     <section
       aria-label="Next project"
-      className="border-t border-[var(--obsidian-rule)] bg-[var(--obsidian)] text-[var(--obsidian-ink)]"
+      className="relative isolate overflow-hidden border-t-4 border-[var(--border)] bg-[var(--obsidian)] text-[var(--obsidian-ink)]"
     >
-      <Link href={`/projects/${next.slug}`} className="next-project-rail group block">
+      <div className="halftone-dark" aria-hidden="true" />
+      <Link href={`/projects/${next.slug}`} className="next-project-rail group relative z-10 block">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 lg:px-12 lg:py-24">
           <div className="grid grid-cols-1 gap-10 md:grid-cols-[minmax(0,1fr)_320px] md:items-center">
             <div className="min-w-0">
@@ -75,7 +77,7 @@ export function NextProject({
               </p>
             </div>
 
-            <div className="overflow-hidden border border-[var(--obsidian-rule)] bg-[var(--obsidian-surface)] rounded-[2px]">
+            <div className="overflow-hidden border-4 border-[var(--obsidian-rule)] bg-[#0A0A0A] shadow-[8px_8px_0_var(--primary)]">
               <Image
                 src={next.cardImage}
                 alt={`${next.title} — ${next.cardDescription}`}

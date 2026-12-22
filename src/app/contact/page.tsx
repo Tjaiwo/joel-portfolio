@@ -148,12 +148,13 @@ export default function ContactPage() {
 
   return (
     <main className="pt-[68px] md:pt-[76px]">
-      <section className="lp-section border-b border-[var(--border)]">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <section className="relative isolate overflow-hidden lp-section border-b-4 border-[var(--border)]">
+        <div className="halftone" aria-hidden="true" />
+        <div className="relative z-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <h1
-              className="font-serif font-normal tracking-[-0.035em] leading-[0.96] text-[var(--foreground)]"
-              style={{ fontSize: "clamp(2.85rem, 7vw, 5.5rem)" }}
+              className="uppercase tracking-[0.025em] leading-[0.94] text-[var(--foreground)]"
+              style={{ fontFamily: "var(--font-manga-heading)", fontSize: "clamp(3rem, 7.2vw, 5.75rem)" }}
             >
               Start a <em className="text-[var(--primary)]">project.</em>
             </h1>
@@ -280,10 +281,10 @@ export default function ContactPage() {
                         type="button"
                         onClick={() => handlePillClick(type, "projectTypes")}
                         disabled={status === "submitting"}
-                        className={`px-4 py-2.5 text-xs font-medium rounded-[2px] border transition-colors cursor-pointer ${
+                        className={`px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.06em] border-2 transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]"
-                            : "bg-transparent text-[var(--foreground)] border-[var(--border)] hover:border-[var(--foreground)]"
+                            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--border)] shadow-[3px_3px_0_var(--border)] -translate-x-px -translate-y-px"
+                            : "bg-transparent text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]"
                         }`}
                       >
                         {type}
@@ -309,10 +310,10 @@ export default function ContactPage() {
                         type="button"
                         onClick={() => handlePillClick(type, "assets")}
                         disabled={status === "submitting"}
-                        className={`px-4 py-2.5 text-xs font-medium rounded-[2px] border transition-colors cursor-pointer ${
+                        className={`px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-[0.06em] border-2 transition-all cursor-pointer ${
                           isSelected
-                            ? "bg-[var(--foreground)] text-[var(--background)] border-[var(--foreground)]"
-                            : "bg-transparent text-[var(--foreground)] border-[var(--border)] hover:border-[var(--foreground)]"
+                            ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--border)] shadow-[3px_3px_0_var(--border)] -translate-x-px -translate-y-px"
+                            : "bg-transparent text-[var(--foreground)] border-[var(--border)] hover:bg-[var(--secondary)]"
                         }`}
                       >
                         {type}
