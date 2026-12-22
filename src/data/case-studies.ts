@@ -245,7 +245,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         { value: "0.6s", label: "LCP desktop", sublabel: "0 CLS, 0ms TBT" },
         { value: "+40%", label: "Organic traffic", sublabel: "in 3 months" },
       ]},
-      { type: "quote", id: "designer-quote", text: "Seven businesses in five weeks required a developer who could think in systems. Joel built the architecture that let each subsidiary tell its own story while keeping the parent platform coherent.", attribution: "Mayowa Oduntan â€” UX Designer (thisismayor.webflow.io)" },
+      { type: "quote", id: "designer-quote", text: "Seven businesses in five weeks required a developer who could think in systems. Joel built the architecture that let each subsidiary tell its own story while keeping the parent platform coherent.", attribution: "Mayowa Oduntan — UX Designer (thisismayor.webflow.io)" },
       { type: "quote", id: "closing", text: "The platform gave Elin Group a foundation to communicate as a unified industrial group, critical for investor conversations and partnership discussions where perception of scale matters as much as the actual business footprint." },
     ],
     nextSlug: "elin-air",
@@ -312,7 +312,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         { value: "9/10", label: "Client satisfaction", sublabel: "post-launch review" },
         { value: "3 days", label: "Ahead of deadline", sublabel: "2-week build, 11 days" },
       ]},
-      { type: "quote", id: "designer-quote", text: "Working with Joel meant the redesign didn't stop at handoff. Every interaction, every micro-animation, every performance decision was preserved in the build exactly as designed. That's rare.", attribution: "Mayowa Oduntan â€” UX Designer (thisismayor.webflow.io)" },
+      { type: "quote", id: "designer-quote", text: "Working with Joel meant the redesign didn't stop at handoff. Every interaction, every micro-animation, every performance decision was preserved in the build exactly as designed. That's rare.", attribution: "Mayowa Oduntan — UX Designer (thisismayor.webflow.io)" },
       { type: "quote", id: "closing", text: "The fastest path to a happy client isn't a fancier design, it's a clearer one. Every decision was measured against the goal of reducing reliance on charter brokers by enabling direct customer acquisition." },
     ],
     resultsFootnote: "PageSpeed scores reflect launch state (March 2026). Current scores may differ due to ongoing content and feature additions.",
@@ -328,7 +328,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     tagline: "Clear, client-first web platform for a Nigerian corporate and personal law firm.",
     intro: [
       "Adeyanju Adeleye & Associates is a full-service Nigerian law firm headquartered in Ibadan and serving businesses, entrepreneurs, and families nationwide across Lagos, Abuja, and Port Harcourt. They needed a digital home that replaced intimidating legal jargon with approachable clarity.",
-      "Working from UI/UX design by Mayowa (Digisplash), I developed the WordPress build on Hello Elementor and Elementor Proâ€”engineering the textured cream-and-navy aesthetic, dual Business/Individual service architecture, partner profiles, and structured MetForm intake funnel in two weeks.",
+      "Working from UI/UX design by Mayowa (Digisplash), I developed the WordPress build on Hello Elementor and Elementor Pro—engineering the textured cream-and-navy aesthetic, dual Business/Individual service architecture, partner profiles, and structured MetForm intake funnel in two weeks.",
     ],
     meta: {
       industry: "Legal Services / Law Firm",
@@ -540,9 +540,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     nextSlug: "diamond-source",
   },
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
-  /* ATOM â€” Experiential Design Agency                             */
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ────────────────────────────────────────────────────────────── */
+  /* ATOM — Experiential Design Agency                             */
+  /* ────────────────────────────────────────────────────────────── */
   {
     slug: "atomdsn",
     featured: true,
@@ -552,7 +552,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     tagline: "Redesigning an experiential agency into a bold, spatial architectural showcase.",
     intro: [
       "Atom is an experiential design and spatial production studio building brand activations, exhibitions, stages, and retail pop-ups for Martell, MultiChoice (AMVCA), HBO, Sky, Disney, Coca-Cola, and Hennessy. After outgrowing their original blue portfolio, they needed a sharper architectural digital flagship that reflected their fabrication-to-installation rigor.",
-      "I designed and built the redesign in a focused one-week sprintâ€”pairing dark full-bleed hero framing with warm cream surfaces, cobalt-blue CTAs, GSAP ScrollTrigger choreography, and interactive Before/After comparisons preserved below so visitors can inspect the leap directly.",
+      "I designed and built the redesign in a focused one-week sprint—pairing dark full-bleed hero framing with warm cream surfaces, cobalt-blue CTAs, GSAP ScrollTrigger choreography, and interactive Before/After comparisons preserved below so visitors can inspect the leap directly.",
     ],
     meta: {
       industry: "Creative Agency / Experiential Design",
@@ -585,7 +585,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         after: {
           src: "/screenshots/case-studies/atomdsn/redesign-desktop-home.webp",
           alt: "Redesigned Atom homepage featuring architectural typography and 2026 showreel inset",
-          label: "After â€” Redesign",
+          label: "After — Redesign",
         },
         caption: "Homepage transformation: moving from a centered typography splash to an atmospheric showreel hero with bracketed actions and GSAP motion.",
       },
@@ -611,7 +611,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         after: {
           src: "/screenshots/case-studies/atomdsn/redesign-desktop-works.webp",
           alt: "Redesigned Atom Works archive with category filters",
-          label: "After â€” Redesign",
+          label: "After — Redesign",
         },
         caption: "Works index upgrade: interactive discipline filtering, client and year metadata, and direct case study links across 16 productions.",
       },
@@ -621,7 +621,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: "Four disciplines, one team throughout",
         body: [
           "Instead of burying capabilities inside generic copy, the redesign introduces a dedicated Capabilities experience organized around four core spaces: Activations & Pop-ups, Exhibition Stands, Events & Stage Design, and Retail Displays & POS.",
-          "Numbered sections ((01)â€“(05)), clear methodology steps, and separate positioning for direct brands versus partner agencies turn the site into a structured new-business funnel rather than a passive gallery.",
+          "Numbered sections ((01)–(05)), clear methodology steps, and separate positioning for direct brands versus partner agencies turn the site into a structured new-business funnel rather than a passive gallery.",
         ],
         image: {
           src: "/screenshots/case-studies/atomdsn/redesign-desktop-capabilities.webp",
@@ -644,7 +644,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         after: {
           src: "/screenshots/case-studies/atomdsn/redesign-desktop-martell-tower.webp",
           alt: "Redesigned Martell Tower case study with cobalt header and phase pills",
-          label: "After â€” Redesign",
+          label: "After — Redesign",
         },
         caption: "Flagship project page redesign: phase pills (Concept, Design, Build, Install) and sequential storytelling from Brief to Night.",
       },
@@ -678,9 +678,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     nextSlug: "designed-spaces",
   },
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ────────────────────────────────────────────────────────────── */
   /* CLAYTON PRINTS                                               */
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ────────────────────────────────────────────────────────────── */
   {
     slug: "clayton-prints",
     featured: true,
@@ -794,7 +794,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         stats: [
           { value: "150+", label: "Products loaded", sublabel: "across 8 categories" },
           { value: "1.8s", label: "Mobile load time", sublabel: "on 4G network" },
-          { value: "47â†’8", label: "DB queries/page", sublabel: "after indexing" },
+          { value: "47→8", label: "DB queries/page", sublabel: "after indexing" },
           { value: "3 clicks", label: "Time to product", sublabel: "from homepage" },
         ],
       },
@@ -802,7 +802,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         type: "quote",
         id: "designer-quote",
         text: "Joel understood that an e-commerce store with 150 SKUs needs to feel as navigable as one with 10. The taxonomy work he did upfront is what made the entire storefront click.",
-        attribution: "Mayowa Oduntan â€” UX Designer (thisismayor.webflow.io)",
+        attribution: "Mayowa Oduntan — UX Designer (thisismayor.webflow.io)",
       },
       {
         type: "quote",
@@ -813,9 +813,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     nextSlug: "atomdsn",
   },
 
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ────────────────────────────────────────────────────────────── */
   /* EVAN MICKY PHOTOGRAPHY                                       */
-  /* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+  /* ────────────────────────────────────────────────────────────── */
   {
     slug: "evan-micky",
     featured: true,
@@ -1003,7 +1003,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         { value: "1.0s", label: "LCP desktop", sublabel: "0 CLS, 0ms TBT" },
         { value: "2.4x", label: "Time-on-page", sublabel: "vs. legacy site" },
       ]},
-      { type: "quote", id: "designer-quote", text: "The campaign portfolio isn't just a section on the site, it's the structural backbone. Joel understood that from day one and built the entire architecture around it.", attribution: "Mayowa Oduntan â€” UX Designer (thisismayor.webflow.io)" },
+      { type: "quote", id: "designer-quote", text: "The campaign portfolio isn't just a section on the site, it's the structural backbone. Joel understood that from day one and built the entire architecture around it.", attribution: "Mayowa Oduntan — UX Designer (thisismayor.webflow.io)" },
       { type: "quote", id: "closing", text: "The proof of competence is the work itself. Any site structure that buries the work behind marketing copy is fighting against the very thing it's trying to sell." },
     ],
     nextSlug: "clayton-prints",
@@ -1144,7 +1144,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "AETHER-VOX / AETHER-RUN",
     tagline: "Zero-dependency Rust/WASM voxel engine, real-time WGSL raytracer, 120Hz parkour course, and P2P WebRTC co-op.",
     intro: [
-      "What happens if you throw away Three.js, Babylon, physics crates, audio assets, and backend servers â€” and build an infinite destructible voxel engine and playable arcade parkour game straight from first principles?",
+      "What happens if you throw away Three.js, Babylon, physics crates, audio assets, and backend servers — and build an infinite destructible voxel engine and playable arcade parkour game straight from first principles?",
       "AETHER-VOX compiles a #![no_std] Rust core (custom arena/ring allocators, 3D Simplex noise, Wave Function Collapse ruins, 64-bit binary greedy mesher, flood-fill fracture physics, and a sparse 3D brickmap) into a 120.7 KiB WebAssembly binary paired with raw WebGPU/WGSL shaders, procedural WebAudio, and serverless WebRTC peer-to-peer co-op.",
     ],
     meta: {
@@ -1161,7 +1161,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     cardWidth: 800,
     cardHeight: 450,
     cardDescription: "Zero-dep Rust/WASM + raw WebGPU voxel engine, parkour course, and P2P co-op.",
-    cardResults: "120.7 KiB WASM core, 37.8Ã— mesh compression, 0 external runtime dependencies",
+    cardResults: "120.7 KiB WASM core, 37.8× mesh compression, 0 external runtime dependencies",
     cardTags: ["Rust/WASM", "WebGPU", "WebRTC"],
     designer: false,
     blocks: [
@@ -1179,8 +1179,8 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: "zero-dep-core",
         heading: "Zero external dependencies, 120.7 KiB compiled core",
         body: [
-          "Both Cargo.toml and package.json carry zero runtime libraries â€” every matrix, quaternion, PRNG, allocator, 3D Simplex gradient, and WGSL shader is authored from scratch. Moving static arena sentinels into zero-initialized .bss shrank the release WASM binary 88.6Ã— down from 7.56 MiB to ~87 KiB before adding parkour physics (now 120.7 KiB total).",
-          "Chunks pack vertex positions, normals, baked corner ambient occlusion, material IDs, and light levels into 64-bit integers (8 bytes per vertex vs. 44 bytes uncompressed). Paired with binary greedy meshing, flat 32Ã—32 chunks compress down to a single quad (1,024Ã— face reduction) and dense ruin chunks average 24â€“38Ã— cube-to-quad compression.",
+          "Both Cargo.toml and package.json carry zero runtime libraries — every matrix, quaternion, PRNG, allocator, 3D Simplex gradient, and WGSL shader is authored from scratch. Moving static arena sentinels into zero-initialized .bss shrank the release WASM binary 88.6× down from 7.56 MiB to ~87 KiB before adding parkour physics (now 120.7 KiB total).",
+          "Chunks pack vertex positions, normals, baked corner ambient occlusion, material IDs, and light levels into 64-bit integers (8 bytes per vertex vs. 44 bytes uncompressed). Paired with binary greedy meshing, flat 32×32 chunks compress down to a single quad (1,024× face reduction) and dense ruin chunks average 24–38× cube-to-quad compression.",
         ],
       },
       {
@@ -1188,7 +1188,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: "raytracing-destruction",
         heading: "Real-time GPU brickmap raytracing & chain-reaction collapses",
         body: [
-          "Alongside the greedy-meshed rasterizer, the Rust core maintains a 2-level sparse 8Ã—8Ã—8 3D brickmap uploaded straight to WebGPU storage buffers. A custom WGSL compute shader runs 3D DDA traversal for pixel-accurate sunlight shadows, single-bounce global illumination, and glossy water/crystal reflections â€” updating in real time as ruins explode.",
+          "Alongside the greedy-meshed rasterizer, the Rust core maintains a 2-level sparse 8×8×8 3D brickmap uploaded straight to WebGPU storage buffers. A custom WGSL compute shader runs 3D DDA traversal for pixel-accurate sunlight shadows, single-bounce global illumination, and glossy water/crystal reflections — updating in real time as ruins explode.",
           "Blasting a pillar or shortcut wall runs a bounded BFS flood-fill to detect detached overhangs and bridges, converting unsupported stone clusters into tumbling rigid-body debris with angular momentum that bounces, clatters via procedural WebAudio, and re-solidifies back into the live voxel grid once resting.",
         ],
         image: {
@@ -1204,7 +1204,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: "parkour-and-modes",
         heading: "120Hz parkour movement & anti-clip camera",
         body: [
-          "AETHER-RUN decouples player physics from display frame rate using a fixed 1/120s accumulator with smooth render interpolation, 0.55-voxel auto-step-up, 150ms coyote time, jump buffering, crouch-sliding with slope momentum, wall-running & wall-jumping, and a directional air-dash. The 1.8Ã—0.6 collider locks eye height at +1.62 with [-85Â°, +85Â°] pitch clamping, 0.08 near-plane, and a 6-axis 0.12 skin-width buffer so the camera never slices through walls or floors.",
+          "AETHER-RUN decouples player physics from display frame rate using a fixed 1/120s accumulator with smooth render interpolation, 0.55-voxel auto-step-up, 150ms coyote time, jump buffering, crouch-sliding with slope momentum, wall-running & wall-jumping, and a directional air-dash. The 1.8×0.6 collider locks eye height at +1.62 with [-85°, +85°] pitch clamping, 0.08 near-plane, and a 6-axis 0.12 skin-width buffer so the camera never slices through walls or floors.",
           "Three playable modes run on the same deterministic world seed: Speedrun Parkour (7 floating WFC sky-ruin islands, split deltas, localStorage PBs, and a Holographic Ghost Runner), Free Sandbox (5-slot physics arsenal including Gravity Vortex Orbs, 3-wide bridge extrusion, Thermal Slicer beam, and Thruster Jetpack), and Relic Hunt Arcade (6 glowing Relic Cores guarded by patrolling Sentinel Drones).",
         ],
       },
@@ -1213,7 +1213,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: "coop-webrtc",
         heading: "Zero-server WebRTC peer-to-peer co-op",
         body: [
-          "Multiplayer runs directly between browsers with zero paid backend servers. A host-star WebRTC mesh uses dual DataChannels â€” unreliable unordered at 20 Hz for smooth interpolated player transforms, and reliable ordered for deterministic craters, bridges, and Relic Core pickups.",
+          "Multiplayer runs directly between browsers with zero paid backend servers. A host-star WebRTC mesh uses dual DataChannels — unreliable unordered at 20 Hz for smooth interpolated player transforms, and reliable ordered for deterministic craters, bridges, and Relic Core pickups.",
           "Room invites compress SDP offers with native deflate-raw into copy-paste codes and shareable ?room=...&seed=...#offer=... URLs. Remote players render as 14-part articulated voxel mech avatars with glowing visors, animated legs, jetpack exhaust plumes, and distance-faded floating nameplates.",
         ],
         image: {
@@ -1238,7 +1238,7 @@ export const CASE_STUDIES: CaseStudy[] = [
           {
             src: "/screenshots/case-studies/aether-vox/mobile-touch.webp",
             alt: "Responsive mobile touch controls with virtual thumbstick and quick-preset pill",
-            caption: "Mobile touch controls (390Ã—844) with Lowâ€“Ultra presets",
+            caption: "Mobile touch controls (390×844) with Low–Ultra presets",
             link: "https://aether-vox-webgpu.vercel.app/",
           },
         ],
@@ -1249,7 +1249,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         heading: "Verified benchmarks & tests",
         stats: [
           { value: "120.7 KB", label: "WASM binary", sublabel: "Rust #![no_std] release" },
-          { value: "37.8Ã—", label: "Mesh compression", sublabel: "64-bit binary greedy" },
+          { value: "37.8×", label: "Mesh compression", sublabel: "64-bit binary greedy" },
           { value: "24 / 24", label: "Cargo tests", sublabel: "WFC, mesh, physics & RT" },
           { value: "0", label: "WebGPU errors", sublabel: "Verified across 4 presets" },
         ],
@@ -1257,7 +1257,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         type: "quote",
         id: "closing",
-        text: "Building every layer yourself â€” noise, allocators, meshers, raytracing, audio, and P2P netcode â€” turns performance budgets from guesswork into engineering craft.",
+        text: "Building every layer yourself — noise, allocators, meshers, raytracing, audio, and P2P netcode — turns performance budgets from guesswork into engineering craft.",
       },
     ],
     nextSlug: "hms-ledger",
@@ -1269,10 +1269,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     projectCategory: "lab",
     status: "Live",
     title: "H.M.S. Ledger",
-    tagline: "Borrow-checked BrassCâ†’WASM compiler, 7-worker Raft consensus, PoincarÃ©-ball hyperbolic raymarcher, and lock-free AudioWorklet.",
+    tagline: "Borrow-checked BrassC→WASM compiler, 7-worker Raft consensus, Poincaré-ball hyperbolic raymarcher, and lock-free AudioWorklet.",
     intro: [
-      "What does an 1889 Victorian Admiralty pneumatic-tube control desk look like when every single subsystem â€” compiler, binary emitter, consensus protocol, non-Euclidean shader, and audio DSP â€” is written from scratch with zero runtime dependencies?",
-      "H.M.S. Ledger compiles BrassC (a statically typed, borrow-checked Victorian telegraph language) directly into raw MVP WebAssembly bytecode, replicates compiled tariffs across 7 isolated WebWorker Raft nodes over MessageChannel chaos routing, renders an Escher-style PoincarÃ©-ball brass cathedral in raw WebGL2 GLSL, and drives procedural boiler steam and clockwork foley through a lock-free SharedArrayBuffer AudioWorklet.",
+      "What does an 1889 Victorian Admiralty pneumatic-tube control desk look like when every single subsystem — compiler, binary emitter, consensus protocol, non-Euclidean shader, and audio DSP — is written from scratch with zero runtime dependencies?",
+      "H.M.S. Ledger compiles BrassC (a statically typed, borrow-checked Victorian telegraph language) directly into raw MVP WebAssembly bytecode, replicates compiled tariffs across 7 isolated WebWorker Raft nodes over MessageChannel chaos routing, renders an Escher-style Poincaré-ball brass cathedral in raw WebGL2 GLSL, and drives procedural boiler steam and clockwork foley through a lock-free SharedArrayBuffer AudioWorklet.",
     ],
     meta: {
       industry: "Personal R&D / Distributed Systems",
@@ -1287,7 +1287,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     cardImage: "/screenshots/hmsledger.webp",
     cardWidth: 800,
     cardHeight: 450,
-    cardDescription: "Zero-dep BrassCâ†’WASM compiler, 7-worker Raft consensus, and WebGL2 hyperbolic raymarcher.",
+    cardDescription: "Zero-dep BrassC→WASM compiler, 7-worker Raft consensus, and WebGL2 hyperbolic raymarcher.",
     cardResults: "500/500 fuzz tests, raw .wasm emitter, SAB AudioWorklet, 0 external deps",
     cardTags: ["BrassC/WASM", "Raft", "WebGL2"],
     designer: false,
@@ -1304,7 +1304,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         type: "text",
         id: "brassc-compiler",
-        heading: "BrassC â†’ raw WebAssembly binary, zero toolchain libraries",
+        heading: "BrassC → raw WebAssembly binary, zero toolchain libraries",
         body: [
           "Without wabt, binaryen, assemblyscript, or LLVM, the TypeScript pipeline runs lexer, recursive-descent parser with panic-mode recovery, static type checker, lexical borrow checker (&T, &mut T, move/drop, dangling-borrow rejection), LEB128/IEEE-754 encoder, and raw MVP .wasm emitter straight into a Uint8Array with magic header 00 61 73 6d.",
           "A mutable $sp linear-memory frame pointer global supports recursive borrows in real memory via i32/f64 load/store instructions. Every compile simultaneously runs a binary-to-WAT disassembler so users inspect decoded (module ...) instructions and section-annotated hex rows side by side.",
@@ -1329,10 +1329,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         type: "text-image",
         id: "raft-and-audio",
-        heading: "7-worker Raft consensus, PoincarÃ© raymarching & lock-free audio",
+        heading: "7-worker Raft consensus, Poincaré raymarching & lock-free audio",
         body: [
-          "The exact same transport-agnostic RaftNode state machine powers both the 7 browser WebWorkers (WHITEHALL through PADDINGTON) and the deterministic Node safety proofs. Users can fog any station to force leader re-election, inject 0â€“60% packet loss or Byzantine clock drift, kill the leader, and scrub committed history non-destructively with chained FNV-1a state hashes.",
-          "Visuals bend rays along curved PoincarÃ©-ball geodesics via RK2 integration and 4-iteration orthogonal sphere inversions, shading 7 brass pressure gauges connected by copper tubes carrying RPC capsules. COOP/COEP headers enable crossOriginIsolated SharedArrayBuffer audio driving boiler steam, pneumatic thwump arrivals, and polyrhythmic escapement chimes inside an allocation-free AudioWorkletProcessor.",
+          "The exact same transport-agnostic RaftNode state machine powers both the 7 browser WebWorkers (WHITEHALL through PADDINGTON) and the deterministic Node safety proofs. Users can fog any station to force leader re-election, inject 0–60% packet loss or Byzantine clock drift, kill the leader, and scrub committed history non-destructively with chained FNV-1a state hashes.",
+          "Visuals bend rays along curved Poincaré-ball geodesics via RK2 integration and 4-iteration orthogonal sphere inversions, shading 7 brass pressure gauges connected by copper tubes carrying RPC capsules. COOP/COEP headers enable crossOriginIsolated SharedArrayBuffer audio driving boiler steam, pneumatic thwump arrivals, and polyrhythmic escapement chimes inside an allocation-free AudioWorkletProcessor.",
         ],
         image: {
           src: "/screenshots/case-studies/hms-ledger/desktop-converged.webp",
@@ -1371,7 +1371,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     tagline: "Zero-dependency AcornScript esoteric VM, raw WebGL2 4D tesseract with 250 rigid-body squirrels, and WebAudio baroque synth.",
     intro: [
       "What happens when you turn a real-time 4D physics sandbox into a live coding tax-audit game where every programming keyword is a passive-aggressive bureaucratic form code?",
-      "Chrono-Bureaucrat pairs a Turing-complete esoteric language (AcornScript â€” complete with lexer, panic-recovery parser, lexical closures/upvalues, big-endian bytecode compiler, hex-dump viewer, and gas-limited stack VM) with a raw WebGL2 4D tesseract simulating 250 instanced fedora-wearing squirrels under inverted gravity and a procedural WebAudio baroque harpsichord.",
+      "Chrono-Bureaucrat pairs a Turing-complete esoteric language (AcornScript — complete with lexer, panic-recovery parser, lexical closures/upvalues, big-endian bytecode compiler, hex-dump viewer, and gas-limited stack VM) with a raw WebGL2 4D tesseract simulating 250 instanced fedora-wearing squirrels under inverted gravity and a procedural WebAudio baroque harpsichord.",
     ],
     meta: {
       industry: "Personal R&D / Creative Coding & VM",
@@ -1405,7 +1405,7 @@ export const CASE_STUDIES: CaseStudy[] = [
         id: "acornscript-vm",
         heading: "AcornScript: passive-aggressive form codes compiled to real bytecode",
         body: [
-          "Every control structure uses bureaucratic syntax: EXHIBIT (let), STIPULATION (const), FORM_1040B (while), SCHEDULE_C (for), REDACT_LINE_9 (if), ADDENDUM_B (else), SUBPOENA (function), REMIT_TO_TREASURY (return), and NOTARIZE (output). Programs compile into a single contiguous big-endian Uint8Array chunk covering 40 numeric opcodes (0x01â€“0x28) including lexical closures and loop-variable upvalue capture.",
+          "Every control structure uses bureaucratic syntax: EXHIBIT (let), STIPULATION (const), FORM_1040B (while), SCHEDULE_C (for), REDACT_LINE_9 (if), ADDENDUM_B (else), SUBPOENA (function), REMIT_TO_TREASURY (return), and NOTARIZE (output). Programs compile into a single contiguous big-endian Uint8Array chunk covering 40 numeric opcodes (0x01–0x28) including lexical closures and loop-variable upvalue capture.",
           "Because players hot-patch code while the 90-second Timeline Collapse clock ticks down, the stack VM enforces strict sandboxing: a 10,000-step gas cap raises ERR_INFINITE_FILING_LOOP, stack/call-depth caps raise ERR_STACK_OVERFLOW_OF_FORMS, and every fault resets VM frames cleanly so the simulation never stalls.",
         ],
       },
@@ -1455,7 +1455,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         type: "quote",
         id: "closing",
-        text: "Zero frameworks force you to respect every matrix, opcode, and oscillator â€” and make an absurd premise run instantaneously in any browser tab.",
+        text: "Zero frameworks force you to respect every matrix, opcode, and oscillator — and make an absurd premise run instantaneously in any browser tab.",
       },
     ],
     nextSlug: "elin-group",

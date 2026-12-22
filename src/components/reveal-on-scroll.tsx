@@ -11,8 +11,8 @@ interface RevealOnScrollProps {
 }
 
 /**
- * Lightweight IntersectionObserver reveal wrapper without Framer Motion.
- * Toggles `.is-revealed` on intersect; reduced-motion media query renders immediately.
+ * Lightweight IntersectionObserver reveal wrapper with immediate viewport check
+ * so elements reached via hash anchors or fast programmatic scrolls never stay hidden.
  */
 export function RevealOnScroll({
   children,
@@ -36,18 +36,41 @@ export function RevealOnScroll({
     const node = ref.current;
     if (!node) return;
 
+    const revealIfInOrAboveView = () => {
+      const rect = node.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 80) {
+        setRevealed(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (revealIfInOrAboveView()) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           setRevealed(true);
           observer.disconnect();
+          window.removeEventListener("scroll", onScroll);
         }
       },
-      { rootMargin: "0px 0px -40px 0px", threshold: 0.01 }
+      { rootMargin: "0px 0px 40px 0px", threshold: 0.01 }
     );
 
+    const onScroll = () => {
+      if (revealIfInOrAboveView()) {
+        observer.disconnect();
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+
     observer.observe(node);
-    return () => observer.disconnect();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   const Tag = as;

@@ -230,17 +230,41 @@ export function RevealText({
       return;
     }
 
+    const revealIfInOrAboveView = () => {
+      const rect = node.getBoundingClientRect();
+      if (rect.top < window.innerHeight + 80) {
+        setRevealed(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (revealIfInOrAboveView()) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           setRevealed(true);
           observer.disconnect();
+          window.removeEventListener("scroll", onScroll);
         }
       },
-      { rootMargin: "0px 0px -30px 0px", threshold: 0.01 }
+      { rootMargin: "0px 0px 40px 0px", threshold: 0.01 }
     );
+
+    const onScroll = () => {
+      if (revealIfInOrAboveView()) {
+        observer.disconnect();
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+
     observer.observe(node);
-    return () => observer.disconnect();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [reduced, fontsReady, lines, revealed]);
 
   const Tag = as;

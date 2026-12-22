@@ -54,15 +54,17 @@ export default function ContactPage() {
 
   useEffect(() => {
     fetch("https://ipapi.co/json/")
-      .then((res) => res.json())
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("Geo lookup failed"))))
       .then((data) => {
         if (data && data.country_code) {
           setCurrency(getCurrencyByCountry(data.country_code));
           setLocation(`${data.city}, ${data.country_name}`);
+        } else {
+          setLocation("International · Remote");
         }
       })
       .catch(() => {
-        setLocation("Location unavailable");
+        setLocation("International · Remote");
       });
   }, []);
 

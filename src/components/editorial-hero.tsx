@@ -36,15 +36,15 @@ export function EditorialHero() {
             </div>
           </div>
 
-          <dl className="mt-12 pt-7 border-t border-[var(--border)] grid grid-cols-3 gap-6 max-w-lg">
+          <dl className="mt-12 pt-7 border-t border-[var(--border)] grid grid-cols-3 gap-6 max-w-lg items-start">
             {HERO_METRICS.map((m) => (
-              <div key={m.label}>
-                <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)] mt-1 order-2">
-                  {m.label}
-                </dt>
-                <dd className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.03em] text-[var(--foreground)] tabular-nums leading-none mb-1.5">
+              <div key={m.label} className="flex flex-col">
+                <dd className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.03em] text-[var(--foreground)] tabular-nums leading-none mb-2">
                   {m.value}
                 </dd>
+                <dt className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--muted-foreground)] leading-snug">
+                  {m.label}
+                </dt>
               </div>
             ))}
           </dl>

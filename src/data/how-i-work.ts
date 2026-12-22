@@ -19,7 +19,7 @@ export const HOW_I_WORK_STEPS: ProcessStep[] = [
   {
     number: "01",
     code: "ST:01 // LISTEN",
-    title: "LISTEN",
+    title: "Listen",
     body: "Discovery, brief, requirements. What ships, by when, for whom.",
     duration: "DAY 01–02",
     outputLabel: "Signed scope & timeline",
@@ -32,7 +32,7 @@ export const HOW_I_WORK_STEPS: ProcessStep[] = [
   {
     number: "02",
     code: "ST:02 // CONCEPT",
-    title: "CONCEPT",
+    title: "Concept",
     body: "Direction, moodboard, prototype. The shape of the thing before the thing.",
     duration: "DAY 03–05",
     outputLabel: "Approved visual direction",
@@ -45,7 +45,7 @@ export const HOW_I_WORK_STEPS: ProcessStep[] = [
   {
     number: "03",
     code: "ST:03 // DESIGN",
-    title: "DESIGN",
+    title: "Design",
     body: "Visual system, components, motion. Crafted in Figma, or in code, or both.",
     duration: "WEEK 01–02",
     outputLabel: "Responsive system & UI review",
@@ -58,7 +58,7 @@ export const HOW_I_WORK_STEPS: ProcessStep[] = [
   {
     number: "04",
     code: "ST:04 // BUILD",
-    title: "BUILD",
+    title: "Build",
     body: "Next.js, WordPress, or headless. Whatever the project actually needs.",
     duration: "SHIP + 30D",
     outputLabel: "Live launch & handover",
