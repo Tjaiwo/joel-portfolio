@@ -10,7 +10,7 @@ import { AetherLabFeature } from "@/components/aether-lab-feature";
 import { JsonLd } from "@/components/json-ld";
 import { AUTHOR_NAME, FAQ_ITEMS, SITE_URL } from "@/lib/seo";
 import { getFeaturedCaseStudies } from "@/data/case-studies";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 const homeTitle = "Joel Akinlosotu — Web Developer & Designer in Lagos";
 const homeDescription =
@@ -110,20 +110,20 @@ export default function Page() {
       <ProcessSequence />
 
       <section id="selected-work" className="lp-section">
-        <div className="flex flex-wrap items-baseline justify-between gap-4 mb-10 lg:mb-12">
-          <div className="relative inline-block">
-            <span className="jp-sticker jp-accent -top-4 -right-9 rotate-3" aria-hidden="true">
-              実績
-            </span>
-            <RevealText as="h2" className="lp-heading !mb-0">
-              Selected work: 100% shipped by Joel
+        <div className="flex flex-wrap items-end justify-between gap-6 mb-10 lg:mb-14">
+          <div className="max-w-2xl">
+            <RevealText as="h2" className="lp-heading !mb-3">
+              Selected <em>work.</em>
             </RevealText>
+            <p className="text-sm sm:text-base text-[var(--muted-foreground)] max-w-[56ch] leading-relaxed">
+              Nine live client engagements across industrial groups, law practices, studios, and online retail — every line shipped and maintained by Joel.
+            </p>
           </div>
           <Link
             href="/archive"
-            className="text-xs uppercase tracking-[0.06em] text-primary underline decoration-dashed underline-offset-4 hover:opacity-80 transition-opacity"
+            className="inline-flex items-center gap-1.5 pb-1 border-b border-[var(--border-strong)] text-xs font-medium uppercase tracking-[0.08em] text-[var(--foreground)] hover:text-[var(--primary)] hover:border-[var(--primary)] transition-colors"
           >
-            Full archive →
+            Full archive (14) <ArrowUpRight size={13} aria-hidden="true" />
           </Link>
         </div>
 
@@ -135,80 +135,77 @@ export default function Page() {
 
       <Testimonials />
 
-      {/* CH.05 // High-Intent Buyer & Agentic FAQ */}
-      <section className="lp-section border-t-4 border-[var(--border)] bg-card/30" aria-label="Frequently asked questions">
-        <div className="mb-10 lg:mb-12 flex flex-wrap items-end justify-between gap-4">
-          <div className="relative inline-block">
-            <span className="jp-sticker jp-accent -top-4 -right-9 -rotate-3" aria-hidden="true">
-              質問
-            </span>
-            <p className="lp-section-label">CH.05 // FAQ &amp; HIRING BRIEF</p>
-            <RevealText as="h2" className="lp-heading !mb-0">
-              Frequently asked <em>questions.</em>
-            </RevealText>
-          </div>
-          <Link
-            href="/contact"
-            className="text-xs font-bold uppercase tracking-[0.08em] text-primary underline decoration-dashed underline-offset-4 hover:opacity-80 transition-opacity"
-          >
-            Book discovery / Send brief →
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-          {FAQ_ITEMS.map((item, i) => {
-            const isOddTrailing = FAQ_ITEMS.length % 2 === 1 && i === FAQ_ITEMS.length - 1;
-            return (
-              <article
-                key={item.question}
-                className={`manga-panel bg-[var(--card)] text-[var(--foreground)] p-6 sm:p-8 flex flex-col justify-between gap-4 ${
-                  isOddTrailing ? "md:col-span-2" : ""
-                }`}
+      {/* FAQ Index */}
+      <section className="border-t border-[var(--border)] bg-[var(--secondary)]/65" aria-label="Frequently asked questions">
+        <div className="lp-section">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+            <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
+              <RevealText as="h2" className="lp-heading !mb-5">
+                Common <em>questions.</em>
+              </RevealText>
+              <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed mb-7 max-w-[34ch]">
+                Straight answers on timelines, stack selection, pricing structure, and how we work together.
+              </p>
+              <Link
+                href="/contact"
+                className="btn-secondary !py-2.5 !px-4 text-xs"
               >
-                <div>
-                  <div
-                    className="text-[11px] font-bold uppercase tracking-[0.14em] text-primary mb-3"
-                    style={{ fontFamily: "var(--font-mono)" }}
-                  >
-                    Q.0{i + 1} // DIRECT ANSWER
+                Send a project brief <ArrowRight size={13} aria-hidden="true" />
+              </Link>
+            </div>
+
+            <div className="lg:col-span-8 border-t border-[var(--border-strong)]">
+              {FAQ_ITEMS.map((item, i) => (
+                <article
+                  key={item.question}
+                  className="py-7 sm:py-8 border-b border-[var(--border)] grid grid-cols-1 sm:grid-cols-[48px_minmax(0,1fr)] gap-3 sm:gap-5"
+                >
+                  <span className="font-mono text-xs tabular-nums text-[var(--primary)] pt-1.5">
+                    0{i + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-serif text-xl sm:text-2xl font-normal tracking-[-0.02em] leading-[1.22] text-[var(--foreground)] mb-3">
+                      {item.question}
+                    </h3>
+                    <p className="text-sm sm:text-[15px] text-[var(--muted-foreground)] leading-[1.68] max-w-[65ch]">
+                      {item.answer}
+                    </p>
                   </div>
-                  <h3 className="text-xl sm:text-[22px] font-normal leading-[1.35] tracking-[0.06em] text-[var(--foreground)] mb-3">
-                    {item.question}
-                  </h3>
-                  <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-[1.65] max-w-[65ch]">
-                    {item.answer}
-                  </p>
-                </div>
-              </article>
-            );
-          })}
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Post-testimonials CTA */}
-      <section className="lp-section border-t border-dashed border-primary">
-        <div className="text-center">
-          <p className="lp-section-label">Your turn</p>
-          <RevealText as="h2" className="lp-heading" style={{ marginBottom: "1.75rem" }}>
-            Have a project<br />
-            <em>in mind?</em>
+      {/* Closing CTA band */}
+      <section className="relative overflow-hidden bg-[var(--obsidian)] text-[var(--obsidian-ink)] border-t border-[var(--obsidian-rule)]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-45"
+          style={{
+            background:
+              "radial-gradient(ellipse 65% 55% at 50% 100%, rgba(181, 53, 36, 0.24), transparent 70%)",
+          }}
+        />
+        <div className="lp-section relative z-10 text-center">
+          <RevealText
+            as="h2"
+            className="font-serif font-normal tracking-[-0.035em] leading-[0.98] text-[var(--obsidian-ink)] mx-auto max-w-[14ch] mb-6"
+            style={{ fontSize: "clamp(2.6rem, 6vw, 5.2rem)" }}
+          >
+            Have a project <em>in mind?</em>
           </RevealText>
-          <p className="text-base text-muted-foreground max-w-md mx-auto mb-10 leading-relaxed">
-            Available for freelance WordPress and Next.js work. Tell me what you&apos;re building and I&apos;ll reply within 24 hours.
+          <p className="text-base text-[var(--obsidian-muted)] max-w-[46ch] mx-auto mb-10 leading-relaxed">
+            Available for freelance WordPress and Next.js work worldwide. Share your goals and I&apos;ll respond within 24 hours.
           </p>
-          <div className="flex flex-wrap gap-4 justify-center">
-            <a
-              href="/contact"
-              className="manga-button text-base"
-            >
-              Start a conversation <ArrowRight size={15} />
-            </a>
-            <a
-              href="/about"
-              className="manga-button-secondary text-base"
-            >
-              Read my story <ArrowRight size={15} />
-            </a>
+          <div className="flex flex-wrap gap-3.5 justify-center">
+            <Link href="/contact" className="btn-vermilion !py-3.5 !px-6 text-sm">
+              Start a conversation <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+            <Link href="/about" className="btn-ghost-dark !py-3.5 !px-6 text-sm">
+              Read my story <ArrowRight size={15} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </section>

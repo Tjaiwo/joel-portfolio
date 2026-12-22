@@ -19,16 +19,17 @@ const LazyToaster = dynamic(
 );
 
 const NAV_ITEMS = [
-  { href: "/", label: "WORK" },
-  { href: "/about", label: "ABOUT" },
-  { href: "/contact", label: "CONTACT" },
+  { href: "/", label: "Work" },
+  { href: "/archive", label: "Archive" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 const MOBILE_NAV_ITEMS = [
-  { href: "/", label: "WORK", num: "01" },
-  { href: "/about", label: "ABOUT", num: "02" },
-  { href: "/archive", label: "ARCHIVE", num: "03" },
-  { href: "/contact", label: "CONTACT", num: "04" },
+  { href: "/", label: "Work", num: "01" },
+  { href: "/about", label: "About", num: "02" },
+  { href: "/archive", label: "Archive", num: "03" },
+  { href: "/contact", label: "Contact", num: "04" },
 ];
 
 export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
@@ -47,11 +48,7 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
   }, []);
 
   useEffect(() => {
-    if (open) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
@@ -108,60 +105,65 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
   return (
     <>
       <header className="top-nav">
-        {/* Zone 1 (Left): Hanko stamp logo + Mobile availability indicator */}
+        {/* Left: Monogram + live clock */}
         <div className="flex items-center gap-3 shrink-0">
           <Link
             href="/"
             aria-label="Joel Akinlosotu — Home"
-            className="group inline-flex items-center min-w-[44px] min-h-[44px] py-1"
+            className="group inline-flex items-center gap-3 min-h-[44px]"
           >
-            <span className="hanko-stamp">JA</span>
+            <span className="studio-mark">JA</span>
+            <span className="hidden lg:inline text-[13px] font-medium tracking-[-0.01em] text-[var(--foreground)] whitespace-nowrap">
+              Joel Akinlosotu
+            </span>
           </Link>
 
-          <span className="inline-flex md:hidden items-center gap-1.5" aria-label="Available for Q1">
+          <span className="inline-flex md:hidden items-center gap-1.5" aria-label="Open for projects">
             <span
-              className="w-2 h-2 rounded-full bg-[var(--primary)] availability-dot"
+              className="w-1.5 h-1.5 rounded-full bg-[var(--primary)] availability-dot"
               aria-hidden="true"
             />
-            <span className="sr-only">Available for Q1</span>
+            <span className="sr-only">Open for projects</span>
           </span>
 
-          {/* Zone 2 (Desktop Telemetry): Live WAT clock + availability */}
-          <div
-            className="hidden md:flex items-center gap-2.5 ml-2 pl-4 border-l border-dashed border-[var(--border)]/30"
-            style={{ fontFamily: "var(--font-mono)" }}
-          >
+          <div className="hidden md:flex items-center gap-2.5 ml-2 pl-4 border-l border-[var(--border)]">
             <LiveTime compact />
-            <span className="text-[var(--muted-foreground)]" aria-hidden="true">
-              ·
-            </span>
-            <span className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] whitespace-nowrap">
+            <span className="text-[var(--border)]" aria-hidden="true">/</span>
+            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] whitespace-nowrap">
               <span
                 className="w-1.5 h-1.5 rounded-full bg-[var(--primary)] availability-dot shrink-0"
                 aria-hidden="true"
               />
-              AVAILABLE FOR Q1
+              Open for work
             </span>
           </div>
         </div>
 
-        {/* Zone 3 (Right Desktop): Primary nav + Cmd+K pill */}
-        <div className="hidden md:flex items-center gap-5 shrink-0">
+        {/* Right Desktop: Navigation + Search trigger */}
+        <div className="hidden md:flex items-center gap-7 shrink-0">
           <nav aria-label="Primary" className="flex items-center gap-6">
             {NAV_ITEMS.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname.startsWith(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`inline-flex items-center min-h-[44px] text-xs uppercase tracking-[0.08em] transition-colors ${
+                  className={`relative inline-flex items-center min-h-[44px] text-[13px] font-medium tracking-[0.01em] transition-colors ${
                     isActive
-                      ? "text-primary"
-                      : "text-muted-foreground hover:text-foreground"
+                      ? "text-[var(--foreground)]"
+                      : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                   }`}
-                  style={{ fontFamily: "var(--font-sans)" }}
                 >
                   {item.label}
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-[10px] left-0 right-0 h-[1.5px] bg-[var(--primary)]"
+                    />
+                  )}
                 </Link>
               );
             })}
@@ -172,38 +174,38 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
             type="button"
             onClick={openFromDesktopPill}
             aria-label="Open command palette"
-            className="manga-button-secondary !px-3 !py-1.5 !gap-1.5 min-w-[44px] min-h-[42px] text-xs"
-            style={{ fontFamily: "var(--font-mono)" }}
+            className="btn-secondary !px-3 !py-2 !gap-2 min-h-[38px] font-mono text-[11px]"
           >
+            <Search size={13} className="text-[var(--muted-foreground)]" aria-hidden="true" />
             {platform === "mac" && (
-              <>
-                <kbd className="px-1.5 py-0.5 text-[11px] leading-none border border-current/35">
+              <span className="flex items-center gap-1">
+                <kbd className="px-1.5 py-0.5 text-[10px] leading-none border border-[var(--border)] bg-[var(--background)] rounded-[2px]">
                   ⌘
                 </kbd>
-                <kbd className="px-1.5 py-0.5 text-[11px] leading-none border border-current/35">
+                <kbd className="px-1.5 py-0.5 text-[10px] leading-none border border-[var(--border)] bg-[var(--background)] rounded-[2px]">
                   K
                 </kbd>
-              </>
+              </span>
             )}
             {platform === "other" && (
-              <>
-                <kbd className="px-1.5 py-0.5 text-[11px] leading-none border border-current/35">
+              <span className="flex items-center gap-1">
+                <kbd className="px-1.5 py-0.5 text-[10px] leading-none border border-[var(--border)] bg-[var(--background)] rounded-[2px]">
                   Ctrl
                 </kbd>
-                <kbd className="px-1.5 py-0.5 text-[11px] leading-none border border-current/35">
+                <kbd className="px-1.5 py-0.5 text-[10px] leading-none border border-[var(--border)] bg-[var(--background)] rounded-[2px]">
                   K
                 </kbd>
-              </>
+              </span>
             )}
             {platform === "neutral" && (
-              <kbd className="px-1.5 py-0.5 text-[11px] leading-none border border-current/35">
+              <kbd className="px-1.5 py-0.5 text-[10px] leading-none border border-[var(--border)] bg-[var(--background)] rounded-[2px]">
                 K
               </kbd>
             )}
           </button>
         </div>
 
-        {/* Zone 3 (Right Mobile): Menu button */}
+        {/* Right Mobile: Menu trigger */}
         <div className="flex md:hidden items-center gap-2 shrink-0">
           <button
             ref={mobileMenuBtnRef}
@@ -211,11 +213,10 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
             onClick={() => setOpen(true)}
             aria-label="Open menu"
             aria-expanded={open}
-            className="manga-button-secondary !px-3 !py-1.5 !gap-1.5 min-w-[44px] min-h-[42px] text-xs"
-            style={{ fontFamily: "var(--font-mono)" }}
+            className="btn-secondary !px-3.5 !py-2 !gap-2 min-w-[44px] min-h-[40px] text-xs uppercase tracking-[0.08em]"
           >
-            <Menu size={16} aria-hidden="true" />
-            <span>MENU</span>
+            <Menu size={15} aria-hidden="true" />
+            <span>Menu</span>
           </button>
         </div>
       </header>
@@ -229,89 +230,82 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[100] md:hidden flex flex-col bg-[var(--background)] text-[var(--foreground)] overflow-y-auto"
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 z-[100] md:hidden flex flex-col bg-[var(--obsidian)] text-[var(--obsidian-ink)] overflow-y-auto"
           >
-            <div className="halftone" aria-hidden="true" />
-
-            <div className="relative z-10 flex items-center justify-between px-6 min-h-[68px] py-3 bg-[var(--background)] border-b border-dashed border-[var(--primary)]">
+            <div className="flex items-center justify-between px-6 min-h-[68px] py-3 border-b border-[var(--obsidian-rule)]">
               <Link
                 href="/"
                 aria-label="Joel Akinlosotu — Home"
                 onClick={() => setOpen(false)}
-                className="group inline-flex items-center min-w-[44px] min-h-[44px] py-1"
+                className="inline-flex items-center gap-3 min-h-[44px]"
               >
-                <span className="hanko-stamp">JA</span>
+                <span className="inline-flex items-center justify-center w-9 h-9 border border-[var(--obsidian-ink)]/30 bg-[var(--obsidian-ink)] text-[var(--obsidian)] font-serif text-base font-medium rounded-[2px]">
+                  JA
+                </span>
+                <span className="text-sm font-medium text-[var(--obsidian-ink)]">
+                  Joel Akinlosotu
+                </span>
               </Link>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close menu"
-                className="manga-button-secondary !px-3 !py-1.5 !gap-1.5 min-w-[44px] min-h-[42px] text-xs"
-                style={{ fontFamily: "var(--font-mono)" }}
+                className="btn-ghost-dark !px-3.5 !py-2 !gap-1.5 min-h-[40px] text-xs uppercase tracking-[0.08em]"
               >
-                <X size={16} aria-hidden="true" />
-                <span>CLOSE</span>
+                <X size={15} aria-hidden="true" />
+                <span>Close</span>
               </button>
             </div>
 
-            <div
-              className="relative z-10 flex items-center justify-between gap-2 px-6 py-2.5 border-b border-dashed border-[var(--border)]/35 bg-[var(--card)]/85 text-[11px] uppercase tracking-[0.1em] text-[var(--muted-foreground)]"
-              style={{ fontFamily: "var(--font-mono)" }}
-            >
-              <span>ISSUE // NAV</span>
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
+            <div className="flex items-center justify-between gap-2 px-6 py-3 border-b border-[var(--obsidian-rule)] font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--obsidian-muted)]">
+              <span>Index</span>
+              <span className="inline-flex items-center gap-2 whitespace-nowrap">
                 <span
-                  className="w-1.5 h-1.5 rounded-full bg-[var(--primary)] availability-dot shrink-0"
+                  className="w-1.5 h-1.5 rounded-full bg-[var(--obsidian-accent)] availability-dot shrink-0"
                   aria-hidden="true"
                 />
-                <LiveTime compact /> · AVAILABLE FOR Q1
+                <LiveTime compact />
               </span>
             </div>
 
-            <nav aria-label="Mobile navigation" className="relative z-10 flex-1 flex flex-col justify-center px-6 py-4">
+            <nav aria-label="Mobile navigation" className="flex-1 flex flex-col justify-center px-6 py-6">
               {MOBILE_NAV_ITEMS.map((item, i) => {
-                const isActive = pathname === item.href;
+                const isActive =
+                  item.href === "/"
+                    ? pathname === "/"
+                    : pathname.startsWith(item.href);
                 return (
                   <m.div
                     key={item.href}
-                    initial={{ opacity: 0, x: -16 }}
+                    initial={{ opacity: 0, x: -12 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.25, delay: 0.05 + i * 0.04 }}
+                    transition={{ duration: 0.28, delay: 0.04 + i * 0.045, ease: [0.22, 1, 0.36, 1] }}
                   >
                     <Link
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      className={`group flex items-center justify-between gap-4 py-4 border-b border-dashed border-[var(--border)]/35 ${
+                      className={`group flex items-center justify-between gap-4 py-5 border-b border-[var(--obsidian-rule)] ${
                         i === 0 ? "border-t" : ""
                       } transition-colors ${
                         isActive
-                          ? "text-[var(--primary)]"
-                          : "text-[var(--foreground)] hover:text-[var(--primary)]"
+                          ? "text-[var(--obsidian-accent)]"
+                          : "text-[var(--obsidian-ink)] hover:text-[var(--obsidian-accent)]"
                       }`}
                     >
                       <span className="flex items-baseline gap-4 min-w-0">
-                        <span
-                          className="text-xs font-bold tabular-nums tracking-[0.12em] text-[var(--muted-foreground)] group-hover:text-[var(--primary)]"
-                          style={{ fontFamily: "var(--font-mono)" }}
-                        >
+                        <span className="font-mono text-xs tabular-nums text-[var(--obsidian-muted)]">
                           {item.num}
                         </span>
-                        <span
-                          className="text-[2.5rem] leading-none uppercase tracking-[0.03em]"
-                          style={{ fontFamily: "var(--font-manga-heading)" }}
-                        >
+                        <span className="font-serif text-[2.5rem] leading-none tracking-[-0.03em]">
                           {item.label}
                         </span>
                       </span>
 
-                      <span className="flex items-center gap-2.5 shrink-0">
+                      <span className="flex items-center gap-3 shrink-0">
                         {isActive && (
-                          <span
-                            className="px-2 py-0.5 border-2 border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] font-bold uppercase tracking-[0.12em] -rotate-2"
-                            style={{ fontFamily: "var(--font-mono)" }}
-                          >
-                            NOW
+                          <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--obsidian-accent)]">
+                            Current
                           </span>
                         )}
                         <ArrowRight
@@ -326,40 +320,38 @@ export function TopNav({ projects }: { projects: CommandProjectItem[] }) {
               })}
             </nav>
 
-            <div className="relative z-10 px-6 pt-5 pb-6 border-t-4 border-[var(--border)] bg-[var(--card)] space-y-3">
+            <div className="px-6 pt-5 pb-7 border-t border-[var(--obsidian-rule)] bg-[var(--obsidian-surface)] space-y-3">
               <Link
                 href="/contact"
                 onClick={() => setOpen(false)}
-                className="manga-button w-full justify-between text-base"
+                className="btn-vermilion w-full justify-between !py-3.5 text-sm"
               >
                 <span>Start a project</span>
-                <ArrowRight size={16} aria-hidden="true" />
+                <ArrowRight size={15} aria-hidden="true" />
               </Link>
 
               <button
                 type="button"
                 onClick={openFromMobileDrawer}
-                className="manga-button-secondary w-full justify-between !py-3 text-xs"
-                style={{ fontFamily: "var(--font-mono)" }}
+                className="btn-ghost-dark w-full justify-between !py-3 font-mono text-xs"
               >
                 <span className="inline-flex items-center gap-2">
-                  <Search size={15} aria-hidden="true" />
-                  <span>Search / Jump to…</span>
+                  <Search size={14} aria-hidden="true" />
+                  <span>Search projects &amp; pages…</span>
                 </span>
-                <span className="text-[10px] opacity-75">{projects.length} WORKS</span>
+                <span className="text-[10px] text-[var(--obsidian-muted)] tabular-nums">
+                  {projects.length} works
+                </span>
               </button>
 
-              <div
-                className="pt-1 flex items-center justify-between gap-2 text-[11px] text-[var(--muted-foreground)]"
-                style={{ fontFamily: "var(--font-mono)" }}
-              >
+              <div className="pt-2 flex items-center justify-between gap-2 font-mono text-[11px] text-[var(--obsidian-muted)]">
                 <a
                   href="mailto:hello@joelakinlosotu.xyz"
-                  className="hover:text-[var(--primary)] transition-colors truncate"
+                  className="hover:text-[var(--obsidian-accent)] transition-colors truncate"
                 >
                   hello@joelakinlosotu.xyz
                 </a>
-                <span className="uppercase tracking-[0.1em] shrink-0">LAGOS · NG</span>
+                <span className="uppercase tracking-[0.1em] shrink-0">Lagos · NG</span>
               </div>
             </div>
           </m.div>

@@ -16,127 +16,93 @@ export function CaseStudyHero({ cs }: { cs: CaseStudy }) {
   const stack = cs.cardTags.slice(0, 2).join(", ");
 
   return (
-    <section className="cs-hero relative w-full min-h-[560px] lg:min-h-[680px] border-b-4 border-[var(--border)] pt-[68px] md:pt-[76px] overflow-hidden bg-[#1C1C20]">
-      {/* Full-bleed manga monochrome background layer */}
-      <figure className="cs-hero-frame absolute inset-0 w-full h-full bg-[#1C1C20]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src={cs.heroImage}
-          alt={cs.heroImageAlt}
-          className="cs-hero-splash-img block h-full w-full object-cover object-top"
-          loading="eager"
-          fetchPriority="high"
-        />
-      </figure>
-
-      {/* Atmospheric halftone + dark scrim over full-bleed cover */}
-      <div
-        aria-hidden="true"
-        className="halftone"
-        style={{
-          backgroundImage: "radial-gradient(rgba(250, 250, 248, 0.25) 1.25px, transparent 1.25px)",
-          backgroundSize: "7px 7px",
-          opacity: 0.28,
-        }}
-      />
-      <div aria-hidden="true" className="absolute inset-0 bg-[#0A0A0A]/45 pointer-events-none" />
-
-      {/* Overlapping foreground Manga Splash Cover Panel */}
-      <div className="relative z-10 mx-auto max-w-6xl px-5 py-[90px] sm:px-8 lg:px-12 lg:py-[120px]">
-        <div className="manga-panel relative overflow-hidden">
-          {/* Massive JP Case File Watermark */}
-          <span
-            aria-hidden="true"
-            className="jp-accent pointer-events-none select-none absolute right-3 top-2 sm:right-8 sm:top-4 text-[5.5rem] sm:text-[9rem] lg:text-[12rem] font-black leading-none text-[var(--primary)] opacity-20"
-            style={{ fontFamily: "var(--font-manga-jp)" }}
-          >
-            事件簿
-          </span>
-
-          <div className="relative z-10">
-            <p className="lp-section-label mb-4">
-              Case Study{" "}
-              <span className="jp-accent ml-2 font-black text-[var(--primary)]" aria-hidden="true">
-                事例研究
-              </span>
-            </p>
-
-            <h1
-              className="inline-block max-w-full break-words uppercase tracking-[0.02em] leading-[0.92] text-[var(--foreground)]"
-              style={{
-                fontFamily: "var(--font-manga-heading)",
-                fontSize: "clamp(4rem, 10vw, 8rem)",
-                transform: "rotate(-2deg)",
-              }}
-            >
-              {cs.title}
-            </h1>
-
-            <p className="cs-hero-subtitle mt-6 max-w-2xl text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg">
-              {cs.tagline}
-            </p>
-
-            {/* Anime Stat Block */}
-            <dl
-              className="mt-8 grid grid-cols-2 gap-5 border-t-4 border-[var(--border)] pt-6 sm:grid-cols-3 lg:grid-cols-5"
-              style={{ fontFamily: "var(--font-sans)" }}
-            >
-              <div className="min-w-0 border-l-4 border-[var(--primary)] pl-3">
-                <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
-                  Client
-                </dt>
-                <dd className="mt-1 text-xs font-bold uppercase tracking-[0.04em] text-[var(--foreground)] sm:text-sm">
-                  {cs.title}
-                </dd>
-              </div>
-              <div className="min-w-0 border-l-4 border-[var(--primary)] pl-3">
-                <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
-                  Role
-                </dt>
-                <dd className="mt-1 text-xs font-bold uppercase tracking-[0.04em] text-[var(--foreground)] sm:text-sm">
-                  {role}
-                </dd>
-              </div>
-              <div className="min-w-0 border-l-4 border-[var(--primary)] pl-3">
-                <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
-                  Stack
-                </dt>
-                <dd className="mt-1 text-xs font-bold uppercase tracking-[0.04em] text-[var(--foreground)] sm:text-sm">
-                  {stack}
-                </dd>
-              </div>
-              <div className="min-w-0 border-l-4 border-[var(--primary)] pl-3">
-                <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
-                  Year
-                </dt>
-                <dd className="mt-1 text-xs font-bold uppercase tabular-nums tracking-[0.04em] text-[var(--foreground)] sm:text-sm">
-                  {year}
-                </dd>
-              </div>
-              <div className="col-span-2 min-w-0 border-l-4 border-[var(--primary)] pl-3 sm:col-span-1">
-                <dt className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
-                  Duration
-                </dt>
-                <dd className="mt-1 text-xs font-bold uppercase tracking-[0.04em] text-[var(--foreground)] sm:text-sm">
-                  {cs.meta.duration}
-                </dd>
-              </div>
-            </dl>
-
-            {cs.liveUrl && (
-              <div className="mt-8">
-                <a
-                  href={cs.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cs-live-cta manga-button text-sm"
-                >
-                  View live site <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
-            )}
-          </div>
+    <section className="relative w-full pt-[68px] md:pt-[76px] border-b border-[var(--border)] bg-[var(--background)]">
+      <div className="mx-auto max-w-6xl px-5 pt-14 pb-12 sm:px-8 lg:px-12 lg:pt-20 lg:pb-16">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-6 font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+          <span>Case Study — {cs.meta.industry}</span>
+          <span className="tabular-nums">{year}</span>
         </div>
+
+        <h1
+          className="font-serif font-normal tracking-[-0.035em] leading-[0.98] text-[var(--foreground)] max-w-4xl"
+          style={{ fontSize: "clamp(2.75rem, 6.8vw, 5.5rem)" }}
+        >
+          {cs.title}
+        </h1>
+
+        <p className="mt-6 max-w-2xl text-base sm:text-lg leading-relaxed text-[var(--muted-foreground)]">
+          {cs.tagline}
+        </p>
+
+        {cs.liveUrl && (
+          <div className="mt-8">
+            <a
+              href={cs.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary"
+            >
+              View live site <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+        )}
+
+        <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-[var(--border-strong)] pt-7 sm:grid-cols-3 lg:grid-cols-5">
+          <div>
+            <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+              Client
+            </dt>
+            <dd className="mt-1.5 text-sm font-medium text-[var(--foreground)]">
+              {cs.title}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+              Role
+            </dt>
+            <dd className="mt-1.5 text-sm font-medium text-[var(--foreground)]">
+              {role}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+              Stack
+            </dt>
+            <dd className="mt-1.5 text-sm font-medium text-[var(--foreground)]">
+              {stack}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+              Year
+            </dt>
+            <dd className="mt-1.5 text-sm font-medium tabular-nums text-[var(--foreground)]">
+              {year}
+            </dd>
+          </div>
+          <div className="col-span-2 sm:col-span-1">
+            <dt className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--muted-foreground)]">
+              Duration
+            </dt>
+            <dd className="mt-1.5 text-sm font-medium text-[var(--foreground)]">
+              {cs.meta.duration}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      {/* Exhibition Cover Frame */}
+      <div className="mx-auto max-w-6xl px-5 pb-14 sm:px-8 lg:px-12 lg:pb-20">
+        <figure className="editorial-image-frame bg-[var(--obsidian)]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={cs.heroImage}
+            alt={cs.heroImageAlt}
+            className="block w-full max-h-[680px] object-cover object-top"
+            loading="eager"
+            fetchPriority="high"
+          />
+        </figure>
       </div>
     </section>
   );

@@ -70,9 +70,7 @@ function FeaturedCard({
 }) {
   const cat = getProjectCategoryMeta(project.projectCategory);
   return (
-    <div className={`lp-card group flex flex-col justify-between ${spanClass}`}>
-      <span className="lp-card-halftone" aria-hidden="true" />
-      <span className="lp-card-burst" aria-hidden="true" />
+    <article className={`lp-card group flex flex-col justify-between ${spanClass}`}>
       <a
         href={project.liveUrl}
         target="_blank"
@@ -84,63 +82,62 @@ function FeaturedCard({
           alt={`${project.title} — ${project.cardDescription}`}
           width={project.cardWidth}
           height={project.cardHeight}
-          sizes="(max-width: 768px) 100vw, 33vw"
+          sizes="(max-width: 768px) 100vw, 40vw"
           priority={index === 0}
           fetchPriority={index === 0 ? "high" : undefined}
           {...(index >= 3 ? { loading: "lazy" } : {})}
           className="lp-card-image"
         />
-        <span
-          className="absolute top-3 left-3 z-10 pointer-events-none px-2 py-0.5 border-2 border-[var(--border)] bg-[#0A0A0A]/90 text-[#FAFAF8] text-[10px] font-bold uppercase tracking-[0.12em]"
-          style={{ fontFamily: "var(--font-mono)" }}
-        >
+        <span className="absolute top-3.5 left-3.5 z-10 pointer-events-none px-2.5 py-1 bg-[var(--background)]/92 backdrop-blur-sm border border-[var(--border)] rounded-[2px] font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--foreground)]">
           {cat.shortLabel}
         </span>
       </a>
-      <div className="lp-card-body">
-        <div className="flex items-start justify-between gap-2 mb-1.5">
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="transition-colors">
-            <h3 className="lp-card-title">{project.title}</h3>
-          </a>
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="lp-card-ext text-muted-foreground transition-all"
-            aria-label={`Visit ${project.title}`}
-          >
-            <ExternalLink size={13} />
-          </a>
-        </div>
-        <div className="flex flex-wrap gap-1.5 mb-2 text-[10px] text-muted-foreground">
-          {project.cardTags.slice(0, 3).map((tag, i) => (
-            <span key={tag}>
-              {tag}
-              {i < Math.min(project.cardTags.length, 3) - 1 && (
-                <span className="ml-1.5 opacity-40">/</span>
-              )}
-            </span>
-          ))}
-        </div>
-        <p className="text-[11px] text-primary mb-2 leading-relaxed">{project.cardResults}</p>
-        <Link href={`/projects/${project.slug}`} className="lp-card-cta">
-          View Case Study <ArrowUpRight size={13} className="lp-card-cta-arrow" aria-hidden="true" />
-        </Link>
-        {project.designer && (
-          <p className="text-[9px] text-muted-foreground mt-2 pt-2 border-t border-dashed border-border">
-            UI/UX -{" "}
+      <div className="lp-card-body flex flex-1 flex-col justify-between">
+        <div>
+          <div className="flex items-start justify-between gap-2 mb-1.5">
+            <Link href={`/projects/${project.slug}`} className="min-w-0">
+              <h3 className="lp-card-title">{project.title}</h3>
+            </Link>
             <a
-              href={DESIGNER.url}
+              href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="underline hover:text-primary"
+              className="lp-card-ext text-[var(--muted-foreground)] shrink-0 mt-1.5"
+              aria-label={`Visit ${project.title}`}
             >
-              {DESIGNER.name}
+              <ExternalLink size={14} />
             </a>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-3 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
+            <span className="tabular-nums">{project.year}</span>
+            <span aria-hidden="true" className="opacity-40">·</span>
+            <span>{project.cardTags.slice(0, 2).join(" / ")}</span>
+          </div>
+          <p className="text-[13px] text-[var(--muted-foreground)] leading-relaxed">
+            {project.cardResults}
           </p>
-        )}
+        </div>
+
+        <div className="mt-5 pt-4 border-t border-[var(--border)]/70 flex flex-wrap items-center justify-between gap-2">
+          <Link href={`/projects/${project.slug}`} className="lp-card-cta !mt-0">
+            View case study <ArrowUpRight size={13} className="lp-card-cta-arrow" aria-hidden="true" />
+          </Link>
+          {project.designer && (
+            <span className="font-mono text-[10px] text-[var(--muted-foreground)]">
+              Design:{" "}
+              <a
+                href={DESIGNER.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-[var(--primary)]"
+              >
+                {DESIGNER.name}
+              </a>
+            </span>
+          )}
+        </div>
       </div>
-    </div>
+    </article>
   );
 }
 
@@ -148,13 +145,11 @@ function FeaturedSpotlightCard({ project }: { project: SelectedWorkItem }) {
   const cat = getProjectCategoryMeta(project.projectCategory);
   return (
     <article className="lp-card group grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-stretch">
-      <span className="lp-card-halftone" aria-hidden="true" />
-      <span className="lp-card-burst" aria-hidden="true" />
       <a
         href={project.liveUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="lp-card-media relative block overflow-hidden lg:border-b-0 lg:border-r-4 lg:border-[var(--border)]"
+        className="lp-card-media relative block overflow-hidden lg:border-b-0 lg:border-r lg:border-[var(--border)]"
       >
         <Image
           src={project.cardImage}
@@ -162,67 +157,55 @@ function FeaturedSpotlightCard({ project }: { project: SelectedWorkItem }) {
           width={project.cardWidth}
           height={project.cardHeight}
           sizes="(max-width: 1024px) 100vw, 55vw"
-          className="w-full h-full min-h-[240px] lg:min-h-[320px] aspect-[16/10] lg:aspect-auto object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+          className="w-full h-full min-h-[240px] lg:min-h-[340px] aspect-[16/10] lg:aspect-auto object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
-        <span
-          className="absolute top-3 left-3 z-10 pointer-events-none px-2 py-0.5 border-2 border-[var(--border)] bg-[#0A0A0A]/90 text-[#FAFAF8] text-[10px] font-bold uppercase tracking-[0.12em]"
-          style={{ fontFamily: "var(--font-mono)" }}
-        >
+        <span className="absolute top-3.5 left-3.5 z-10 pointer-events-none px-2.5 py-1 bg-[var(--background)]/92 backdrop-blur-sm border border-[var(--border)] rounded-[2px] font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--foreground)]">
           {cat.shortLabel}
         </span>
       </a>
-      <div className="lp-card-body flex flex-col justify-between gap-5 p-6 sm:p-8">
+      <div className="lp-card-body flex flex-col justify-between gap-6 p-7 sm:p-9">
         <div>
-          <p
-            className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)] mb-1"
-            style={{ fontFamily: "var(--font-mono)" }}
-          >
+          <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--muted-foreground)] mb-2 tabular-nums">
             {project.industry} · {project.year}
           </p>
           <div className="flex items-start justify-between gap-3">
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-              <h3
-                className="text-3xl sm:text-4xl font-normal uppercase tracking-[0.03em] leading-[1.05] text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors"
-                style={{ fontFamily: "var(--font-manga-heading)" }}
-              >
+            <Link href={`/projects/${project.slug}`}>
+              <h3 className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.025em] leading-[1.08] text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
                 {project.title}
               </h3>
-            </a>
+            </Link>
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="lp-card-ext shrink-0 text-muted-foreground transition-all mt-1"
+              className="lp-card-ext shrink-0 text-[var(--muted-foreground)] mt-1.5"
               aria-label={`Visit ${project.title}`}
             >
-              <ExternalLink size={14} />
+              <ExternalLink size={15} />
             </a>
           </div>
-          <p className="text-sm text-[var(--muted-foreground)] mt-3 leading-relaxed">
+          <p className="text-sm sm:text-[15px] text-[var(--muted-foreground)] mt-4 leading-relaxed">
             {project.cardDescription}
           </p>
-          <p className="text-xs sm:text-sm font-medium text-[var(--primary)] mt-3 leading-relaxed">
+          <p className="text-sm font-medium text-[var(--primary)] mt-3.5 leading-relaxed">
             {project.cardResults}
           </p>
-          <div className="flex flex-wrap gap-1.5 mt-4 text-[10px] text-muted-foreground">
+          <div className="flex flex-wrap gap-2 mt-5 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
             {project.cardTags.slice(0, 4).map((tag, i) => (
               <span key={tag}>
                 {tag}
                 {i < Math.min(project.cardTags.length, 4) - 1 && (
-                  <span className="ml-1.5 opacity-40">/</span>
+                  <span className="ml-2 opacity-40">/</span>
                 )}
               </span>
             ))}
           </div>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-dashed border-border">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-[var(--border)]">
           <Link href={`/projects/${project.slug}`} className="lp-card-cta !mt-0">
-            View Case Study <ArrowUpRight size={14} className="lp-card-cta-arrow" aria-hidden="true" />
+            View case study <ArrowUpRight size={14} className="lp-card-cta-arrow" aria-hidden="true" />
           </Link>
-          <span
-            className="text-[11px] uppercase tracking-[0.08em] text-muted-foreground tabular-nums"
-            style={{ fontFamily: "var(--font-mono)" }}
-          >
+          <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] tabular-nums">
             {project.duration}
           </span>
         </div>
@@ -344,20 +327,17 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
 
   const visibleTabs: { id: ProjectViewMode; label: string }[] = wheelAvailable
     ? [
-        { id: "stage", label: "STAGE" },
-        { id: "wheel", label: "WHEEL" },
-        { id: "index", label: "INDEX" },
+        { id: "stage", label: "Stage" },
+        { id: "wheel", label: "Wheel" },
+        { id: "index", label: "Index" },
       ]
     : [
-        { id: "stage", label: "STAGE" },
-        { id: "index", label: "INDEX" },
+        { id: "stage", label: "Stage" },
+        { id: "index", label: "Index" },
       ];
 
   const selectView = (next: ProjectViewMode) => {
     setView(next);
-    if (next === "wheel") {
-      window.dispatchEvent(new CustomEvent("ja-slash-trigger"));
-    }
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
@@ -391,8 +371,8 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
 
   return (
     <div className="project-view-switcher">
-      {/* Unified Controls Bar: Category Filter Chips + Stage/Wheel/Index Switcher */}
-      <div className="mb-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      {/* Controls Rail: Category Filters + View Switcher */}
+      <div className="mb-8 pb-5 border-b border-[var(--border)] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div
           role="group"
           aria-label="Filter featured work by category"
@@ -406,16 +386,15 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
                 type="button"
                 aria-pressed={active}
                 onClick={() => setCategory(btn.id)}
-                className={`inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 border-2 border-[var(--border)] text-[11px] font-bold uppercase tracking-[0.07em] cursor-pointer transition-all ${
+                className={`inline-flex items-center gap-2 min-h-[36px] px-3.5 py-1.5 rounded-[2px] border text-xs font-medium cursor-pointer transition-colors ${
                   active
-                    ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[3px_3px_0_var(--border)] -translate-x-px -translate-y-px"
-                    : "bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)] shadow-[2px_2px_0_var(--border)]"
+                    ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
+                    : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:border-[var(--foreground)] hover:text-[var(--foreground)]"
                 }`}
-                style={{ fontFamily: "var(--font-mono)" }}
               >
                 <span>{btn.label}</span>
-                <span className="tabular-nums opacity-80">
-                  ({String(counts[btn.id]).padStart(2, "0")})
+                <span className="font-mono text-[10px] tabular-nums opacity-70">
+                  {String(counts[btn.id]).padStart(2, "0")}
                 </span>
               </button>
             );
@@ -423,10 +402,10 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
 
           <a
             href="#playable-lab"
-            className="inline-flex items-center gap-1.5 min-h-[36px] px-3 py-1 border-2 border-dashed border-[var(--border)]/60 bg-transparent text-[11px] font-bold uppercase tracking-[0.07em] text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
-            style={{ fontFamily: "var(--font-mono)" }}
+            className="inline-flex items-center gap-1.5 min-h-[36px] px-3.5 py-1.5 rounded-[2px] border border-[var(--border)]/70 bg-transparent text-xs font-medium text-[var(--muted-foreground)] hover:border-[var(--primary)] hover:text-[var(--primary)] transition-colors"
           >
-            <span>R&amp;D Lab (01)</span>
+            <span>R&amp;D Lab</span>
+            <span className="font-mono text-[10px] tabular-nums opacity-70">03</span>
             <ArrowDown size={12} aria-hidden="true" />
           </a>
         </div>
@@ -434,7 +413,7 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
         <div
           role="tablist"
           aria-label="Project view"
-          className="inline-flex self-start lg:self-auto items-center border border-dashed border-[var(--border)]/60 p-0.5 font-mono text-[11px] uppercase tracking-[0.06em]"
+          className="inline-flex self-start lg:self-auto items-center border border-[var(--border)] bg-[var(--card)] rounded-[2px] p-0.5 text-xs font-medium"
         >
           {visibleTabs.map((tab, i) => {
             const active = view === tab.id;
@@ -452,9 +431,9 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
                 tabIndex={active ? 0 : -1}
                 onClick={() => selectView(tab.id)}
                 onKeyDown={(e) => handleViewKeyDown(e, i)}
-                className={`min-h-[34px] px-3 py-1 cursor-pointer transition-colors ${
+                className={`min-h-[32px] px-3.5 py-1 rounded-[1px] cursor-pointer transition-colors ${
                   active
-                    ? "bg-[var(--secondary)] text-[var(--foreground)] font-medium"
+                    ? "bg-[var(--foreground)] text-[var(--background)]"
                     : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
                 }`}
               >
@@ -465,23 +444,19 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
         </div>
       </div>
 
-      {/* Category context note when filtered */}
+      {/* Active Category Note */}
       {activeCategoryMeta && (
-        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-l-4 border-[var(--primary)] bg-[var(--card)] border-y border-r border-[var(--border)]/25">
-          <p className="text-xs sm:text-sm text-[var(--muted-foreground)]">
-            <span
-              className="font-bold uppercase tracking-[0.08em] text-[var(--foreground)] mr-2"
-              style={{ fontFamily: "var(--font-mono)" }}
-            >
-              {activeCategoryMeta.label}:
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border)]/60">
+          <p className="text-sm text-[var(--muted-foreground)]">
+            <span className="font-medium text-[var(--foreground)] mr-2">
+              {activeCategoryMeta.label} —
             </span>
             {activeCategoryMeta.description}
           </p>
           <button
             type="button"
             onClick={() => setCategory("all")}
-            className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--primary)] underline decoration-dashed underline-offset-4 cursor-pointer"
-            style={{ fontFamily: "var(--font-mono)" }}
+            className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--primary)] underline underline-offset-4 cursor-pointer"
           >
             Reset filter
           </button>
@@ -500,7 +475,7 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
         {category === "all" ? (
           <div
             data-stage-grid=""
-            className="grid grid-cols-1 md:grid-cols-4 gap-8 lg:gap-10 px-2 py-4 overflow-x-clip"
+            className="grid grid-cols-1 md:grid-cols-4 gap-7 lg:gap-8 overflow-x-clip"
           >
             {filtered.map((project, i) => (
               <FeaturedCard
@@ -512,13 +487,13 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
             ))}
           </div>
         ) : filtered.length === 1 ? (
-          <div data-stage-grid="" className="px-2 py-4">
+          <div data-stage-grid="">
             <FeaturedSpotlightCard project={filtered[0]} />
           </div>
         ) : (
           <div
             data-stage-grid=""
-            className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10 px-2 py-4 overflow-x-clip"
+            className="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8 overflow-x-clip"
           >
             {filtered.map((project, i) => (
               <FeaturedCard
@@ -545,11 +520,8 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
             filtered.length >= 3 ? (
               <ProjectWheel key={category} projects={wheelData} />
             ) : (
-              <div className="space-y-6 px-2 py-4">
-                <p
-                  className="text-xs uppercase tracking-[0.1em] text-[var(--muted-foreground)]"
-                  style={{ fontFamily: "var(--font-mono)" }}
-                >
+              <div className="space-y-6">
+                <p className="font-mono text-xs uppercase tracking-[0.1em] text-[var(--muted-foreground)]">
                   Showing card view — wheel requires at least 3 projects.
                 </p>
                 {filtered.length === 1 ? (
@@ -576,56 +548,31 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
         hidden={view !== "index"}
         className="project-view-panel"
       >
-        <div className="rpg-palette-surface relative overflow-hidden border-4 border-[var(--border)] bg-[#1C1C20] text-[#EDEAE2] shadow-[8px_8px_0_#9A3221]">
-          <div
-            aria-hidden="true"
-            className="halftone"
-            style={{
-              backgroundImage: "radial-gradient(rgba(250, 250, 248, 0.25) 1.25px, transparent 1.25px)",
-              backgroundSize: "8px 8px",
-              opacity: 0.22,
-            }}
-          />
-
-          <div className="relative z-10 flex items-center justify-between gap-2 px-4 sm:px-6 py-2.5 bg-[#9A3221] text-[#FAFAF8] border-b-4 border-[#FAFAF8]">
-            <div className="flex items-center gap-3 min-w-0">
-              <span
-                className="text-sm font-black tracking-[0.16em] whitespace-nowrap"
-                style={{ fontFamily: "var(--font-manga-jp)" }}
-              >
-                実戦目録
-              </span>
-              <span
-                className="hidden sm:inline text-xs uppercase tracking-[0.14em]"
-                style={{ fontFamily: "var(--font-mono)" }}
-              >
-                // {activeCategoryMeta ? activeCategoryMeta.label.toUpperCase() : "TACTICAL INDEX"}
-              </span>
-            </div>
-            <span
-              className="px-2.5 py-0.5 bg-[#0A0A0A] text-[#FAFAF8] border-2 border-[#FAFAF8] text-[11px] font-bold uppercase tracking-[0.1em] shrink-0 tabular-nums"
-              style={{ fontFamily: "var(--font-mono)" }}
-            >
+        <div className="relative overflow-hidden border border-[var(--obsidian-rule)] bg-[var(--obsidian)] text-[var(--obsidian-ink)] rounded-[2px]">
+          <div className="flex items-center justify-between gap-2 px-5 sm:px-7 py-3.5 bg-[var(--obsidian-surface)] border-b border-[var(--obsidian-rule)]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--obsidian-ink)]">
+              {activeCategoryMeta ? activeCategoryMeta.label : "Project Index"}
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--obsidian-accent)] tabular-nums">
               {String(filtered.length).padStart(2, "0")}{" "}
-              {filtered.length === 1 ? "RECORD" : "RECORDS"}
+              {filtered.length === 1 ? "entry" : "entries"}
             </span>
           </div>
 
-          <div className="index-table-wrap relative z-10 p-4 sm:p-6">
+          <div className="index-table-wrap p-4 sm:p-7">
             <div
-              className="hidden md:grid md:grid-cols-[minmax(0,1.9fr)_minmax(0,1.15fr)_minmax(0,1.3fr)_56px_minmax(0,1.5fr)_24px] gap-4 pb-3 border-b-4 border-[#E06B56] text-xs font-black uppercase tracking-[0.12em] text-[#E06B56]"
-              style={{ fontFamily: "var(--font-manga-jp)" }}
+              className="hidden md:grid md:grid-cols-[minmax(0,1.9fr)_minmax(0,1.15fr)_minmax(0,1.3fr)_56px_minmax(0,1.5fr)_24px] gap-4 pb-3 border-b border-[var(--obsidian-rule)] font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--obsidian-muted)]"
               aria-hidden="true"
             >
-              <span>案件 Project</span>
-              <span>分類 Category</span>
-              <span>業界 Sector</span>
-              <span>年 Year</span>
-              <span>技術 Stack</span>
+              <span>Project</span>
+              <span>Category</span>
+              <span>Sector</span>
+              <span>Year</span>
+              <span>Stack</span>
               <span className="text-right">→</span>
             </div>
 
-            <ul data-index-rows="" className="mt-2">
+            <ul data-index-rows="" className="mt-1">
               {filtered.map((cs) => {
                 const cat = getProjectCategoryMeta(cs.projectCategory);
                 return (
@@ -634,32 +581,25 @@ export function SelectedWorkBrowser({ projects }: { projects: SelectedWorkItem[]
                       href={`/projects/${cs.slug}`}
                       data-index-row=""
                       data-preview={cs.cardImage}
-                      className="group rpg-item-active rpg-index-row grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,1.9fr)_minmax(0,1.15fr)_minmax(0,1.3fr)_56px_minmax(0,1.5fr)_24px] items-center gap-x-4 gap-y-1 py-3.5 min-h-[48px] border-b-2 border-dashed border-[#FAFAF8]/20 transition-colors px-4 -mx-1 focus-visible:outline-2 focus-visible:outline-[#E06B56] focus-visible:outline-offset-[-2px]"
-                      style={{ fontFamily: "var(--font-sans)" }}
+                      className="group editorial-row-link grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,1.9fr)_minmax(0,1.15fr)_minmax(0,1.3fr)_56px_minmax(0,1.5fr)_24px] items-center gap-x-4 gap-y-1 py-4 min-h-[52px] border-b border-[var(--obsidian-rule)] px-3 -mx-3 rounded-[2px]"
                     >
-                      <span className="text-base font-bold uppercase tracking-[0.04em] text-[#FAFAF8] transition-colors">
+                      <span className="font-serif text-lg tracking-[-0.015em] text-[var(--obsidian-ink)] group-hover:text-[var(--obsidian-accent)] transition-colors">
                         {cs.title}
                       </span>
-                      <span
-                        className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#E06B56] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] col-span-2 md:col-span-1 transition-colors"
-                        style={{ fontFamily: "var(--font-mono)" }}
-                      >
+                      <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--obsidian-accent)] col-span-2 md:col-span-1">
                         {cat.shortLabel}
                       </span>
-                      <span className="text-xs font-bold uppercase tracking-[0.05em] text-[#B0AFA9] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] col-span-2 md:col-span-1 transition-colors">
+                      <span className="text-xs text-[var(--obsidian-muted)] group-hover:text-[var(--obsidian-ink)] col-span-2 md:col-span-1 transition-colors">
                         {cs.industry}
                       </span>
-                      <span
-                        className="text-xs font-bold tabular-nums text-[#B0AFA9] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] row-start-1 col-start-2 md:row-start-auto md:col-start-auto justify-self-end md:justify-self-start transition-colors"
-                        style={{ fontFamily: "var(--font-mono)" }}
-                      >
+                      <span className="font-mono text-xs tabular-nums text-[var(--obsidian-muted)] row-start-1 col-start-2 md:row-start-auto md:col-start-auto justify-self-end md:justify-self-start">
                         {cs.year}
                       </span>
-                      <span className="text-xs font-bold uppercase tracking-[0.04em] text-[#B0AFA9] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] col-span-2 md:col-span-1 transition-colors">
+                      <span className="font-mono text-[11px] text-[var(--obsidian-muted)] col-span-2 md:col-span-1">
                         {cs.cardTags.slice(0, 3).join(" / ")}
                       </span>
                       <span
-                        className="hidden md:inline-flex justify-self-end text-[#E06B56] group-hover:text-[#FAFAF8] group-focus-visible:text-[#FAFAF8] transition-colors"
+                        className="hidden md:inline-flex justify-self-end text-[var(--obsidian-muted)] group-hover:text-[var(--obsidian-accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                         aria-hidden="true"
                       >
                         <ArrowUpRight size={15} />

@@ -28,7 +28,7 @@ export function IndustriesMarquee() {
     const observer = new ResizeObserver((entries) => {
       for (const entry of entries) {
         const width = entry.contentRect.width;
-        const duration = (width / 2) / 30; // 30px per second
+        const duration = width / 2 / 34;
         track.style.animationDuration = `${duration}s`;
       }
     });
@@ -37,25 +37,24 @@ export function IndustriesMarquee() {
   }, []);
 
   return (
-    <section className="relative flex w-full items-stretch bg-[var(--primary)] text-[var(--primary-foreground)] border-t-4 border-[var(--border)] overflow-hidden" style={{ fontFamily: "var(--font-mono)" }}>
-      {/* Fixed label container on the left */}
-      <div className="relative z-10 flex items-center bg-[var(--primary)] px-6 py-4 md:px-8 lg:px-12 shrink-0">
-        <span className="text-xs md:text-sm font-bold uppercase tracking-[0.1em] whitespace-nowrap">
-          Industries worked in
+    <section className="relative flex w-full items-stretch bg-[var(--obsidian)] text-[var(--obsidian-ink)] border-y border-[var(--obsidian-rule)] overflow-hidden">
+      <div className="relative z-10 flex items-center bg-[var(--obsidian)] px-6 py-4 md:px-10 shrink-0 border-r border-[var(--obsidian-rule)]">
+        <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--obsidian-accent)] whitespace-nowrap">
+          Sectors
         </span>
       </div>
-      
-      {/* Decorative vertical separator */}
-      <div className="w-px bg-[var(--primary-foreground)]/30 my-3 shrink-0 z-10 relative hidden md:block" />
 
-      {/* Scrolling track container */}
-      <div className="flex-1 overflow-hidden flex items-center relative [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
-        <div className="marquee-track flex items-center" ref={trackRef} style={{ paddingLeft: "1rem" }}>
+      <div className="flex-1 overflow-hidden flex items-center relative [mask-image:linear-gradient(to_right,transparent,black_4%,black_96%,transparent)]">
+        <div className="marquee-track flex items-center py-4" ref={trackRef} style={{ paddingLeft: "1.5rem" }}>
           {doubled.map((industry, i) => (
-            <span key={i} className="flex items-center text-xs md:text-sm font-medium uppercase tracking-wider whitespace-nowrap pr-8">
+            <span
+              key={i}
+              className="flex items-center font-serif text-lg md:text-xl font-normal tracking-[-0.015em] text-[var(--obsidian-ink)]/90 whitespace-nowrap pr-10"
+            >
               {industry}
-              {/* Star/dot separator between items */}
-              <span className="ml-8 text-[var(--primary-foreground)]/30 opacity-70">✦</span>
+              <span className="ml-10 text-[var(--obsidian-accent)]/60 font-mono text-xs" aria-hidden="true">
+                ·
+              </span>
             </span>
           ))}
         </div>

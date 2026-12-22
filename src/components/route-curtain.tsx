@@ -2,47 +2,33 @@
 
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
-import { NinjaSlashStage, type SlashPhase } from "@/components/ninja-slash-stage";
-import { normalizeRoutePath, resolveRouteTitle } from "@/lib/route-label";
+import { normalizeRoutePath } from "@/lib/route-label";
 
-const MIN_SHOW_MS = 130;
-const SLASH_MS = 120;
-const SPLIT_MS = 300;
-const FAILSAFE_MS = 2200;
+const DONE_MS = 520;
 
 /**
- * Full-viewport sitewide Ninja Slash transition displayed during client-side link transitions.
- * Displays destination page title + twin shinobi executing a diagonal cut reveal in <= 1s.
- * Completely skipped under reduced motion.
+ * Minimal architectural top progress bar shown during client-side route transitions.
+ * Non-blocking and skipped under prefers-reduced-motion.
  */
 export function RouteCurtain({
-  projectTitles,
+  projectTitles: _projectTitles,
 }: {
   projectTitles: Record<string, string>;
 }) {
   const pathname = usePathname();
-  const [curtain, setCurtain] = useState<{
-    visible: boolean;
-    label: string;
-    phase: SlashPhase;
-  }>({
-    visible: false,
-    label: "",
-    phase: "charge",
-  });
-
+  const [navKey, setNavKey] = useState(0);
+  const [active, setActive] = useState(false);
+  const timerRef = useRef<number | null>(null);
   const prevPathnameRef = useRef(pathname);
-  const shownAtRef = useRef(0);
-  const timersRef = useRef<number[]>([]);
-
-  const clearAllTimers = () => {
-    for (const id of timersRef.current) {
-      window.clearTimeout(id);
-    }
-    timersRef.current = [];
-  };
 
   useEffect(() => {
+    const clear = () => {
+      if (timerRef.current !== null) {
+        window.clearTimeout(timerRef.current);
+        timerRef.current = null;
+      }
+    };
+
     const handleClick = (event: MouseEvent) => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       if (
@@ -84,73 +70,36 @@ export function RouteCurtain({
         return;
       }
 
-      clearAllTimers();
-      shownAtRef.current = performance.now();
-      setCurtain({
-        visible: true,
-        label: resolveRouteTitle(dest.pathname, projectTitles),
-        phase: "charge",
-      });
-
-      const failsafeId = window.setTimeout(() => {
-        setCurtain((prev) => (prev.visible ? { ...prev, visible: false } : prev));
-      }, FAILSAFE_MS);
-      timersRef.current.push(failsafeId);
+      clear();
+      setNavKey((k) => k + 1);
+      setActive(true);
+      timerRef.current = window.setTimeout(() => {
+        setActive(false);
+        timerRef.current = null;
+      }, DONE_MS + 1200);
     };
 
     document.addEventListener("click", handleClick, true);
     return () => {
       document.removeEventListener("click", handleClick, true);
-      clearAllTimers();
+      clear();
     };
-  }, [projectTitles]);
+  }, []);
 
   useEffect(() => {
     if (pathname === prevPathnameRef.current) return;
     prevPathnameRef.current = pathname;
 
-    clearAllTimers();
-    const elapsed = performance.now() - shownAtRef.current;
-    const chargeHold = Math.max(0, MIN_SHOW_MS - elapsed);
-
-    const slashId = window.setTimeout(() => {
-      setCurtain((prev) => (prev.visible ? { ...prev, phase: "slash" } : prev));
-    }, chargeHold);
-
-    const splitId = window.setTimeout(() => {
-      setCurtain((prev) => (prev.visible ? { ...prev, phase: "split" } : prev));
-    }, chargeHold + SLASH_MS);
-
-    const doneId = window.setTimeout(() => {
-      setCurtain((prev) => (prev.visible ? { ...prev, visible: false } : prev));
-    }, chargeHold + SLASH_MS + SPLIT_MS);
-
-    timersRef.current.push(slashId, splitId, doneId);
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+    }
+    timerRef.current = window.setTimeout(() => {
+      setActive(false);
+      timerRef.current = null;
+    }, DONE_MS);
   }, [pathname]);
 
-  useEffect(() => {
-    window.dispatchEvent(
-      new CustomEvent("ja-curtain-track", {
-        detail: { active: curtain.visible, phase: curtain.phase },
-      })
-    );
-  }, [curtain.visible, curtain.phase]);
+  if (!active) return null;
 
-  if (!curtain.visible) return null;
-
-  return (
-    <div
-      className="fixed inset-0 z-[9998] overflow-hidden select-none route-curtain"
-      role="presentation"
-      aria-hidden="true"
-      data-visible="true"
-      style={{
-        opacity: 1,
-        clipPath: "inset(0)",
-        pointerEvents: curtain.phase === "split" ? "none" : "auto",
-      }}
-    >
-      <NinjaSlashStage title={curtain.label} phase={curtain.phase} jpSub="突入" />
-    </div>
-  );
+  return <div key={navKey} className="route-progress-bar" aria-hidden="true" />;
 }

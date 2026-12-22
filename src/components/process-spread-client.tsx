@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, type KeyboardEvent } from "react";
-import { Check, ArrowRight, Terminal } from "lucide-react";
+import Link from "next/link";
+import { Check, ArrowRight } from "lucide-react";
 import { HOW_I_WORK_STEPS } from "@/data/how-i-work";
-
-const STEP_JP = ["傾聴", "構想", "設計", "実装"] as const;
 
 export function ProcessSpreadClient() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -28,10 +27,10 @@ export function ProcessSpreadClient() {
   };
 
   return (
-    <div className="space-y-8 md:space-y-10">
-      {/* 4-Panel Action Spread */}
+    <div className="space-y-8">
+      {/* 4-stage architectural grid */}
       <div
-        className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8"
+        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t border-l border-[var(--obsidian-rule)]"
         role="tablist"
         aria-label="Delivery process steps"
       >
@@ -49,48 +48,43 @@ export function ProcessSpreadClient() {
               tabIndex={isActive ? 0 : -1}
               onClick={() => setActiveIndex(i)}
               onKeyDown={(e) => handleKeyDown(e, i)}
-              className={`manga-panel text-left relative cursor-pointer transition-[transform,box-shadow,border-color,background-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] focus-visible:outline-2 focus-visible:outline-[#E06B56] focus-visible:outline-offset-2 ${
+              className={`group relative text-left p-6 lg:p-7 border-r border-b border-[var(--obsidian-rule)] cursor-pointer transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-[var(--obsidian-accent)] focus-visible:outline-offset-[-2px] ${
                 isActive
-                  ? "bg-[#2C2C33] text-[#EDEAE2] border-[#E06B56] shadow-[10px_10px_0_#E06B56] -translate-x-0.5 -translate-y-0.5"
-                  : "bg-[#242429] text-[#EDEAE2] border-[#DCD8CE] shadow-[6px_6px_0_#9A3221] hover:border-[#E06B56] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-[3px] active:translate-y-[3px] active:shadow-none"
+                  ? "bg-[var(--obsidian-elevated)] text-[var(--obsidian-ink)]"
+                  : "bg-[var(--obsidian)] text-[var(--obsidian-ink)] hover:bg-[var(--obsidian-surface)]"
               }`}
             >
-              <div className="mb-3 flex items-center justify-between gap-2 border-b-2 border-dashed border-[#FAFAF8]/30 pb-2 font-mono text-xs uppercase tracking-[0.12em]">
-                <span className="inline-flex items-center gap-2 font-bold text-[#E06B56]">
-                  <span>{step.code}</span>
-                  {isActive && (
-                    <span className="px-1.5 py-0.5 text-[9px] bg-[#E06B56] text-[#18181B] font-black leading-none">
-                      ACTIVE
-                    </span>
-                  )}
+              {/* Active top vermilion rule */}
+              <span
+                aria-hidden="true"
+                className={`absolute top-0 left-0 right-0 h-[2px] transition-colors duration-200 ${
+                  isActive
+                    ? "bg-[var(--obsidian-accent)]"
+                    : "bg-transparent group-hover:bg-[var(--obsidian-ink)]/25"
+                }`}
+              />
+
+              <div className="flex items-center justify-between gap-2 mb-6 font-mono text-[11px] uppercase tracking-[0.12em]">
+                <span
+                  className={`tabular-nums ${
+                    isActive ? "text-[var(--obsidian-accent)]" : "text-[var(--obsidian-muted)]"
+                  }`}
+                >
+                  {step.number}
+                </span>
+                <span className="inline-flex items-center gap-1 text-[10px] text-[var(--obsidian-muted)] tabular-nums">
                   {isCompleted && (
-                    <span className="inline-flex items-center gap-0.5 text-[9px] text-[#B8B5AD]">
-                      <Check size={10} aria-hidden="true" />
-                      PASSED
-                    </span>
+                    <Check size={11} className="text-[var(--obsidian-accent)]" aria-hidden="true" />
                   )}
-                </span>
-                <span className="jp-accent font-black text-[#FAFAF8]/75" aria-hidden="true">
-                  {STEP_JP[i]}
-                </span>
-              </div>
-              <div className="flex items-baseline justify-between gap-4">
-                <div className="flex items-baseline gap-4">
-                  <span
-                    className="font-mono text-3xl font-bold leading-none text-[#E06B56] tabular-nums"
-                    aria-hidden="true"
-                  >
-                    {step.number}
-                  </span>
-                  <h3 className="text-3xl sm:text-4xl font-normal uppercase tracking-[0.04em] text-[#FAFAF8]">
-                    {step.title}
-                  </h3>
-                </div>
-                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#B8B5AD] tabular-nums shrink-0">
                   {step.duration}
                 </span>
               </div>
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#B0AFA9]">
+
+              <h3 className="font-serif text-2xl sm:text-[1.75rem] font-normal tracking-[-0.02em] leading-[1.1] text-[var(--obsidian-ink)] mb-3">
+                {step.title}
+              </h3>
+
+              <p className="text-sm leading-relaxed text-[var(--obsidian-muted)]">
                 {step.body}
               </p>
             </button>
@@ -98,80 +92,68 @@ export function ProcessSpreadClient() {
         })}
       </div>
 
-      {/* Compact Delivery Trace Strip (affectui-inspired execution log) */}
+      {/* Delivery Trace Panel */}
       <div
         id={`process-trace-${activeStep.number}`}
         role="tabpanel"
         aria-labelledby={`process-tab-${activeStep.number}`}
-        className="border-4 border-[#DCD8CE] bg-[#141418] text-[#EDEAE2] shadow-[8px_8px_0_#9A3221]"
+        className="border border-[var(--obsidian-rule)] bg-[var(--obsidian-surface)] rounded-[2px] overflow-hidden"
       >
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3 bg-[#1E1E24] border-b-2 border-[#DCD8CE]/25 font-mono text-[11px] uppercase tracking-[0.1em]">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <Terminal size={14} className="text-[#E06B56] shrink-0" aria-hidden="true" />
-            <span className="font-bold text-[#FAFAF8] truncate">
-              DELIVERY_TRACE // {activeStep.code}
-            </span>
-          </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <span className="text-[#B8B5AD] tabular-nums">
-              STAGE {activeIndex + 1} / {HOW_I_WORK_STEPS.length}
-            </span>
-            <span className="px-2 py-0.5 border border-[#E06B56] text-[#E06B56] text-[10px] font-bold">
-              {activeStep.duration}
-            </span>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 px-6 py-3.5 border-b border-[var(--obsidian-rule)] font-mono text-[11px] uppercase tracking-[0.1em]">
+          <span className="text-[var(--obsidian-ink)]">
+            Delivery Trace — <span className="text-[var(--obsidian-accent)]">{activeStep.title}</span>
+          </span>
+          <span className="text-[var(--obsidian-muted)] tabular-nums">
+            Stage {activeIndex + 1} of {HOW_I_WORK_STEPS.length} · {activeStep.duration}
+          </span>
         </div>
 
-        {/* Crisp progress rail */}
-        <div className="h-1.5 w-full bg-[#242429]" aria-hidden="true">
+        <div className="h-[2px] w-full bg-[var(--obsidian-rule)]" aria-hidden="true">
           <div
-            className="h-full bg-[#E06B56] transition-[width] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)]"
+            className="h-full bg-[var(--obsidian-accent)] transition-[width] duration-350 ease-[cubic-bezier(0.22,1,0.36,1)]"
             style={{ width: `${progressPct}%` }}
           />
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-6 p-5 sm:p-6 items-center">
-          <ol className="space-y-3" aria-label={`Trace outputs for ${activeStep.title}`}>
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-8 p-6 sm:p-8 items-center">
+          <ol className="space-y-4" aria-label={`Trace outputs for ${activeStep.title}`}>
             {activeStep.trace.map((event, idx) => (
               <li
                 key={event.tag}
-                className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 sm:gap-4 pb-3 last:pb-0 border-b border-dashed border-[#FAFAF8]/15 last:border-b-0 font-mono text-xs"
+                className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 pb-4 last:pb-0 border-b border-[var(--obsidian-rule)] last:border-b-0"
               >
-                <div className="flex items-center gap-3 min-w-0">
+                <div className="flex items-center gap-3.5 min-w-0">
                   <span
-                    className={`inline-flex h-5 w-5 items-center justify-center shrink-0 border ${
+                    className={`inline-flex h-5 w-5 items-center justify-center shrink-0 rounded-full border text-[10px] font-mono ${
                       event.state === "done"
-                        ? "border-[#E06B56] bg-[#E06B56] text-[#141418]"
-                        : "border-[#FAFAF8] bg-[#242429] text-[#FAFAF8]"
+                        ? "border-[var(--obsidian-accent)] bg-[var(--obsidian-accent)] text-[#111214]"
+                        : "border-[var(--obsidian-muted)]/50 text-[var(--obsidian-muted)]"
                     }`}
                     aria-hidden="true"
                   >
                     {event.state === "done" ? (
-                      <Check size={12} strokeWidth={3} />
+                      <Check size={11} strokeWidth={2.5} />
                     ) : (
-                      <span className="text-[10px] font-bold tabular-nums">{idx + 1}</span>
+                      <span className="tabular-nums">{idx + 1}</span>
                     )}
                   </span>
-                  <span className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#E06B56] shrink-0">
-                    {event.tag}
-                  </span>
-                  <span className="text-[#EDEAE2] font-sans text-sm leading-snug">
+                  <span className="text-sm sm:text-[15px] text-[var(--obsidian-ink)] leading-snug">
                     {event.label}
                   </span>
                 </div>
-                <code className="px-2 py-0.5 border border-[#DCD8CE]/25 bg-[#242429] text-[10px] uppercase tracking-[0.08em] text-[#B8B5AD] shrink-0">
+                <code className="px-2.5 py-1 border border-[var(--obsidian-rule)] bg-[var(--obsidian)] font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--obsidian-muted)] rounded-[2px] shrink-0">
                   {event.artifact}
                 </code>
               </li>
             ))}
           </ol>
 
-          <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-3 pt-4 lg:pt-0 lg:pl-6 border-t lg:border-t-0 lg:border-l border-dashed border-[#FAFAF8]/20 shrink-0">
+          <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end justify-between gap-4 pt-5 lg:pt-0 lg:pl-8 border-t lg:border-t-0 lg:border-l border-[var(--obsidian-rule)] shrink-0">
             <div className="lg:text-right">
-              <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#B8B5AD]">
-                Client Handover
+              <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--obsidian-muted)]">
+                Handover
               </div>
-              <div className="font-sans text-sm font-bold text-[#FAFAF8] mt-0.5">
+              <div className="font-serif text-lg text-[var(--obsidian-ink)] mt-0.5">
                 {activeStep.outputLabel}
               </div>
             </div>
@@ -180,19 +162,16 @@ export function ProcessSpreadClient() {
               <button
                 type="button"
                 onClick={() => setActiveIndex((i) => Math.min(HOW_I_WORK_STEPS.length - 1, i + 1))}
-                className="inline-flex items-center gap-1.5 border-2 border-[#DCD8CE] bg-[#9A3221] px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#FAFAF8] shadow-[3px_3px_0_#DCD8CE] cursor-pointer transition-[transform,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-x-px hover:-translate-y-px active:translate-x-[3px] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-[#E06B56] focus-visible:outline-offset-2"
+                className="btn-ghost-dark"
               >
                 <span>Next stage</span>
-                <ArrowRight size={13} aria-hidden="true" />
+                <ArrowRight size={14} aria-hidden="true" />
               </button>
             ) : (
-              <a
-                href="/contact"
-                className="inline-flex items-center gap-1.5 border-2 border-[#DCD8CE] bg-[#E06B56] px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#141418] shadow-[3px_3px_0_#DCD8CE] transition-[transform,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-x-px hover:-translate-y-px active:translate-x-[3px] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-[#FAFAF8] focus-visible:outline-offset-2"
-              >
+              <Link href="/contact" className="btn-vermilion">
                 <span>Start a brief</span>
-                <ArrowRight size={13} aria-hidden="true" />
-              </a>
+                <ArrowRight size={14} aria-hidden="true" />
+              </Link>
             )}
           </div>
         </div>

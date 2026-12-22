@@ -48,50 +48,34 @@ function isValidFilter(value: string | null): value is FilterValue {
   return value === "all" || PROJECT_CATEGORIES.some((c) => c.id === value);
 }
 
-function StatusStamp({ project }: { project: CatalogProject }) {
+function StatusTag({ project }: { project: CatalogProject }) {
   if (project.category === "lab") {
     return (
-      <span
-        className="inline-flex items-center gap-1.5 px-2 py-0.5 border-2 border-[var(--border)] bg-[#0A0A0A] text-[#38e0ff] text-[10px] font-bold uppercase tracking-[0.12em]"
-        style={{ fontFamily: "var(--font-mono)" }}
-      >
-        <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#38e0ff]" aria-hidden="true" />
-        Live Lab
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] border border-[var(--obsidian-rule)] bg-[var(--obsidian)]/90 text-[var(--obsidian-accent)] font-mono text-[10px] uppercase tracking-[0.1em]">
+        <span className="w-1.5 h-1.5 rounded-full bg-[var(--obsidian-accent)]" aria-hidden="true" />
+        R&amp;D Lab
       </span>
     );
   }
   if (!project.featured) {
     return (
-      <span
-        className="inline-flex items-center px-2 py-0.5 border-2 border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)] text-[10px] font-bold uppercase tracking-[0.12em]"
-        style={{ fontFamily: "var(--font-mono)" }}
-      >
+      <span className="inline-flex items-center px-2.5 py-1 rounded-[2px] border border-[var(--border)] bg-[var(--background)]/92 text-[var(--muted-foreground)] font-mono text-[10px] uppercase tracking-[0.1em]">
         Archived
       </span>
     );
   }
-  return (
-    <span
-      className="inline-flex items-center px-2 py-0.5 border-2 border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] text-[10px] font-bold uppercase tracking-[0.12em]"
-      style={{ fontFamily: "var(--font-mono)" }}
-    >
-      Featured
-    </span>
-  );
+  return null;
 }
 
 function ArchiveSpotlightCard({ project, priority }: { project: CatalogProject; priority?: boolean }) {
   const cat = getProjectCategoryMeta(project.projectCategory);
   return (
     <article className="lp-card group grid grid-cols-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] items-stretch">
-      <span className="lp-card-halftone" aria-hidden="true" />
-      <span className="lp-card-burst" aria-hidden="true" />
-
       <a
         href={project.liveUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="lp-card-media relative block overflow-hidden lg:border-b-0 lg:border-r-4 lg:border-[var(--border)]"
+        className="lp-card-media relative block overflow-hidden lg:border-b-0 lg:border-r lg:border-[var(--border)]"
       >
         <Image
           src={project.cardImage}
@@ -100,76 +84,67 @@ function ArchiveSpotlightCard({ project, priority }: { project: CatalogProject; 
           height={project.cardHeight}
           sizes="(max-width: 1024px) 100vw, 55vw"
           priority={priority}
-          className="w-full h-full min-h-[240px] lg:min-h-[340px] aspect-[16/10] lg:aspect-auto object-cover object-top transition-transform duration-300 ease-out group-hover:scale-[1.04]"
+          className="w-full h-full min-h-[240px] lg:min-h-[340px] aspect-[16/10] lg:aspect-auto object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
-        <div className="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-1.5 pointer-events-none">
-          <span
-            className="px-2 py-0.5 border-2 border-[var(--border)] bg-[#0A0A0A] text-[#FAFAF8] text-[10px] font-bold uppercase tracking-[0.12em]"
-            style={{ fontFamily: "var(--font-mono)" }}
-          >
+        <div className="absolute top-3.5 left-3.5 z-10 flex flex-wrap items-center gap-1.5 pointer-events-none">
+          <span className="px-2.5 py-1 rounded-[2px] border border-[var(--border)] bg-[var(--background)]/92 backdrop-blur-sm text-[var(--foreground)] font-mono text-[10px] uppercase tracking-[0.1em]">
             {cat.shortLabel}
           </span>
-          <StatusStamp project={project} />
+          <StatusTag project={project} />
         </div>
       </a>
 
-      <div className="lp-card-body flex flex-col justify-between gap-5 p-6 sm:p-8">
+      <div className="lp-card-body flex flex-col justify-between gap-6 p-7 sm:p-9">
         <div>
           <div className="flex items-start justify-between gap-3 mb-2">
             <div>
-              <p
-                className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted-foreground)] mb-1"
-                style={{ fontFamily: "var(--font-mono)" }}
-              >
+              <p className="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--muted-foreground)] mb-1.5 tabular-nums">
                 {project.industry} · {project.year}
               </p>
-              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                <h3 className="text-3xl sm:text-4xl font-normal uppercase tracking-[0.03em] leading-[1.05] text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors" style={{ fontFamily: "var(--font-manga-heading)" }}>
+              <Link href={`/projects/${project.slug}`}>
+                <h3 className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.025em] leading-[1.08] text-[var(--foreground)] group-hover:text-[var(--primary)] transition-colors">
                   {project.title}
                 </h3>
-              </a>
+              </Link>
             </div>
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="lp-card-ext shrink-0 p-1.5 border-2 border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]"
+              className="lp-card-ext shrink-0 text-[var(--muted-foreground)] mt-1"
               aria-label={`Visit ${project.title}`}
             >
-              <ExternalLink size={14} />
+              <ExternalLink size={15} />
             </a>
           </div>
 
-          <p className="text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed mt-3 max-w-[52ch]">
+          <p className="text-sm sm:text-[15px] text-[var(--muted-foreground)] leading-relaxed mt-3 max-w-[52ch]">
             {project.cardDescription}
           </p>
 
-          <p className="text-xs sm:text-sm font-medium text-[var(--primary)] mt-4 leading-relaxed">
+          <p className="text-sm font-medium text-[var(--primary)] mt-4 leading-relaxed">
             {project.cardResults}
           </p>
 
-          <div
-            className="flex flex-wrap gap-2 mt-4 text-[10px] font-bold uppercase tracking-[0.08em]"
-            style={{ fontFamily: "var(--font-mono)" }}
-          >
-            {project.cardTags.slice(0, 4).map((tag) => (
-              <span
-                key={tag}
-                className="px-2 py-1 border border-dashed border-[var(--border)]/50 bg-[var(--background)] text-[var(--foreground)]"
-              >
+          <div className="flex flex-wrap gap-2 mt-5 font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--muted-foreground)]">
+            {project.cardTags.slice(0, 4).map((tag, i) => (
+              <span key={tag}>
                 {tag}
+                {i < Math.min(project.cardTags.length, 4) - 1 && (
+                  <span className="ml-2 opacity-40">/</span>
+                )}
               </span>
             ))}
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-dashed border-[var(--border)]/40">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-[var(--border)]">
           <Link href={`/projects/${project.slug}`} className="lp-card-cta !mt-0">
-            View Case Study <ArrowUpRight size={14} className="lp-card-cta-arrow" aria-hidden="true" />
+            View case study <ArrowUpRight size={14} className="lp-card-cta-arrow" aria-hidden="true" />
           </Link>
           {project.designer ? (
-            <p className="text-[10px] text-[var(--muted-foreground)]" style={{ fontFamily: "var(--font-mono)" }}>
-              UI/UX —{" "}
+            <span className="font-mono text-[10px] text-[var(--muted-foreground)]">
+              Design:{" "}
               <a
                 href={DESIGNER.url}
                 target="_blank"
@@ -178,9 +153,9 @@ function ArchiveSpotlightCard({ project, priority }: { project: CatalogProject; 
               >
                 {DESIGNER.name}
               </a>
-            </p>
+            </span>
           ) : (
-            <span className="text-[11px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] tabular-nums" style={{ fontFamily: "var(--font-mono)" }}>
+            <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] tabular-nums">
               {project.duration}
             </span>
           )}
@@ -194,9 +169,6 @@ function ArchiveGridCard({ project, priority }: { project: CatalogProject; prior
   const cat = getProjectCategoryMeta(project.projectCategory);
   return (
     <article className="lp-card group flex flex-col justify-between">
-      <span className="lp-card-halftone" aria-hidden="true" />
-      <span className="lp-card-burst" aria-hidden="true" />
-
       <div>
         <a
           href={project.liveUrl}
@@ -213,52 +185,43 @@ function ArchiveGridCard({ project, priority }: { project: CatalogProject; prior
             priority={priority}
             className="lp-card-image"
           />
-          <div className="absolute top-3 left-3 z-10 flex flex-wrap items-center gap-1.5 pointer-events-none">
-            <span
-              className="px-2 py-0.5 border-2 border-[var(--border)] bg-[#0A0A0A] text-[#FAFAF8] text-[10px] font-bold uppercase tracking-[0.12em]"
-              style={{ fontFamily: "var(--font-mono)" }}
-            >
+          <div className="absolute top-3.5 left-3.5 z-10 flex flex-wrap items-center gap-1.5 pointer-events-none">
+            <span className="px-2.5 py-1 rounded-[2px] border border-[var(--border)] bg-[var(--background)]/92 backdrop-blur-sm text-[var(--foreground)] font-mono text-[10px] uppercase tracking-[0.1em]">
               {cat.shortLabel}
             </span>
-            <StatusStamp project={project} />
+            <StatusTag project={project} />
           </div>
         </a>
 
         <div className="lp-card-body !pb-0">
           <div className="flex items-start justify-between gap-2 mb-1">
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="min-w-0">
+            <Link href={`/projects/${project.slug}`} className="min-w-0">
               <h3 className="lp-card-title leading-tight">{project.title}</h3>
-            </a>
+            </Link>
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="lp-card-ext shrink-0 text-[var(--muted-foreground)] transition-all mt-1"
+              className="lp-card-ext shrink-0 text-[var(--muted-foreground)] mt-1"
               aria-label={`Visit ${project.title}`}
             >
-              <ExternalLink size={13} />
+              <ExternalLink size={14} />
             </a>
           </div>
 
-          <p
-            className="text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] mb-2 tabular-nums"
-            style={{ fontFamily: "var(--font-mono)" }}
-          >
+          <p className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--muted-foreground)] mb-3 tabular-nums">
             {project.industry} · {project.year}
           </p>
 
-          <p className="text-xs text-[var(--muted-foreground)] leading-relaxed mb-2">
+          <p className="text-sm text-[var(--muted-foreground)] leading-relaxed mb-2.5">
             {project.cardDescription}
           </p>
 
-          <p className="text-[11px] font-medium text-[var(--primary)] leading-relaxed mb-3">
+          <p className="text-xs font-medium text-[var(--primary)] leading-relaxed mb-4">
             {project.cardResults}
           </p>
 
-          <div
-            className="flex flex-wrap gap-1.5 text-[10px] text-[var(--muted-foreground)]"
-            style={{ fontFamily: "var(--font-mono)" }}
-          >
+          <div className="flex flex-wrap gap-1.5 font-mono text-[10px] text-[var(--muted-foreground)]">
             {project.cardTags.slice(0, 3).map((tag, i) => (
               <span key={tag}>
                 {tag}
@@ -271,13 +234,13 @@ function ArchiveGridCard({ project, priority }: { project: CatalogProject; prior
         </div>
       </div>
 
-      <div className="relative z-10 px-6 pb-5 pt-3 mt-4 border-t border-dashed border-[var(--border)]/35 flex flex-wrap items-center justify-between gap-2">
+      <div className="px-7 pb-6 pt-4 mt-5 border-t border-[var(--border)]/70 flex flex-wrap items-center justify-between gap-2">
         <Link href={`/projects/${project.slug}`} className="lp-card-cta !mt-0">
-          View Case Study <ArrowUpRight size={13} className="lp-card-cta-arrow" aria-hidden="true" />
+          View case study <ArrowUpRight size={13} className="lp-card-cta-arrow" aria-hidden="true" />
         </Link>
         {project.designer && (
-          <p className="text-[9px] text-[var(--muted-foreground)]" style={{ fontFamily: "var(--font-mono)" }}>
-            UI/UX —{" "}
+          <span className="font-mono text-[10px] text-[var(--muted-foreground)]">
+            Design:{" "}
             <a
               href={DESIGNER.url}
               target="_blank"
@@ -286,7 +249,7 @@ function ArchiveGridCard({ project, priority }: { project: CatalogProject; prior
             >
               {DESIGNER.name}
             </a>
-          </p>
+          </span>
         )}
       </div>
     </article>
@@ -304,8 +267,6 @@ function CategorySection({
 }) {
   if (items.length === 0) return null;
 
-  // Give single-item categories or odd 5-item categories a full-width lead spotlight
-  // so every row resolves cleanly without orphan empty grid slots.
   const hasSpotlight = items.length === 1 || items.length % 2 === 1;
   const spotlightItem = hasSpotlight ? items[0] : null;
   const gridItems = hasSpotlight ? items.slice(1) : items;
@@ -314,20 +275,13 @@ function CategorySection({
     <section
       id={`category-${meta.id}`}
       aria-labelledby={`heading-${meta.id}`}
-      className="scroll-mt-24 space-y-6 lg:space-y-8"
+      className="scroll-mt-24 space-y-8"
     >
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 pb-4 border-b-4 border-[var(--border)]">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-5 border-b border-[var(--border-strong)]">
         <div>
-          <p
-            className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--primary)] mb-1"
-            style={{ fontFamily: "var(--font-mono)" }}
-          >
-            CH.{meta.code} // CATEGORY
-          </p>
           <h2
             id={`heading-${meta.id}`}
-            className="text-3xl sm:text-4xl lg:text-5xl font-normal uppercase tracking-[0.03em] leading-none text-[var(--foreground)]"
-            style={{ fontFamily: "var(--font-manga-heading)" }}
+            className="font-serif text-3xl sm:text-4xl font-normal tracking-[-0.025em] leading-[1.06] text-[var(--foreground)]"
           >
             {meta.label}
           </h2>
@@ -336,11 +290,8 @@ function CategorySection({
           </p>
         </div>
 
-        <span
-          className="self-start sm:self-end shrink-0 px-3 py-1 border-2 border-[var(--border)] bg-[#0A0A0A] text-[#FAFAF8] text-xs font-bold uppercase tracking-[0.1em] tabular-nums shadow-[3px_3px_0_var(--primary)]"
-          style={{ fontFamily: "var(--font-mono)" }}
-        >
-          {String(items.length).padStart(2, "0")} {items.length === 1 ? "PROJECT" : "PROJECTS"}
+        <span className="self-start sm:self-end shrink-0 font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--muted-foreground)] tabular-nums">
+          {String(items.length).padStart(2, "0")} {items.length === 1 ? "project" : "projects"}
         </span>
       </div>
 
@@ -349,7 +300,7 @@ function CategorySection({
       )}
 
       {gridItems.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-8">
           {gridItems.map((project, idx) => (
             <ArchiveGridCard
               key={project.slug}
@@ -436,8 +387,8 @@ export function ArchiveCatalog({ projects }: { projects: CatalogProject[] }) {
 
   return (
     <div className="space-y-12 lg:space-y-16">
-      {/* Control Rail: Category filter pills + Cards/Index mode switcher */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-dashed border-[var(--border)]/50">
+      {/* Control Rail */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-6 border-b border-[var(--border)]">
         <div
           role="tablist"
           aria-label="Filter projects by category"
@@ -457,21 +408,14 @@ export function ArchiveCatalog({ projects }: { projects: CatalogProject[] }) {
                 tabIndex={active ? 0 : -1}
                 onClick={() => selectFilter(opt.id)}
                 onKeyDown={(e) => handleFilterKeyDown(e, idx)}
-                className={`inline-flex items-center gap-2 min-h-[40px] px-3.5 py-1.5 border-[3px] border-[var(--border)] text-xs font-bold uppercase tracking-[0.08em] cursor-pointer transition-all ${
+                className={`inline-flex items-center gap-2 min-h-[38px] px-3.5 py-1.5 rounded-[2px] border text-xs font-medium cursor-pointer transition-colors ${
                   active
-                    ? "bg-[var(--primary)] text-[var(--primary-foreground)] shadow-[4px_4px_0_var(--border)] -translate-x-px -translate-y-px"
-                    : "bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--foreground)] hover:text-[var(--background)] shadow-[3px_3px_0_var(--border)]"
+                    ? "border-[var(--foreground)] bg-[var(--foreground)] text-[var(--background)]"
+                    : "border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:border-[var(--foreground)] hover:text-[var(--foreground)]"
                 }`}
-                style={{ fontFamily: "var(--font-mono)" }}
               >
                 <span>{opt.label}</span>
-                <span
-                  className={`px-1.5 py-0.5 text-[10px] tabular-nums leading-none border ${
-                    active
-                      ? "border-[var(--primary-foreground)]/40 bg-[#0A0A0A]/25"
-                      : "border-current/30 opacity-80"
-                  }`}
-                >
+                <span className="font-mono text-[10px] tabular-nums opacity-70">
                   {String(counts[opt.id]).padStart(2, "0")}
                 </span>
               </button>
@@ -482,16 +426,15 @@ export function ArchiveCatalog({ projects }: { projects: CatalogProject[] }) {
         <div
           role="group"
           aria-label="Display mode"
-          className="inline-flex self-start lg:self-auto items-center border-[3px] border-[var(--border)] bg-[var(--card)] shadow-[3px_3px_0_var(--border)] p-0.5"
-          style={{ fontFamily: "var(--font-mono)" }}
+          className="inline-flex self-start lg:self-auto items-center border border-[var(--border)] bg-[var(--card)] rounded-[2px] p-0.5 text-xs font-medium"
         >
           <button
             type="button"
             aria-pressed={mode === "cards"}
             onClick={() => setMode("cards")}
-            className={`inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] cursor-pointer transition-colors ${
+            className={`inline-flex items-center gap-1.5 min-h-[32px] px-3 py-1 rounded-[1px] cursor-pointer transition-colors ${
               mode === "cards"
-                ? "bg-[#0A0A0A] text-[#FAFAF8]"
+                ? "bg-[var(--foreground)] text-[var(--background)]"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             }`}
           >
@@ -502,9 +445,9 @@ export function ArchiveCatalog({ projects }: { projects: CatalogProject[] }) {
             type="button"
             aria-pressed={mode === "index"}
             onClick={() => setMode("index")}
-            className={`inline-flex items-center gap-1.5 min-h-[34px] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] cursor-pointer transition-colors ${
+            className={`inline-flex items-center gap-1.5 min-h-[32px] px-3 py-1 rounded-[1px] cursor-pointer transition-colors ${
               mode === "index"
-                ? "bg-[#0A0A0A] text-[#FAFAF8]"
+                ? "bg-[var(--foreground)] text-[var(--background)]"
                 : "text-[var(--muted-foreground)] hover:text-[var(--foreground)]"
             }`}
           >
@@ -514,7 +457,7 @@ export function ArchiveCatalog({ projects }: { projects: CatalogProject[] }) {
         </div>
       </div>
 
-      {/* Cards Mode: Grouped Editorial Chapters */}
+      {/* Cards View */}
       <div hidden={mode !== "cards"} className="space-y-16 lg:space-y-20">
         {visibleCategories.map((cat, idx) => {
           const items = filteredProjects.filter((p) => p.projectCategory === cat.id);
@@ -529,58 +472,33 @@ export function ArchiveCatalog({ projects }: { projects: CatalogProject[] }) {
         })}
       </div>
 
-      {/* Index Mode: Dark Tactical Directory (kept mounted so ProjectHoverPreview stays bound) */}
+      {/* Index View (kept mounted for hover preview binding) */}
       <div hidden={mode !== "index"} className="project-view-panel">
-        <div className="rpg-palette-surface relative overflow-hidden border-4 border-[var(--border)] bg-[#1C1C20] text-[#EDEAE2] shadow-[8px_8px_0_#9A3221]">
-          <div
-            aria-hidden="true"
-            className="halftone"
-            style={{
-              backgroundImage: "radial-gradient(rgba(250, 250, 248, 0.25) 1.25px, transparent 1.25px)",
-              backgroundSize: "8px 8px",
-              opacity: 0.22,
-            }}
-          />
-
-          <div className="relative z-10 flex items-center justify-between gap-2 px-4 sm:px-6 py-2.5 bg-[#9A3221] text-[#FAFAF8] border-b-4 border-[#FAFAF8]">
-            <div className="flex items-center gap-3 min-w-0">
-              <span
-                className="text-sm font-black tracking-[0.16em] whitespace-nowrap"
-                style={{ fontFamily: "var(--font-manga-jp)" }}
-              >
-                全記録目録
-              </span>
-              <span
-                className="hidden sm:inline text-xs uppercase tracking-[0.14em]"
-                style={{ fontFamily: "var(--font-mono)" }}
-              >
-                // {filter === "all" ? "COMPLETE ARCHIVE" : getProjectCategoryMeta(filter).label.toUpperCase()}
-              </span>
-            </div>
-            <span
-              className="px-2.5 py-0.5 bg-[#0A0A0A] text-[#FAFAF8] border-2 border-[#FAFAF8] text-[11px] font-bold uppercase tracking-[0.1em] shrink-0 tabular-nums"
-              style={{ fontFamily: "var(--font-mono)" }}
-            >
+        <div className="relative overflow-hidden border border-[var(--obsidian-rule)] bg-[var(--obsidian)] text-[var(--obsidian-ink)] rounded-[2px]">
+          <div className="flex items-center justify-between gap-2 px-5 sm:px-7 py-3.5 bg-[var(--obsidian-surface)] border-b border-[var(--obsidian-rule)]">
+            <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--obsidian-ink)]">
+              {filter === "all" ? "Complete Archive" : getProjectCategoryMeta(filter).label}
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--obsidian-accent)] tabular-nums">
               {String(filteredProjects.length).padStart(2, "0")}{" "}
-              {filteredProjects.length === 1 ? "RECORD" : "RECORDS"}
+              {filteredProjects.length === 1 ? "entry" : "entries"}
             </span>
           </div>
 
-          <div className="index-table-wrap relative z-10 p-4 sm:p-6">
+          <div className="index-table-wrap p-4 sm:p-7">
             <div
-              className="hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.25fr)_minmax(0,1.35fr)_56px_minmax(0,1.5fr)_24px] gap-4 pb-3 border-b-4 border-[#E06B56] text-xs font-black uppercase tracking-[0.12em] text-[#E06B56]"
-              style={{ fontFamily: "var(--font-manga-jp)" }}
+              className="hidden md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,1.25fr)_minmax(0,1.35fr)_56px_minmax(0,1.5fr)_24px] gap-4 pb-3 border-b border-[var(--obsidian-rule)] font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--obsidian-muted)]"
               aria-hidden="true"
             >
-              <span>案件 Project</span>
-              <span>分類 Category</span>
-              <span>業界 Sector</span>
-              <span>年 Year</span>
-              <span>技術 Stack</span>
+              <span>Project</span>
+              <span>Category</span>
+              <span>Sector</span>
+              <span>Year</span>
+              <span>Stack</span>
               <span className="text-right">→</span>
             </div>
 
-            <ul data-index-rows="" className="mt-2">
+            <ul data-index-rows="" className="mt-1">
               {filteredProjects.map((cs) => {
                 const cat = getProjectCategoryMeta(cs.projectCategory);
                 return (
@@ -590,49 +508,36 @@ export function ArchiveCatalog({ projects }: { projects: CatalogProject[] }) {
                       data-index-row=""
                       data-archive-row="true"
                       data-preview={cs.cardImage}
-                      className="group rpg-item-active rpg-index-row grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,2fr)_minmax(0,1.25fr)_minmax(0,1.35fr)_56px_minmax(0,1.5fr)_24px] items-center gap-x-4 gap-y-1 py-3.5 min-h-[48px] border-b-2 border-dashed border-[#FAFAF8]/20 transition-colors px-4 -mx-1 focus-visible:outline-2 focus-visible:outline-[#E06B56] focus-visible:outline-offset-[-2px]"
-                      style={{ fontFamily: "var(--font-sans)" }}
+                      className="group editorial-row-link grid grid-cols-[1fr_auto] md:grid-cols-[minmax(0,2fr)_minmax(0,1.25fr)_minmax(0,1.35fr)_56px_minmax(0,1.5fr)_24px] items-center gap-x-4 gap-y-1 py-4 min-h-[52px] border-b border-[var(--obsidian-rule)] px-3 -mx-3 rounded-[2px]"
                     >
-                      <span className="text-base font-bold uppercase tracking-[0.04em] text-[#FAFAF8] transition-colors flex flex-wrap items-center gap-2">
+                      <span className="font-serif text-lg tracking-[-0.015em] text-[var(--obsidian-ink)] group-hover:text-[var(--obsidian-accent)] transition-colors flex flex-wrap items-center gap-2">
                         <span>{cs.title}</span>
                         {cs.category === "lab" ? (
-                          <span
-                            className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#38e0ff] group-hover:text-[#FAFAF8]"
-                            style={{ fontFamily: "var(--font-mono)" }}
-                          >
-                            [Lab]
+                          <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--obsidian-accent)]">
+                            Lab
                           </span>
                         ) : (
                           !cs.featured && (
-                            <span
-                              className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#B0AFA9] group-hover:text-[#FAFAF8]"
-                              style={{ fontFamily: "var(--font-mono)" }}
-                            >
-                              [Archived]
+                            <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--obsidian-muted)]">
+                              Archived
                             </span>
                           )
                         )}
                       </span>
-                      <span
-                        className="text-[10px] font-bold uppercase tracking-[0.08em] text-[#E06B56] group-hover:text-[#FAFAF8] col-span-2 md:col-span-1 transition-colors"
-                        style={{ fontFamily: "var(--font-mono)" }}
-                      >
+                      <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[var(--obsidian-accent)] col-span-2 md:col-span-1">
                         {cat.shortLabel}
                       </span>
-                      <span className="text-xs font-bold uppercase tracking-[0.05em] text-[#B0AFA9] group-hover:text-[#FAFAF8] col-span-2 md:col-span-1 transition-colors">
+                      <span className="text-xs text-[var(--obsidian-muted)] group-hover:text-[var(--obsidian-ink)] col-span-2 md:col-span-1 transition-colors">
                         {cs.industry}
                       </span>
-                      <span
-                        className="text-xs font-bold tabular-nums text-[#B0AFA9] group-hover:text-[#FAFAF8] row-start-1 col-start-2 md:row-start-auto md:col-start-auto justify-self-end md:justify-self-start transition-colors"
-                        style={{ fontFamily: "var(--font-mono)" }}
-                      >
+                      <span className="font-mono text-xs tabular-nums text-[var(--obsidian-muted)] row-start-1 col-start-2 md:row-start-auto md:col-start-auto justify-self-end md:justify-self-start">
                         {cs.year}
                       </span>
-                      <span className="text-xs font-bold uppercase tracking-[0.04em] text-[#B0AFA9] group-hover:text-[#FAFAF8] col-span-2 md:col-span-1 transition-colors">
+                      <span className="font-mono text-[11px] text-[var(--obsidian-muted)] col-span-2 md:col-span-1">
                         {cs.cardTags.slice(0, 3).join(" / ")}
                       </span>
                       <span
-                        className="hidden md:inline-flex justify-self-end text-[#E06B56] group-hover:text-[#FAFAF8] transition-colors"
+                        className="hidden md:inline-flex justify-self-end text-[var(--obsidian-muted)] group-hover:text-[var(--obsidian-accent)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all"
                         aria-hidden="true"
                       >
                         <ArrowUpRight size={15} />

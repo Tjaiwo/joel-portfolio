@@ -4,9 +4,9 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 
 /**
- * Multi-plane 2.5D editorial parallax stage for the right hero panel.
+ * Multi-plane 2.5D architectural parallax stage framing the sculpted isometric monolith.
  * Uses GPU-only translate3d transforms driven by scroll position and subtle desktop pointer drift.
- * Gracefully degrades to a crisp static composition under prefers-reduced-motion or touch input.
+ * Gracefully degrades to a crisp static gallery frame under prefers-reduced-motion or touch input.
  */
 export function HeroParallaxStage() {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -36,24 +36,20 @@ export function HeroParallaxStage() {
     const updateScroll = () => {
       const rect = stage.getBoundingClientRect();
       const viewH = window.innerHeight || 900;
-      // Normalized -1..+1 around viewport center, clamped gently
       const raw = (rect.top + rect.height / 2 - viewH / 2) / viewH;
       scrollFactor = Math.max(-1, Math.min(1, raw));
       scheduleTick();
     };
 
     const applyTransforms = () => {
-      // Plane 0: blueprint backdrop (receding depth)
       back.style.transform = `translate3d(${(curPx * -10).toFixed(2)}px, ${(curPy * -8 + scrollFactor * -18).toFixed(2)}px, 0) scale(1.12)`;
-      // Plane 1: isometric monolith (primary hero subject)
-      mid.style.transform = `translate3d(${(curPx * 14).toFixed(2)}px, ${(curPy * 12 + scrollFactor * 22).toFixed(2)}px, 0)`;
-      // Plane 2: floating registration stamps & hanko badge (closest plane)
-      fore.style.transform = `translate3d(${(curPx * 24).toFixed(2)}px, ${(curPy * 18 + scrollFactor * 34).toFixed(2)}px, 0)`;
+      mid.style.transform = `translate3d(${(curPx * 14).toFixed(2)}px, ${(curPy * 12 + scrollFactor * 20).toFixed(2)}px, 0)`;
+      fore.style.transform = `translate3d(${(curPx * 20).toFixed(2)}px, ${(curPy * 14 + scrollFactor * 28).toFixed(2)}px, 0)`;
     };
 
     const tick = () => {
-      curPx += (targetPx - curPx) * 0.1;
-      curPy += (targetPy - curPy) * 0.1;
+      curPx += (targetPx - curPx) * 0.09;
+      curPy += (targetPy - curPy) * 0.09;
       applyTransforms();
       if (Math.abs(targetPx - curPx) > 0.002 || Math.abs(targetPy - curPy) > 0.002) {
         rafId = window.requestAnimationFrame(tick);
@@ -102,9 +98,9 @@ export function HeroParallaxStage() {
   return (
     <div
       ref={stageRef}
-      className="manga-hero-slash-right relative isolate z-0 flex flex-col justify-between border-t-4 border-[var(--border)] bg-[#1C1C20] px-6 py-14 text-[#EDEAE2] md:-ml-16 md:border-t-0 md:border-l-4 md:px-14 md:pl-24 lg:py-16 overflow-hidden min-h-[460px] md:min-h-[580px]"
+      className="relative isolate flex flex-col justify-between border-t border-[var(--border)] bg-[var(--obsidian)] px-6 py-10 text-[var(--obsidian-ink)] lg:border-t-0 lg:border-l lg:border-[var(--obsidian-rule)] lg:px-12 lg:py-12 overflow-hidden min-h-[460px] lg:min-h-[600px]"
     >
-      {/* Plane 0: Architectural blueprint drafting backdrop */}
+      {/* Plane 0: Architectural drafting backdrop */}
       <div
         ref={backLayerRef}
         aria-hidden="true"
@@ -115,93 +111,80 @@ export function HeroParallaxStage() {
           src="/hero/hero-backdrop.webp"
           alt=""
           fill
-          sizes="(max-width: 768px) 100vw, 45vw"
-          className="object-cover object-center opacity-85"
+          sizes="(max-width: 1024px) 100vw, 45vw"
+          className="object-cover object-center opacity-55"
           priority
         />
       </div>
 
-      {/* Subtle screenprint dot grain overlay */}
+      {/* Soft gallery vignette */}
       <div
-        className="pointer-events-none absolute inset-0 z-[1] opacity-[0.14]"
-        style={{
-          backgroundImage: "radial-gradient(#EDEAE2 1.2px, transparent 1.2px)",
-          backgroundSize: "9px 9px",
-        }}
         aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-[1]"
+        style={{
+          background:
+            "radial-gradient(circle at 50% 45%, rgba(230, 106, 86, 0.08) 0%, rgba(17, 18, 20, 0.18) 48%, rgba(17, 18, 20, 0.72) 100%)",
+        }}
       />
 
-      {/* Top metadata rail */}
+      {/* Top exhibition plate header */}
       <div
-        className="relative z-20 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-[#B8B5AD]"
+        className="relative z-20 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.14em] text-[var(--obsidian-muted)]"
         aria-hidden="true"
       >
-        <span>SYS.EDITION_26</span>
-        <span className="text-[#E06B56] font-bold">ACTION // 構築</span>
+        <span>Fig. 01 — Systems Architecture</span>
+        <span className="text-[var(--obsidian-accent)]">Edition 2026</span>
       </div>
 
-      {/* Plane 1: Transparent RGBA brutalist isometric monolith */}
-      <div className="relative z-10 my-4 flex flex-1 items-center justify-center">
+      {/* Plane 1: Isometric architectural monolith */}
+      <div className="relative z-10 my-6 flex flex-1 items-center justify-center">
         <div
           ref={midLayerRef}
-          className="relative w-full max-w-[330px] sm:max-w-[370px] lg:max-w-[410px] aspect-[3/4] will-change-transform"
+          className="relative w-full max-w-[320px] sm:max-w-[370px] lg:max-w-[420px] aspect-[3/4] will-change-transform"
         >
           <Image
             src="/hero/hero-monolith.webp"
-            alt="Isometric architectural illustration representing custom web design and systems engineering"
+            alt="Isometric architectural sculpture representing custom web engineering and editorial design"
             fill
-            sizes="(max-width: 768px) 82vw, 34vw"
-            className="object-contain object-center drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)] select-none pointer-events-none"
+            sizes="(max-width: 1024px) 82vw, 34vw"
+            className="object-contain object-center drop-shadow-[0_28px_42px_rgba(0,0,0,0.55)] select-none pointer-events-none"
             priority
           />
         </div>
 
-        {/* Plane 2: Floating editorial monogram badge & registration ticks */}
+        {/* Plane 2: Subtle floating coordinate caption */}
         <div
           ref={foreLayerRef}
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 will-change-transform"
         >
-          {/* Floating JP stamp (upper right of monolith) */}
-          <span className="jp-accent absolute top-3 right-1 sm:right-4 border-[3px] border-[#FAFAF8] bg-[#9A3221] px-2.5 py-1 text-lg sm:text-xl font-black leading-none tracking-[0.12em] text-[#FAFAF8] -rotate-3 shadow-[5px_5px_0_#0A0A0A]">
-            自己紹介
-          </span>
-
-          {/* Crisp studio plate (bottom left) */}
-          <div className="absolute bottom-2 left-0 sm:left-2 border-[3px] border-[#EDEAE2] bg-[#1C1C20]/95 px-3 py-2 shadow-[5px_5px_0_#E06B56]">
-            <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#E06B56] leading-none mb-1">
-              STUDIO MONOGRAM
+          <div className="absolute bottom-2 left-0 sm:left-2 border border-[var(--obsidian-rule)] bg-[var(--obsidian)]/88 backdrop-blur-md px-3.5 py-2.5 rounded-[2px]">
+            <div className="font-mono text-[9px] uppercase tracking-[0.16em] text-[var(--obsidian-accent)] leading-none mb-1.5">
+              Practice
             </div>
             <div className="flex items-baseline gap-2.5">
-              <span
-                className="text-2xl leading-none tracking-[0.04em] text-[#FAFAF8]"
-                style={{ fontFamily: "var(--font-manga-heading)" }}
-              >
-                [JA]
+              <span className="font-serif text-lg leading-none text-[var(--obsidian-ink)] tracking-[-0.02em]">
+                Design &amp; Code
               </span>
-              <span className="jp-accent text-xs font-black tracking-[0.14em] text-[#EDEAE2]/85">
-                設計と実装
+              <span className="font-mono text-[10px] text-[var(--obsidian-muted)]">
+                [JA]
               </span>
             </div>
           </div>
 
-          {/* Minimal drafting corner crosshair */}
-          <span className="absolute top-12 left-2 font-mono text-xs text-[#E06B56]/75 leading-none">
-            +
-          </span>
-          <span className="absolute bottom-14 right-3 font-mono text-xs text-[#EDEAE2]/50 leading-none">
-            +
+          <span className="absolute top-6 right-2 font-mono text-[10px] tracking-[0.12em] text-[var(--obsidian-muted)]/70">
+            6.52°N · 3.38°E
           </span>
         </div>
       </div>
 
-      {/* Bottom stats rail */}
+      {/* Bottom architectural datum rail */}
       <div
-        className="relative z-20 flex items-center justify-between border-t border-dashed border-[#FAFAF8]/40 pt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#FAFAF8]"
+        className="relative z-20 flex items-center justify-between border-t border-[var(--obsidian-rule)] pt-4 font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--obsidian-muted)]"
         aria-hidden="true"
       >
-        <span>50+ SITES SHIPPED</span>
-        <span>95% CLIENT RETENTION</span>
+        <span>Next.js · WordPress · WebGPU</span>
+        <span className="text-[var(--obsidian-ink)]">14 Shipped Builds</span>
       </div>
     </div>
   );

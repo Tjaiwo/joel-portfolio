@@ -4,10 +4,10 @@ export function CaseStudyIntro({ cs }: { cs: CaseStudy }) {
   return (
     <section
       aria-label="Project overview"
-      className="border-b border-dashed border-[var(--border)]/50"
+      className="border-b border-[var(--border)] bg-[var(--secondary)]/40"
     >
-      <div className="mx-auto max-w-7xl px-6 py-[90px] lg:px-12 lg:py-[120px]">
-        <div className="max-w-4xl space-y-6 text-base leading-relaxed text-[var(--muted-foreground)] sm:text-lg lg:text-xl">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
+        <div className="max-w-[68ch] space-y-6 text-base sm:text-lg lg:text-[1.1875rem] leading-[1.7] text-[var(--foreground)]/85">
           {cs.intro.map((para, i) => (
             <p key={i}>{para}</p>
           ))}

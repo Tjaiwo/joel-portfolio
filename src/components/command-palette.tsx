@@ -5,9 +5,8 @@ import { useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import { Title as DialogTitle, Description as DialogDescription } from "@radix-ui/react-dialog";
 import { m } from "framer-motion";
-import { Search, ArrowUpRight, Copy, Github, Volume2 } from "lucide-react";
+import { Search, ArrowUpRight, Copy, Github } from "lucide-react";
 import { toast } from "@/hooks/use-toast";
-import { isSfxEnabled, setSfxEnabled } from "@/lib/ninja-sfx";
 import { durations, easings } from "@/motion/tokens";
 
 export type CommandProjectItem = {
@@ -28,13 +27,13 @@ const CONTACT_EMAIL = "hello@joelakinlosotu.xyz";
 const GITHUB_URL = "https://github.com/Tjaiwo";
 
 const ITEM_CLASS =
-  "group rpg-item-active flex items-center justify-between gap-3 px-5 py-3 text-sm sm:text-base font-bold uppercase tracking-[0.04em] cursor-pointer select-none transition-colors text-[#FAFAF8] focus-visible:outline-2 focus-visible:outline-[var(--primary)] focus-visible:outline-offset-[-2px]";
+  "group editorial-row-link flex items-center justify-between gap-3 px-4 py-2.5 text-sm rounded-[2px] cursor-pointer select-none text-[var(--obsidian-ink)] data-[selected=true]:bg-[var(--obsidian-accent)]/15 data-[selected=true]:text-[var(--obsidian-ink)] focus-visible:outline-2 focus-visible:outline-[var(--obsidian-accent)] focus-visible:outline-offset-[-2px]";
 
 const GROUP_HEADING_TOP_CLASS =
-  "mb-4 [&_[cmdk-group-heading]]:px-5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-sm [&_[cmdk-group-heading]]:font-black [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-[var(--primary)]";
+  "mb-3 [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-[var(--obsidian-muted)]";
 
 const GROUP_HEADING_CLASS =
-  "mb-4 pt-3 border-t-2 border-dashed border-[#FAFAF8]/20 [&_[cmdk-group-heading]]:px-5 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:text-sm [&_[cmdk-group-heading]]:font-black [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-[var(--primary)]";
+  "mb-3 pt-3 border-t border-[var(--obsidian-rule)] [&_[cmdk-group-heading]]:px-4 [&_[cmdk-group-heading]]:py-1.5 [&_[cmdk-group-heading]]:font-mono [&_[cmdk-group-heading]]:text-[10px] [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-[0.14em] [&_[cmdk-group-heading]]:text-[var(--obsidian-muted)]";
 
 export default function CommandPalette({
   open,
@@ -75,31 +74,19 @@ export default function CommandPalette({
         await navigator.clipboard.writeText(CONTACT_EMAIL);
       }
     } catch {
-      // Fallback handled by showing the email in the toast
+      // Fallback handled by showing email in toast
     }
     toast({
       title: "Email copied",
       description: CONTACT_EMAIL,
       className:
-        "bg-[var(--popover)] text-[var(--popover-foreground)] border-2 border-[var(--border)]",
+        "bg-[var(--popover)] text-[var(--popover-foreground)] border border-[var(--border)] shadow-lg",
     });
     closeAndRestoreFocus();
   };
 
   const handleOpenGithub = () => {
     window.open(GITHUB_URL, "_blank", "noopener,noreferrer");
-    closeAndRestoreFocus();
-  };
-
-  const handleToggleSfx = () => {
-    const next = !isSfxEnabled();
-    setSfxEnabled(next);
-    toast({
-      title: next ? "Ninja SFX Active" : "Ninja SFX Muted",
-      description: next ? "Web Audio synth cues enabled." : "Audio cues muted.",
-      className:
-        "bg-[var(--popover)] text-[var(--popover-foreground)] border-2 border-[var(--border)]",
-    });
     closeAndRestoreFocus();
   };
 
@@ -113,143 +100,64 @@ export default function CommandPalette({
         open={open}
         onOpenChange={handleOpenChange}
         label="Command palette"
-        overlayClassName="fixed inset-0 z-[110] bg-[#1C1C20]/95"
-        contentClassName="rpg-palette-surface fixed inset-0 z-[120] flex flex-col justify-start pt-6 sm:pt-10 md:pt-14 px-4 sm:px-8 md:px-12 pb-6 outline-none"
+        overlayClassName="fixed inset-0 z-[110] bg-[#0B0C0E]/70 backdrop-blur-sm"
+        contentClassName="fixed inset-0 z-[120] flex flex-col justify-start pt-14 sm:pt-20 px-4 sm:px-6 pb-6 outline-none pointer-events-none"
       >
         <DialogTitle className="sr-only">Command palette</DialogTitle>
         <DialogDescription className="sr-only">
           Search pages, projects, and quick actions
         </DialogDescription>
 
-        {/* Full-screen halftone atmospheric layer */}
-        <div
-          aria-hidden="true"
-          className="halftone pointer-events-none"
-          style={{
-            backgroundImage: "radial-gradient(rgba(237, 234, 226, 0.22) 1.25px, transparent 1.25px)",
-            backgroundSize: "8px 8px",
-            opacity: 0.22,
-          }}
-        />
-
         <m.div
-          initial={{ opacity: 0, y: -16 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: -12, scale: 0.985 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: durations.fast, ease: easings.editorial }}
-          className="rpg-palette-enter relative z-10 w-full max-w-[960px] mx-auto max-h-[calc(100vh-3rem)] flex flex-col border-4 border-[#DCD8CE] bg-[#1C1C20] text-[#EDEAE2] shadow-[8px_8px_0_#9A3221] overflow-hidden"
-          style={{ fontFamily: "var(--font-sans)" }}
+          className="pointer-events-auto relative z-10 w-full max-w-[680px] mx-auto max-h-[min(78vh,620px)] flex flex-col border border-[var(--obsidian-rule)] bg-[var(--obsidian)]/96 text-[var(--obsidian-ink)] rounded-[4px] shadow-[0_32px_90px_-24px_rgba(0,0,0,0.75)] overflow-hidden"
         >
-          {/* RPG HUD Top Strip */}
-          <div className="flex items-center justify-between gap-2 px-4 sm:px-5 py-2.5 bg-[#9A3221] text-[#FAFAF8] border-b-4 border-[#FAFAF8]">
-            <div className="flex items-center gap-3 min-w-0">
-              <span
-                className="text-sm font-black tracking-[0.16em] whitespace-nowrap shrink-0"
-                style={{ fontFamily: "var(--font-manga-jp)" }}
-              >
-                系統メニュー
-              </span>
-              <span
-                className="hidden sm:inline text-xs uppercase tracking-[0.14em] whitespace-nowrap"
-                style={{ fontFamily: "var(--font-mono)" }}
-              >
-                // TACTICAL COMMAND
-              </span>
-            </div>
+          {/* Search Input */}
+          <div className="flex items-center gap-3.5 px-5 py-4 border-b border-[var(--obsidian-rule)] bg-[var(--obsidian-surface)]">
+            <Search size={18} className="text-[var(--obsidian-accent)] shrink-0" aria-hidden="true" />
+            <Command.Input
+              placeholder="Search projects, pages, or actions…"
+              className="w-full bg-transparent text-base sm:text-lg font-sans text-[var(--obsidian-ink)] placeholder:text-[var(--obsidian-muted)] focus:outline-none"
+            />
             <button
               type="button"
               onClick={closeAndRestoreFocus}
-              className="min-w-[44px] min-h-[36px] px-3 py-1 bg-[#0A0A0A] text-[#FAFAF8] border-2 border-[#FAFAF8] text-xs font-bold uppercase tracking-[0.12em] hover:bg-[#FAFAF8] hover:text-[#0A0A0A] transition-colors cursor-pointer"
-              style={{ fontFamily: "var(--font-mono)" }}
+              className="px-2 py-1 border border-[var(--obsidian-rule)] rounded-[2px] font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--obsidian-muted)] hover:text-[var(--obsidian-ink)] hover:border-[var(--obsidian-ink)]/40 transition-colors cursor-pointer shrink-0"
               aria-label="Close command palette"
             >
-              ESC
+              Esc
             </button>
           </div>
 
-          {/* Massive Anton Search Bar with 4px var(--primary) Underline */}
-          <div className="flex items-center gap-4 px-5 py-4 border-b-4 border-[var(--primary)] bg-[#242429]">
-            <Search size={28} className="text-[var(--primary)] shrink-0" aria-hidden="true" />
-            <Command.Input
-              placeholder="SEARCH TARGETS OR COMMANDS..."
-              className="w-full bg-transparent text-4xl sm:text-5xl leading-none uppercase tracking-[0.02em] text-[#EDEAE2] placeholder:text-[#B8B5AD] focus:outline-none"
-              style={{ fontFamily: "var(--font-manga-heading)" }}
-            />
-          </div>
-
-          {/* RPG Command List */}
-          <Command.List className="flex-1 overflow-y-auto p-3 sm:p-5 bg-[#1C1C20]">
-            <Command.Empty className="py-12 text-center text-sm font-mono uppercase tracking-[0.12em] text-[#B0AFA9]">
+          <Command.List className="flex-1 overflow-y-auto p-3 sm:p-4">
+            <Command.Empty className="py-12 text-center font-mono text-xs uppercase tracking-[0.1em] text-[var(--obsidian-muted)]">
               No matching pages, projects, or actions.
             </Command.Empty>
 
-            <Command.Group
-              heading="移動 (Navigation)"
-              className={GROUP_HEADING_TOP_CLASS}
-              style={{ fontFamily: "var(--font-manga-jp)" }}
-            >
-              <Command.Item
-                value="Home Work"
-                onSelect={() => navigateTo("/")}
-                className={ITEM_CLASS}
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                <span>Home</span>
-                <span
-                  className="text-xs font-bold text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
-                  style={{ fontFamily: "var(--font-mono)" }}
+            <Command.Group heading="Pages" className={GROUP_HEADING_TOP_CLASS}>
+              {[
+                { label: "Home", path: "/", value: "Home Work" },
+                { label: "Archive", path: "/archive", value: "Archive Index All Projects" },
+                { label: "About", path: "/about", value: "About Bio Experience" },
+                { label: "Contact", path: "/contact", value: "Contact Hire Enquiry" },
+              ].map((page) => (
+                <Command.Item
+                  key={page.path}
+                  value={page.value}
+                  onSelect={() => navigateTo(page.path)}
+                  className={ITEM_CLASS}
                 >
-                  /
-                </span>
-              </Command.Item>
-              <Command.Item
-                value="About"
-                onSelect={() => navigateTo("/about")}
-                className={ITEM_CLASS}
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                <span>About</span>
-                <span
-                  className="text-xs font-bold text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
-                  style={{ fontFamily: "var(--font-mono)" }}
-                >
-                  /about
-                </span>
-              </Command.Item>
-              <Command.Item
-                value="Archive Index All Projects"
-                onSelect={() => navigateTo("/archive")}
-                className={ITEM_CLASS}
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                <span>Archive</span>
-                <span
-                  className="text-xs font-bold text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
-                  style={{ fontFamily: "var(--font-mono)" }}
-                >
-                  /archive
-                </span>
-              </Command.Item>
-              <Command.Item
-                value="Contact"
-                onSelect={() => navigateTo("/contact")}
-                className={ITEM_CLASS}
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                <span>Contact</span>
-                <span
-                  className="text-xs font-bold text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
-                  style={{ fontFamily: "var(--font-mono)" }}
-                >
-                  /contact
-                </span>
-              </Command.Item>
+                  <span className="font-medium">{page.label}</span>
+                  <span className="font-mono text-xs text-[var(--obsidian-muted)]">
+                    {page.path}
+                  </span>
+                </Command.Item>
+              ))}
             </Command.Group>
 
-            <Command.Group
-              heading="実績 (Works)"
-              className={GROUP_HEADING_CLASS}
-              style={{ fontFamily: "var(--font-manga-jp)" }}
-            >
+            <Command.Group heading="Projects" className={GROUP_HEADING_CLASS}>
               {projects.map((project) => (
                 <Command.Item
                   key={project.slug}
@@ -257,60 +165,29 @@ export default function CommandPalette({
                   keywords={[project.title, project.industry, ...project.services]}
                   onSelect={() => navigateTo(`/projects/${project.slug}`)}
                   className={ITEM_CLASS}
-                  style={{ fontFamily: "var(--font-sans)" }}
                 >
-                  <span className="truncate min-w-0 flex-1">{project.title}</span>
-                  <span
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8] max-w-[44%] sm:max-w-none shrink-0"
-                    style={{ fontFamily: "var(--font-mono)" }}
-                  >
+                  <span className="font-medium truncate min-w-0 flex-1">{project.title}</span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[var(--obsidian-muted)] max-w-[44%] sm:max-w-none shrink-0">
                     <span className="truncate">{project.industry}</span>
-                    <ArrowUpRight size={13} className="shrink-0" aria-hidden="true" />
+                    <ArrowUpRight size={13} className="text-[var(--obsidian-accent)] shrink-0" aria-hidden="true" />
                   </span>
                 </Command.Item>
               ))}
             </Command.Group>
 
-            <Command.Group
-              heading="実行 (Execute)"
-              className={GROUP_HEADING_CLASS}
-              style={{ fontFamily: "var(--font-manga-jp)" }}
-            >
+            <Command.Group heading="Actions" className={GROUP_HEADING_CLASS}>
               <Command.Item
                 value="Copy email"
                 keywords={["email", "mail", CONTACT_EMAIL]}
                 onSelect={handleCopyEmail}
                 className={ITEM_CLASS}
-                style={{ fontFamily: "var(--font-sans)" }}
               >
-                <span className="inline-flex items-center gap-2">
-                  <Copy size={14} aria-hidden="true" />
-                  Copy email
+                <span className="inline-flex items-center gap-2.5 font-medium">
+                  <Copy size={14} className="text-[var(--obsidian-muted)]" aria-hidden="true" />
+                  Copy email address
                 </span>
-                <span
-                  className="text-xs font-bold text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
-                  style={{ fontFamily: "var(--font-mono)" }}
-                >
+                <span className="font-mono text-[11px] text-[var(--obsidian-muted)]">
                   {CONTACT_EMAIL}
-                </span>
-              </Command.Item>
-
-              <Command.Item
-                value="Toggle Ninja SFX"
-                keywords={["sfx", "sound", "audio", "mute", "katana"]}
-                onSelect={handleToggleSfx}
-                className={ITEM_CLASS}
-                style={{ fontFamily: "var(--font-sans)" }}
-              >
-                <span className="inline-flex items-center gap-2">
-                  <Volume2 size={14} aria-hidden="true" />
-                  Toggle Ninja SFX
-                </span>
-                <span
-                  className="text-xs font-bold text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
-                  style={{ fontFamily: "var(--font-mono)" }}
-                >
-                  Synth Audio
                 </span>
               </Command.Item>
 
@@ -319,27 +196,19 @@ export default function CommandPalette({
                 keywords={["github", "code", "Tjaiwo"]}
                 onSelect={handleOpenGithub}
                 className={ITEM_CLASS}
-                style={{ fontFamily: "var(--font-sans)" }}
               >
-                <span className="inline-flex items-center gap-2">
-                  <Github size={14} aria-hidden="true" />
-                  Open on GitHub
+                <span className="inline-flex items-center gap-2.5 font-medium">
+                  <Github size={14} className="text-[var(--obsidian-muted)]" aria-hidden="true" />
+                  Open GitHub profile
                 </span>
-                <ArrowUpRight
-                  size={13}
-                  className="text-[#B0AFA9] group-data-[selected=true]:text-[#FAFAF8]"
-                  aria-hidden="true"
-                />
+                <ArrowUpRight size={13} className="text-[var(--obsidian-muted)]" aria-hidden="true" />
               </Command.Item>
             </Command.Group>
           </Command.List>
 
-          <div
-            className="flex items-center justify-between px-5 py-2.5 border-t-2 border-dashed border-[#DCD8CE]/25 bg-[#242429] text-xs uppercase tracking-[0.1em] text-[#B8B5AD]"
-            style={{ fontFamily: "var(--font-mono)" }}
-          >
-            <span>↑↓ NAVIGATE · ↵ EXECUTE</span>
-            <span>ESC ABORT</span>
+          <div className="flex items-center justify-between px-5 py-2.5 border-t border-[var(--obsidian-rule)] bg-[var(--obsidian-surface)] font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--obsidian-muted)]">
+            <span>↑↓ Navigate · ↵ Open</span>
+            <span>Esc Close</span>
           </div>
         </m.div>
       </Command.Dialog>

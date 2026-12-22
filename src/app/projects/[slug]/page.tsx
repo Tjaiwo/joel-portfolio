@@ -126,7 +126,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
 
         <CaseStudyIntro cs={cs} />
 
-        <div className="flex w-full flex-col gap-12 lg:gap-16 px-5 py-[90px] md:px-12 lg:py-[120px]">
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-16 lg:gap-24 px-5 py-16 sm:px-8 lg:px-12 lg:py-24">
           {cs.blocks.map((block, i) => (
             <BlockRenderer key={block.id} block={block} index={i} />
           ))}
@@ -135,11 +135,13 @@ export default async function CaseStudyPage({ params }: { params: Promise<Params
         <NextProject next={next} isArchived={!cs.featured} />
       </article>
 
-      <nav aria-label="Case study navigation" className="border-t border-dotted border-border">
-        <div className="mx-auto max-w-5xl px-6 py-10 lg:px-12 lg:py-12">
+      <nav aria-label="Case study navigation" className="border-t border-[var(--border)] bg-[var(--background)]">
+        <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:px-12">
           <div className="flex justify-between items-center">
-            <a href="/" className="text-sm text-muted-foreground hover:text-foreground transition-colors">← Back to work</a>
-            <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Joel Akinlosotu</p>
+            <a href="/" className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--muted-foreground)] hover:text-[var(--primary)] transition-colors">
+              ← Back to work
+            </a>
+            <p className="font-mono text-[11px] text-[var(--muted-foreground)]">© {new Date().getFullYear()} Joel Akinlosotu</p>
           </div>
         </div>
       </nav>
