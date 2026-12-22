@@ -59,21 +59,26 @@ export function AetherLabFeature() {
       className="lp-section border-t-4 border-[var(--border)]"
       aria-label="Playable WebGPU Engineering Lab"
     >
-      <div className="flex flex-wrap items-baseline justify-between gap-4 mb-8 lg:mb-10">
-        <div className="relative inline-block">
-          <span className="jp-sticker jp-accent -top-4 -right-9 -rotate-2" aria-hidden="true">
-            実験
-          </span>
-          <p className="lp-section-label">CH.03.5 // PLAYABLE R&amp;D LAB</p>
-          <RevealText as="h2" className="lp-heading !mb-0">
-            Built from scratch. <em>Playable right now.</em>
-          </RevealText>
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-8 lg:mb-10">
+        <div className="max-w-2xl">
+          <p className="lp-section-label mb-1.5">CH.03.5 // PLAYABLE R&amp;D LAB</p>
+          <div className="relative inline-block pr-12 sm:pr-16">
+            <RevealText as="h2" className="lp-heading !mb-0">
+              Built from scratch. <em>Playable right now.</em>
+            </RevealText>
+            <span
+              className="jp-sticker jp-accent top-0 sm:-top-2 right-0 -rotate-2"
+              aria-hidden="true"
+            >
+              実験
+            </span>
+          </div>
         </div>
         <a
           href={LIVE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs font-bold uppercase tracking-[0.08em] text-primary underline decoration-dashed underline-offset-4 hover:opacity-80 transition-opacity"
+          className="text-xs font-bold uppercase tracking-[0.08em] text-primary underline decoration-dashed underline-offset-4 hover:opacity-80 transition-opacity shrink-0"
         >
           Launch AETHER-RUN ↗
         </a>
@@ -157,11 +162,12 @@ export function AetherLabFeature() {
                 </span>
               </div>
 
-              <h3 className="font-serif text-3xl sm:text-4xl leading-[1.02] tracking-tight text-[#EDEAE2] mb-4">
+              <h3
+                className="text-3xl sm:text-4xl lg:text-[2.6rem] font-normal uppercase leading-[1.02] tracking-[0.03em] text-[#EDEAE2] mb-4"
+                style={{ fontFamily: "var(--font-manga-heading)" }}
+              >
                 AETHER-VOX <span className="text-[#EDEAE2]/45">/</span>{" "}
-                <em className="text-[#38e0ff] not-italic font-sans font-black tracking-tight">
-                  AETHER-RUN
-                </em>
+                <span className="text-[#38e0ff]">AETHER-RUN</span>
               </h3>
 
               <p className="text-sm sm:text-[15px] leading-relaxed text-[#EDEAE2]/80 mb-5">
@@ -194,14 +200,14 @@ export function AetherLabFeature() {
                 href={LIVE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border-2 border-[#EDEAE2] bg-[#9A3221] px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#EDEAE2] shadow-[4px_4px_0_#EDEAE2] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 border-2 border-[#EDEAE2] bg-[#9A3221] px-5 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#EDEAE2] shadow-[4px_4px_0_#EDEAE2] transition-[transform,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0_#EDEAE2] active:translate-x-1 active:translate-y-1 active:shadow-none focus-visible:outline-2 focus-visible:outline-[#38e0ff] focus-visible:outline-offset-2"
               >
                 Play Live Demo
                 <ExternalLink size={14} aria-hidden="true" />
               </a>
               <Link
                 href="/projects/aether-vox"
-                className="inline-flex items-center gap-1.5 border-2 border-[#EDEAE2]/40 bg-transparent px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#EDEAE2] transition-colors hover:border-[#38e0ff] hover:text-[#38e0ff]"
+                className="inline-flex items-center gap-1.5 border-2 border-[#EDEAE2]/40 bg-transparent px-4 py-3 font-mono text-xs font-bold uppercase tracking-[0.12em] text-[#EDEAE2] transition-[color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-[#38e0ff] hover:text-[#38e0ff] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-[#38e0ff] focus-visible:outline-offset-2"
               >
                 Read Case Study
                 <ArrowUpRight size={14} aria-hidden="true" />
@@ -258,7 +264,10 @@ export function AetherLabFeature() {
                   </span>
                 </div>
 
-                <h3 className="font-serif text-2xl sm:text-[26px] leading-tight tracking-tight text-[#EDEAE2] mb-2.5">
+                <h3
+                  className="text-2xl sm:text-[28px] font-normal uppercase leading-tight tracking-[0.03em] text-[#EDEAE2] mb-2.5"
+                  style={{ fontFamily: "var(--font-manga-heading)" }}
+                >
                   {lab.title}
                 </h3>
 
@@ -288,14 +297,14 @@ export function AetherLabFeature() {
                   href={lab.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 border-2 border-[#EDEAE2] bg-[#9A3221] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#EDEAE2] shadow-[3px_3px_0_#EDEAE2] transition-transform hover:-translate-x-0.5 hover:-translate-y-0.5"
+                  className="inline-flex items-center gap-1.5 border-2 border-[#EDEAE2] bg-[#9A3221] px-4 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#EDEAE2] shadow-[3px_3px_0_#EDEAE2] transition-[transform,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0_#EDEAE2] active:translate-x-[3px] active:translate-y-[3px] active:shadow-none focus-visible:outline-2 focus-visible:outline-[#38e0ff] focus-visible:outline-offset-2"
                 >
                   Launch Live
                   <ExternalLink size={13} aria-hidden="true" />
                 </a>
                 <Link
                   href={`/projects/${lab.slug}`}
-                  className="inline-flex items-center gap-1 border-2 border-[#EDEAE2]/35 bg-transparent px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#EDEAE2] transition-colors hover:border-[#38e0ff] hover:text-[#38e0ff]"
+                  className="inline-flex items-center gap-1 border-2 border-[#EDEAE2]/35 bg-transparent px-3.5 py-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#EDEAE2] transition-[color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-[#38e0ff] hover:text-[#38e0ff] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-[#38e0ff] focus-visible:outline-offset-2"
                 >
                   Case Study
                   <ArrowUpRight size={13} aria-hidden="true" />

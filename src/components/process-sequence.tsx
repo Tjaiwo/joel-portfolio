@@ -1,6 +1,4 @@
-import { HOW_I_WORK_STEPS } from "@/data/how-i-work";
-
-const STEP_JP = ["傾聴", "構想", "設計", "実装"] as const;
+import { ProcessSpreadClient } from "@/components/process-spread-client";
 
 export function ProcessSequence() {
   return (
@@ -23,57 +21,32 @@ export function ProcessSequence() {
         <div className="anime-focus-lines" aria-hidden="true" />
 
         <div className="mb-12 lg:mb-14 flex flex-wrap items-end justify-between gap-4 border-b-4 border-[#FAFAF8] pb-5">
-          <div className="relative inline-block">
-            <span
-              className="jp-sticker jp-accent -top-4 -right-10 -rotate-3"
-              aria-hidden="true"
-            >
-              工程
-            </span>
-            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#B0AFA9] mb-1">
+          <div className="max-w-xl">
+            <p className="font-mono text-xs uppercase tracking-[0.14em] text-[#B0AFA9] mb-1.5">
               CH.02 // PROCESS SEQUENCE
             </p>
-            <h2 id="how-i-work-heading" className="lp-heading !mb-0 text-[#FAFAF8]">
-              How I <em>work.</em>
-            </h2>
+            <div className="relative inline-flex items-center gap-3 flex-wrap">
+              <h2 id="how-i-work-heading" className="lp-heading !mb-0 text-[#FAFAF8]">
+                How I <em>work.</em>
+              </h2>
+              <span
+                className="inline-flex items-center px-2 py-0.5 border-2 border-[#DCD8CE] bg-[#9A3221] text-[#FAFAF8] text-xs font-black tracking-[0.12em] -rotate-3 shadow-[3px_3px_0_#0A0A0A] select-none"
+                style={{ fontFamily: "var(--font-manga-jp)" }}
+                aria-hidden="true"
+              >
+                工程
+              </span>
+            </div>
           </div>
           <span
             className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#E06B56]"
             aria-hidden="true"
           >
-            4-PANEL ACTION SPREAD
+            4-PANEL SPREAD // INTERACTIVE TRACE
           </span>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
-          {HOW_I_WORK_STEPS.map((step, i) => (
-            <article
-              key={step.number}
-              className="manga-panel relative bg-[#242429] text-[#EDEAE2] border-[#DCD8CE] shadow-[8px_8px_0_#E06B56]"
-            >
-              <div className="mb-3 flex items-center justify-between gap-2 border-b-2 border-dashed border-[#FAFAF8]/35 pb-2 font-mono text-xs uppercase tracking-[0.12em]">
-                <span className="font-bold text-[#E06B56]">{step.code}</span>
-                <span className="jp-accent font-black text-[#FAFAF8]/75" aria-hidden="true">
-                  {STEP_JP[i]}
-                </span>
-              </div>
-              <div className="flex items-baseline gap-4">
-                <span
-                  className="font-mono text-3xl font-bold leading-none text-[#E06B56] tabular-nums"
-                  aria-hidden="true"
-                >
-                  {step.number}
-                </span>
-                <h3 className="text-3xl sm:text-4xl font-normal uppercase tracking-[0.04em] text-[#FAFAF8]">
-                  {step.title}
-                </h3>
-              </div>
-              <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#B0AFA9]">
-                {step.body}
-              </p>
-            </article>
-          ))}
-        </div>
+        <ProcessSpreadClient />
       </div>
     </section>
   );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { HeroParallaxStage } from "@/components/hero-parallax-stage";
 
 export function EditorialHero() {
   return (
@@ -40,48 +41,7 @@ export function EditorialHero() {
           </div>
         </div>
 
-        <div className="manga-hero-slash-right relative isolate z-0 flex flex-col justify-between border-t-4 border-[var(--border)] bg-[#1C1C20] px-6 py-[90px] text-[#EDEAE2] md:-ml-16 md:border-t-0 md:border-l-4 md:px-16 md:pl-24 lg:py-[120px] overflow-hidden">
-          <div
-            className="pointer-events-none absolute inset-0 opacity-20"
-            style={{
-              backgroundImage: "radial-gradient(#EDEAE2 1.4px, transparent 1.4px)",
-              backgroundSize: "7px 7px",
-            }}
-            aria-hidden="true"
-          />
-          <div className="relative z-10 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.16em] text-[#B8B5AD]" aria-hidden="true">
-            <span>SYS.EDITION_26</span>
-            <span className="text-[#E06B56] font-bold">ACTION // 構築</span>
-          </div>
-
-          <div
-            className="relative z-20 my-10 self-center border-4 border-[#EDEAE2] bg-[#242429] px-8 py-6 shadow-[8px_8px_0_#E06B56]"
-            aria-hidden="true"
-          >
-            <span
-              className="jp-accent absolute -top-6 -right-5 md:-right-10 z-30 border-4 border-[#FAFAF8] bg-[#9A3221] px-3 py-1 text-2xl md:text-4xl font-black leading-none tracking-[0.12em] text-[#FAFAF8] -rotate-3 shadow-[6px_6px_0_#0A0A0A]"
-            >
-              自己紹介
-            </span>
-            <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#E06B56] mb-1">
-              STUDIO MONOGRAM
-            </div>
-            <div
-              className="leading-none tracking-[0.04em] text-[#FAFAF8]"
-              style={{ fontFamily: "var(--font-manga-heading)", fontSize: "clamp(4rem, 6.5vw, 6rem)" }}
-            >
-              [JA]
-            </div>
-            <div className="jp-accent mt-2 text-lg font-black tracking-[0.18em] text-[#FAFAF8]">
-              設計と実装
-            </div>
-          </div>
-
-          <div className="relative z-10 flex items-center justify-between border-t border-dashed border-[#FAFAF8]/40 pt-3 font-mono text-[11px] uppercase tracking-[0.12em] text-[#FAFAF8]" aria-hidden="true">
-            <span>50+ SITES SHIPPED</span>
-            <span>95% CLIENT RETENTION</span>
-          </div>
-        </div>
+        <HeroParallaxStage />
       </div>
     </section>
   );

@@ -100,13 +100,19 @@ export default function ArchivePage() {
       <section className="lp-section overflow-x-clip" aria-label="All shipped projects">
         <div className="mb-10 lg:mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
           <div className="max-w-xl">
-            <p className="lp-section-label">Complete Index // {CASE_STUDIES.length} Shipped Builds</p>
-            <h1 className="lp-heading !mb-3 relative inline-block pr-2">
-              Project <em>archive.</em>
-              <span className="jp-sticker jp-accent -top-3 -right-11 sm:-right-14 -rotate-2" aria-hidden="true">
+            <p className="lp-section-label !mb-2.5">Complete Index // {CASE_STUDIES.length} Shipped Builds</p>
+            <div className="relative inline-flex items-center gap-3 flex-wrap mb-3">
+              <h1 className="lp-heading !mb-0">
+                Project <em>archive.</em>
+              </h1>
+              <span
+                className="inline-flex items-center px-2 py-0.5 border-2 border-[var(--border)] bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-black tracking-[0.12em] -rotate-2 shadow-[3px_3px_0_var(--border)] select-none"
+                style={{ fontFamily: "var(--font-manga-jp)" }}
+                aria-hidden="true"
+              >
                 全集
               </span>
-            </h1>
+            </div>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
               Every shipped client site, archived launch, and playable R&amp;D system — grouped into {PROJECT_CATEGORIES.length} categories with card and index views.
             </p>
